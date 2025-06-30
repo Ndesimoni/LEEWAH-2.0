@@ -1,3 +1,10 @@
+import {
+  Button,
+  ButtonText,
+  ButtonSpinner,
+  ButtonIcon,
+} from "@/components/ui/button";
+
 import React from "react";
 import Gradient from "@/assets/Icons/Gradient";
 import DocumentData from "@/assets/Icons/DocumentData";
@@ -7,9 +14,7 @@ import Logo from "@/assets/Icons/Logo";
 import { Box } from "@/components/ui/box";
 import { ScrollView } from "react-native";
 import { Text } from "@/components/ui/text";
-
 import { Link } from "expo-router";
-
 const FeatureCard = ({ iconSvg: IconSvg, name, desc }: any) => {
   return (
     <Box
@@ -28,13 +33,16 @@ const FeatureCard = ({ iconSvg: IconSvg, name, desc }: any) => {
     </Box>
   );
 };
-
 export default function Home() {
   return (
     <Box className="flex-1 bg-black h-[100vh]">
       <ScrollView
-        style={{ height: "100%" }}
-        contentContainerStyle={{ flexGrow: 1 }}
+        style={{
+          height: "100%",
+        }}
+        contentContainerStyle={{
+          flexGrow: 1,
+        }}
       >
         <Box className="absolute h-[500px] w-[500px] lg:w-[700px] lg:h-[700px]">
           <Gradient />
@@ -45,11 +53,19 @@ export default function Home() {
               <Text className="text-typography-white font-normal">
                 Get started by editing
               </Text>
+              <Button
+                action={"primary"}
+                variant={"solid"}
+                size={"lg"}
+                isDisabled={false}
+              >
+                <ButtonText>Hello World</ButtonText>
+              </Button>
               <Text className="text-typography-white font-medium ml-2">
                 ./App.tsx
               </Text>
             </Box>
-            <Link href="/tabs/">
+            <Link href="/tabs">
               <Box className="bg-background-template py-2 px-6 rounded-full items-center flex-column sm:flex-row md:self-start">
                 <Text className="text-typography-white font-normal">
                   Explore Tab Navigation
