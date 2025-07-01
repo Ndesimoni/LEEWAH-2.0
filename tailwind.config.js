@@ -1,4 +1,5 @@
 import gluestackPlugin from "@gluestack-ui/nativewind-utils/tailwind-plugin";
+import { fontFamilies } from "./constants/fonts";
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -12,6 +13,7 @@ module.exports = {
     },
   ],
   theme: {
+     fontFamily:fontFamilies,
     extend: {
       colors: {
         primary: {
@@ -168,12 +170,6 @@ module.exports = {
           info: "rgb(var(--color-indicator-info)/<alpha-value>)",
           error: "rgb(var(--color-indicator-error)/<alpha-value>)",
         },
-      },
-      fontFamily: {
-        heading: undefined,
-        body: undefined,
-        mono: undefined,
-        roboto: ["Roboto", "sans-serif"],
       },
       fontWeight: {
         extrablack: "950",

@@ -9,7 +9,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 import { useColorScheme } from "@/components/useColorScheme";
-import { Slot } from "expo-router";
+import { Slot, Stack } from "expo-router";
 
 import "../global.css";
 
@@ -26,11 +26,16 @@ export {
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
+const fonts = {
+  regular: require("../assets/fonts/static/Raleway-Regular.ttf"),
+  bold: require("../assets/fonts/static/Raleway-Bold.ttf"),
+  light: require("../assets/fonts/static/Raleway-Light.ttf"),
+  medium: require("../assets/fonts/static/Raleway-Medium.ttf"),
+  semibold: require("../assets/fonts/static/Raleway-SemiBold.ttf"),
+};
+
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
-    ...FontAwesome.font,
-  });
+  const [loaded, error] = useFonts(fonts);
 
   const [styleLoaded, setStyleLoaded] = useState(false);
   // Expo Router uses Error Boundaries to catch errors in the navigation tree.
@@ -59,10 +64,8 @@ function RootLayoutNav() {
   const colorScheme = useColorScheme();
 
   return (
-    <GluestackUIProvider mode={colorScheme === "dark" ? "dark" : "light"}>
-      <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-        <Slot />
-      </ThemeProvider>
+    <GluestackUIProvider mode={"light"}>
+      <Stack></Stack>
     </GluestackUIProvider>
   );
 }
