@@ -14,9 +14,14 @@ import { Box } from "@/components/ui/box";
 import { ScrollView } from "react-native";
 import { Text } from "@/components/ui/text";
 import { Link } from "expo-router";
+import CM from "@/country-flags/svg/cm.svg";
 export default function Home() {
   return (
     <Box className="flex-1">
+      <Box className="w-[30] h-[30] overflow-hidden rounded-full border">
+        <CM width={40} height={40} />
+      </Box>
+
       <Button action={"primary"} size={"md"} disabled={true}>
         <ButtonText>Hello World</ButtonText>
       </Button>
