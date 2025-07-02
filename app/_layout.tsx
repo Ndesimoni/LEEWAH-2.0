@@ -1,14 +1,8 @@
-import FontAwesome from "@expo/vector-icons/FontAwesome";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
-import { useColorScheme } from "@/components/useColorScheme";
+
 import { Slot, Stack } from "expo-router";
 
 import "../global.css";
@@ -61,11 +55,9 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
-
   return (
     <GluestackUIProvider mode={"light"}>
-      <Stack></Stack>
+      <Stack screenOptions={{ headerShown: false }}></Stack>
     </GluestackUIProvider>
   );
 }

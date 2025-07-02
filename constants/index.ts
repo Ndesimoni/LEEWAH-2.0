@@ -1,0 +1,1 @@
+export const languages = ["english", "french"] as const
