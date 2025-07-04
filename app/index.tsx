@@ -14,8 +14,8 @@ import { Box } from "@/components/ui/box";
 import { ScrollView } from "react-native";
 import { Text } from "@/components/ui/text";
 import { Link, router } from "expo-router";
-import UKFlag from "@/country-flags/svg/gb.svg";
-import FRFlag from "@/country-flags/svg/fr.svg";
+import UKFlag from "svg-country-flags/svg/gb.svg";
+import FRFlag from "svg-country-flags/svg/fr.svg";
 import Translate from "@/assets/images/translate.svg";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Image } from "@/components/ui/image";
@@ -35,7 +35,7 @@ export default function Home() {
         <VStack space="3xl">
           <Translate />
           <Box className=" gap-2">
-            <Heading size="xl">Select language</Heading>
+            <Heading size="2xl">Select language</Heading>
             <Text>Please select your preferred language.</Text>
           </Box>
           <Box className=" gap-4">

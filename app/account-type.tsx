@@ -1,12 +1,3 @@
-import { View, Text } from "react-native";
-import React from "react";
+import AccountTypePage from "@/pages/AccountTypePage";
 
-const accounttype = () => {
-  return (
-    <View>
-      <Text>account-type</Text>
-    </View>
-  );
-};
-
-export default accounttype;
+export default AccountTypePage;
