@@ -36,8 +36,8 @@ interface InputProps<T extends FieldValues> {
     inputType: "text";
     leftIcon?: LucideIcon;
     rightIcon?: LucideIcon;
-    leftIconOnpress?: () => {};
-    rightIconOnpress?: () => {};
+    leftIconOnpress?: () => void;
+    rightIconOnpress?: () => void;
   } & Omit<TextInputProps, "value" | "onChangeText">;
   helperText?: string;
   className?: string;
@@ -68,7 +68,7 @@ const Input = <T extends FieldValues>({
           )}
 
           {type.inputType === "text" && (
-            <GlueInput className={className}>
+            <GlueInput className={className} size="xl">
               {LeftIcon && (
                 <Pressable className="px-2" onPress={type.leftIconOnpress}>
                   <InputIcon as={LeftIcon} />

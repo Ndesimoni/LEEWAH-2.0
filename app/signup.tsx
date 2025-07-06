@@ -1,12 +1,3 @@
-import { View, Text } from "react-native";
-import React from "react";
+import SignUpPage from "@/pages/SignUpPage";
 
-const signup = () => {
-  return (
-    <View>
-      <Text>signup</Text>
-    </View>
-  );
-};
-
-export default signup;
+export default SignUpPage;
