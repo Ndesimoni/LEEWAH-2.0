@@ -1,4 +1,4 @@
-import { ScrollView } from "react-native";
+import { FlatList, ScrollView } from "react-native";
 import React, { FC, ReactNode, useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Heading } from "@/components/ui/heading";
@@ -82,8 +82,10 @@ const LocationPage = () => {
               <Divider />
             </Box>
           )}
-          <ScrollView>
-            {filteredCountries.map((item) => {
+          <FlatList
+            data={filteredCountries}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }) => {
               const SVG = SvgCountries[item]?.default;
               if (!SVG) {
                 return null;
@@ -120,8 +122,8 @@ const LocationPage = () => {
                   </HStack>
                 </Pressable>
               );
-            })}
-          </ScrollView>
+            }}
+          />
         </VStack>
       </SafeAreaView>
     </Container>

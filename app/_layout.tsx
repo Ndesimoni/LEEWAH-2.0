@@ -3,7 +3,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 
-import { Slot, Stack } from "expo-router";
+import { router, Slot, Stack } from "expo-router";
 
 import "../global.css";
 
@@ -18,7 +18,6 @@ export {
 // };
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
-SplashScreen.preventAutoHideAsync();
 
 const fonts = {
   regular: require("../assets/fonts/static/Raleway-Regular.ttf"),
@@ -39,7 +38,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (loaded) {
-      SplashScreen.hideAsync();
+      //  router.push("/verify-code");
     }
   }, [loaded]);
 

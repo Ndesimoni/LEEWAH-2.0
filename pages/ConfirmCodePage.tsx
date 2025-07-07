@@ -1,5 +1,5 @@
-import { ScrollView, View } from "react-native";
-import React, { useRef, useState } from "react";
+import { Keyboard, ScrollView, TextInput, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
 import Container from "@/components/Container";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { VStack } from "@/components/ui/vstack";
@@ -17,21 +17,32 @@ import { Box } from "@/components/ui/box";
 import { fakeRequest, handleSubmitErrorHandler } from "@/utils";
 
 import { Link, useLocalSearchParams } from "expo-router";
+import { Pressable } from "@/components/ui/pressable";
+import { Spinner } from "@/components/ui/spinner";
+
+let codeBoxs: unknown[] = new Array(6).fill("");
+
+console.log(codeBoxs);
 
 type codeDataT = { code: string };
 
 const ConfirmCodePage = () => {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [sendingCodeRequest, setSendingCodeRequests] = useState(false);
+  const [code, setCode] = useState("");
   const { email } = useLocalSearchParams<{ email: string }>();
 
-  const { control, watch } = useForm<codeDataT>();
-  const code = watch("code");
-  function togglePasswordVisibility() {
-    setPasswordVisible(!passwordVisible);
-  }
-  async function submit(data: codeDataT) {
+  useEffect(() => {
+    if (code.length === 6) {
+      submit();
+      setCode("");
+    }
+  }, [code]);
+
+  async function submit() {
+    setSendingCodeRequests(true);
     await fakeRequest();
+    setSendingCodeRequests(false);
   }
   async function reSubmitCredentials() {
     setSendingCodeRequests(true);
@@ -41,38 +52,58 @@ const ConfirmCodePage = () => {
   return (
     <SafeAreaView className="flex-1">
       <Container full className="gap-4 pb-10" paddingX>
-        <VStack space="md">
-          <Heading size="2xl">Welcome Back!</Heading>
-          {/* <Text>Enter your details to get started</Text> */}
-          <View className=" relative">
-            <HStack space="md" className=" justify-center">
-              <Box className=" w-12 h-12 border rounded-md"></Box>
-              <Box className=" w-12 h-12 border rounded-md"></Box>
-              <Box className=" w-12 h-12 border rounded-md"></Box>
-              <Box className=" w-12 h-12 border rounded-md"></Box>
-              <Box className=" w-12 h-12 border rounded-md"></Box>
-              <Box className=" w-12 h-12 border rounded-md"></Box>
+        <Pressable
+          className=" flex-1"
+          onPress={(e) => {
+            Keyboard.dismiss();
+            e.stopPropagation();
+          }}
+        >
+          <VStack space="md">
+            <Heading size="2xl">Email Verification</Heading>
+            <Text>Enter the OTP that was sent to {email}.</Text>
+            <View className=" relative py-4">
+              <HStack space="md" className=" justify-center">
+                {codeBoxs.map((item, index) => (
+                  <Box
+                    key={index}
+                    className=" w-12 h-12 border rounded-md flex items-center justify-center"
+                  >
+                    <Heading className=" leading-none">
+                      {code[index] ?? ""}
+                    </Heading>
+                  </Box>
+                ))}
+              </HStack>
+              <Box className=" absolute w-full h-full ">
+                <TextInput
+                  className=" h-full bg-transparent focus:outline-none focus:border-0 border-0 outline-none text-transparent cursor-none"
+                  value={code}
+                  onChangeText={(text) => {
+                    setCode(text);
+                  }}
+                  cursorColor={"transparent"}
+                  selectionColor={"transparent"}
+                  style={{
+                    color: "transparent",
+                  }}
+                  keyboardType="number-pad"
+                />
+              </Box>
+            </View>
+          </VStack>
+          {sendingCodeRequest ? (
+            <Spinner />
+          ) : (
+            <HStack className="justify-center items-center pt-20" space="md">
+              <Text size="sm">I didn't get the email.</Text>
+              <Button size="sm" variant="link" onPress={reSubmitCredentials}>
+                <ButtonText>Resend Code</ButtonText>
+                <ButtonIcon as={RotateCcw} />
+              </Button>
             </HStack>
-            <Box className=" absolute w-full h-full ">
-              <Input
-                className=" bg-transparent text-transparent border-transparent"
-                control={control}
-                name="code"
-                type={{
-                  inputType: "text",
-                }}
-              />
-            </Box>
-          </View>
-        </VStack>
-
-        <HStack className="justify-center items-center pt-20" space="md">
-          <Text size="sm">I didn't get the email.</Text>
-          <Button size="sm" variant="link">
-            <ButtonText>Resend Code</ButtonText>
-            <ButtonIcon as={RotateCcw} />
-          </Button>
-        </HStack>
+          )}
+        </Pressable>
       </Container>
     </SafeAreaView>
   );
