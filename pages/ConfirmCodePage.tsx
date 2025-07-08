@@ -16,7 +16,7 @@ import { Eye, EyeOff, RotateCcw } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { fakeRequest, handleSubmitErrorHandler } from "@/utils";
 
-import { Link, useLocalSearchParams } from "expo-router";
+import { Link, router, useLocalSearchParams } from "expo-router";
 import { Pressable } from "@/components/ui/pressable";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -43,6 +43,7 @@ const ConfirmCodePage = () => {
     setSendingCodeRequests(true);
     await fakeRequest();
     setSendingCodeRequests(false);
+    router.push("/tabs");
   }
   async function reSubmitCredentials() {
     setSendingCodeRequests(true);

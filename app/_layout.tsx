@@ -38,7 +38,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (loaded) {
-      //  router.push("/verify-code");
+      router.push("/tabs");
     }
   }, [loaded]);
 

@@ -24,6 +24,7 @@ const _layout = () => {
               />
             );
           },
+          headerShown: false,
         }}
       />
       <Tabs.Screen
