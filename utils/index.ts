@@ -1,3 +1,5 @@
+import { Camera } from "expo-camera";
+
 export function handleSubmitErrorHandler(e:any) {
     console.log(e);
 }
@@ -9,4 +11,11 @@ export async function fakeRequest(){
         }, 2000);
     })
     await promise
+}
+
+export async function grantCameraPermission(){
+   let granted =  !Camera.getCameraPermissionsAsync()
+    if (!granted) {
+        await Camera.requestCameraPermissionsAsync()
+   }
 }

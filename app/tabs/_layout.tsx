@@ -1,10 +1,15 @@
 import { View, Text } from "react-native";
-import React from "react";
+import React, { useEffect } from "react";
 import { Tabs } from "expo-router";
 import { Icon } from "@/components/ui/icon";
 import { Home, LayoutDashboard, UserRound, Wallet } from "lucide-react-native";
+import { grantCameraPermission } from "@/utils";
 
 const _layout = () => {
+  useEffect(() => {
+    grantCameraPermission();
+  }, []);
+
   return (
     <Tabs
       screenOptions={{

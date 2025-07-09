@@ -38,7 +38,9 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (loaded) {
-      router.push("/tabs");
+      setTimeout(() => {
+        router.push("/stacks/face-verification");
+      }, 1000);
     }
   }, [loaded]);
 

@@ -1,3 +1,5 @@
+import { Progress, ProgressFilledTrack } from "@/components/ui/progress";
+
 import { useState } from "react";
 import {
   Modal,
@@ -10,7 +12,6 @@ import {
 } from "@/components/ui/modal";
 import { Center } from "@/components/ui/center";
 import { CloseIcon } from "@/components/ui/icon";
-
 import {
   Avatar,
   AvatarGroup,
@@ -68,10 +69,13 @@ import {
   DrawerFooter,
   DrawerHeader,
 } from "@/components/ui/drawer";
+import VideoScreen from "@/components/VideoPlayer";
+import { router } from "expo-router";
 const HomePage = () => {
   const [showFaceVerifyModal, setShowFaceVerifyModal] = useState(false);
   const [showDocumentVerifyModal, setShowDocumentVerifyModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
+  const [lastLearnigProgress, setLastLearnigProgress] = useState(15);
   const [listOfActionsToComplete, setListOfActionsToComplete] = useState<
     {
       name: string;
@@ -107,11 +111,12 @@ const HomePage = () => {
   function toggleFaceVerifyModal() {
     setShowFaceVerifyModal(!showFaceVerifyModal);
   }
-
   function toggleDocumentVerifyModal() {
-    setShowDocumentVerifyModal(!showFaceVerifyModal);
+    setShowDocumentVerifyModal(!showDocumentVerifyModal);
   }
-
+  function toggleHelpModal() {
+    setShowHelpModal(!showHelpModal);
+  }
   return (
     <>
       <Container full paddingX>
@@ -266,6 +271,12 @@ const HomePage = () => {
               </Box>
             )}
 
+            <VideoScreen
+              videoSource=""
+              progress={lastLearnigProgress}
+              setProgress={setLastLearnigProgress}
+            />
+
             <Box className=" gap-4">
               <HStack space="sm" className=" items-center justify-between">
                 <Heading size="sm" className=" text-typography-400 uppercase">
@@ -287,9 +298,12 @@ const HomePage = () => {
                     <Text
                       size="sm"
                       className=" text-end"
-                    >{`Progress 15%`}</Text>
+                    >{`Progress ${lastLearnigProgress}%`}</Text>
                   </Box>
                 </HStack>
+                <Progress value={lastLearnigProgress} size={"md"}>
+                  <ProgressFilledTrack />
+                </Progress>
                 <Button size="sm" className=" bg-primary-100 rounded-full">
                   <ButtonText className=" text-typography-950">
                     Continue reading
@@ -366,10 +380,15 @@ const HomePage = () => {
       {true && (
         //@ts-ignore
         <Modal isOpen={showFaceVerifyModal} onClose={toggleFaceVerifyModal}>
-          <ModalBackdrop onPress={toggleFaceVerifyModal} />
+          <ModalBackdrop onPress={toggleFaceVerifyModal}>
+            <Pressable
+              className="flex-1 w-full"
+              onPress={toggleFaceVerifyModal}
+            ></Pressable>
+          </ModalBackdrop>
           <ModalContent
             className={
-              " flex-1 bg-transparent border-transparent justify-end py-28"
+              " flex-1 bg-transparent border-transparent justify-end w-screen"
             }
           >
             <VStack
@@ -386,7 +405,13 @@ const HomePage = () => {
                 To ensure your account is secure, please verify your identity.
               </Text>
               <Box className=" gap-2 py-4">
-                <Button className=" rounded-xl">
+                <Button
+                  className=" rounded-xl"
+                  onPress={() => {
+                    router.push("/stacks/face-verification");
+                    toggleFaceVerifyModal();
+                  }}
+                >
                   <ButtonText>Start Verification</ButtonText>
                 </Button>
                 <Button
@@ -410,8 +435,13 @@ const HomePage = () => {
           size="sm"
           anchor="bottom"
         >
-          <DrawerBackdrop onPress={toggleDocumentVerifyModal} />
-          <DrawerContent className={" rounded-t-2xl h-[40vh]"}>
+          <Pressable
+            className="flex-1 py-10 w-screen"
+            onPress={toggleDocumentVerifyModal}
+          >
+            <DrawerBackdrop />
+          </Pressable>
+          <DrawerContent className={" rounded-t-2xl h-[40vh] "}>
             <DrawerHeader className="rounded-t-2xl">
               <Box>
                 <Heading>Select Document Type</Heading>
@@ -448,11 +478,16 @@ const HomePage = () => {
         //@ts-ignore
         <Drawer
           isOpen={showHelpModal}
-          onClose={toggleDocumentVerifyModal}
           size="sm"
+          onClose={toggleHelpModal}
           anchor="bottom"
         >
-          <DrawerBackdrop />
+          <Pressable
+            className="flex-1 py-10 w-screen"
+            onPress={toggleHelpModal}
+          >
+            <DrawerBackdrop />
+          </Pressable>
           <DrawerContent className={" rounded-t-2xl h-[40vh]"}>
             <DrawerHeader className="rounded-t-2xl">
               <Box>
