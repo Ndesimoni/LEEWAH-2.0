@@ -6,6 +6,7 @@ import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 import { router, Slot, Stack } from "expo-router";
 
 import "../global.css";
+import ToastContextProvider from "@/components/context/ToastContextProvider";
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -39,7 +40,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/stacks/face-verification");
+        router.push("/stacks/document-verification");
       }, 1000);
     }
   }, [loaded]);
@@ -58,7 +59,9 @@ export default function RootLayout() {
 function RootLayoutNav() {
   return (
     <GluestackUIProvider mode={"light"}>
-      <Stack screenOptions={{ headerShown: false }}></Stack>
+      <ToastContextProvider>
+        <Stack screenOptions={{ headerShown: false }}></Stack>
+      </ToastContextProvider>
     </GluestackUIProvider>
   );
 }

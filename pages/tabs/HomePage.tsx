@@ -451,7 +451,15 @@ const HomePage = () => {
               </Box>
             </DrawerHeader>
             <DrawerBody className=" gap-8">
-              <Button size="lg" variant="link" className=" justify-start">
+              <Button
+                size="lg"
+                variant="link"
+                className=" justify-start"
+                onPress={() => {
+                  router.push("/stacks/document-verification");
+                  toggleDocumentVerifyModal();
+                }}
+              >
                 <ButtonIcon as={UserSquare} />
                 <ButtonText className=" text-typography-800">
                   National ID
