@@ -149,12 +149,14 @@ const HomePage = () => {
               </Pressable>
             </HStack>
           </HStack>
-          <ScrollView className=" gap-6 " showsVerticalScrollIndicator={false}>
+          <ScrollView className=" gap-6" showsVerticalScrollIndicator={false}>
             <HStack className=" flex-wrap items-stretch">
-              <Box className="pr-1 py-2 w-1/2">
+              <Box className="pr-1 py-2 w-1/2 ">
                 <VStack space="3xl" className=" p-4 bg-[#E1F2F5] rounded-lg">
                   <Home1 />
-                  <Text bold>Pay School Fee</Text>
+                  <Text numberOfLines={2} bold>
+                    Pay School Fee
+                  </Text>
                 </VStack>
               </Box>
               <Box className="pl-1 py-2 w-1/2">
@@ -248,7 +250,7 @@ const HomePage = () => {
                   ItemSeparatorComponent={() => <Box className=" p-1" />}
                   showsHorizontalScrollIndicator={false}
                   renderItem={({ item }) => (
-                    <Box className="gap-2 p-4 rounded-lg bg-typography-50 border border-typography-100 w-4/12">
+                    <Box className="gap-2 p-4 rounded-lg bg-typography-50 border border-typography-100 w-[40vw]">
                       <Icon className=" text-primary-500" as={item.icon} />
                       <Text size="sm">{item.description}</Text>
                       <Button
@@ -283,7 +285,7 @@ const HomePage = () => {
                   Continue learning
                 </Heading>
               </HStack>
-              <Box className="gap-4 p-4 rounded-lg bg-typography-50 border border-typography-100 w-4/12">
+              <Box className="gap-4 p-4 rounded-lg bg-typography-50 border border-typography-100 ">
                 <HStack space="md" className=" items-center">
                   <Icon className=" text-primary-500" as={BookOpen} />
                   <Text size="sm">{"Mathematics Past question"}</Text>
@@ -393,7 +395,7 @@ const HomePage = () => {
           >
             <VStack
               space="xl"
-              className=" bg-white rounded-2xl w-10/12 px-4 py-12 items-center"
+              className=" bg-white rounded-2xl  px-4 py-12 items-center"
             >
               <Icon
                 size="xl"
@@ -441,7 +443,7 @@ const HomePage = () => {
           >
             <DrawerBackdrop />
           </Pressable>
-          <DrawerContent className={" rounded-t-2xl h-[40vh] "}>
+          <DrawerContent className={" rounded-t-3xl h-[40vh] "}>
             <DrawerHeader className="rounded-t-2xl">
               <Box>
                 <Heading>Select Document Type</Heading>

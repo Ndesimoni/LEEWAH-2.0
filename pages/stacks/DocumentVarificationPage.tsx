@@ -34,10 +34,12 @@ import { fakeRequest } from "@/utils";
 import ToastContextProvider, {
   useToastContext,
 } from "@/components/context/ToastContextProvider";
+import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
 
 const DocumentVerificationPage = () => {
   const [capturedImage, setCapturedImage] = useState<CameraCapturedPicture>();
   const [permissions, requestPermission] = useCameraPermissions();
+  const [isSubmitting, setisSubmitting] = useState(false);
   const cameraRef = useRef<CameraView>(null);
   const toast = useToastContext();
 
@@ -53,8 +55,10 @@ const DocumentVerificationPage = () => {
   }
 
   async function submit() {
+    setisSubmitting(true);
     console.log(capturedImage);
     await fakeRequest();
+    setisSubmitting(false);
     toast.show({ message: "Successfully Verified", success: true });
     router.dismissAll();
     router.replace("/tabs");
@@ -86,9 +90,14 @@ const DocumentVerificationPage = () => {
               >
                 <ButtonText>Retake Selfie</ButtonText>
               </Button>
-              <Button size="xl" className="basis-1/2" onPress={submit}>
+              <ButtonWithSubmit
+                isSubmitting={isSubmitting}
+                size="xl"
+                className="basis-1/2"
+                onPress={submit}
+              >
                 <ButtonText>Submit</ButtonText>
-              </Button>
+              </ButtonWithSubmit>
             </HStack>
           </Box>
         ) : (

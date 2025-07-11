@@ -40,7 +40,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/stacks/document-verification");
+        router.push("/stacks/students");
       }, 1000);
     }
   }, [loaded]);

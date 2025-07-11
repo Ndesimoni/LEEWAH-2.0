@@ -30,14 +30,20 @@ import { Center } from "@/components/ui/center";
 import { Image } from "@/components/ui/image";
 import { HStack } from "@/components/ui/hstack";
 import PositionBraces from "@/components/PositionBraces";
+import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
+import { fakeRequest } from "@/utils";
+import { useToast } from "@/components/ui/toast";
+import { useToastContext } from "@/components/context/ToastContextProvider";
 
 const SelfieVerificationPage = () => {
   const scannerTopPosition = useSharedValue(1);
   const scannerAreaHeight = useSharedValue(0);
   const [showCameraView, setShowCameraView] = useState(false);
   const [capturedImage, setCapturedImage] = useState<CameraCapturedPicture>();
+  const [isSubmitting, setisSubmitting] = useState(false);
   const [permissions, requestPermission] = useCameraPermissions();
   const cameraRef = useRef<CameraView>(null);
+  const toast = useToastContext();
 
   function setScannerAreaHeight(h: number) {
     "worklet";
@@ -74,8 +80,12 @@ const SelfieVerificationPage = () => {
     setShowCameraView(true);
   }
 
-  function submit() {
+  async function submit() {
+    setisSubmitting(true);
     console.log(capturedImage);
+    await fakeRequest();
+    setisSubmitting(false);
+    toast.show({ message: "Successfully Verified", success: true });
     router.dismissAll();
     router.replace("/tabs");
   }
@@ -114,9 +124,14 @@ const SelfieVerificationPage = () => {
                 >
                   <ButtonText>Retake Selfie</ButtonText>
                 </Button>
-                <Button size="xl" className="basis-1/2" onPress={submit}>
+                <ButtonWithSubmit
+                  isSubmitting={isSubmitting}
+                  size="xl"
+                  className="basis-1/2"
+                  onPress={submit}
+                >
                   <ButtonText>Submit</ButtonText>
-                </Button>
+                </ButtonWithSubmit>
               </HStack>
             </Box>
           ) : (

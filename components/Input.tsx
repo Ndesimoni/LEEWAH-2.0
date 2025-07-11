@@ -8,7 +8,7 @@ import {
   FormControlErrorIcon,
   FormControlErrorText,
 } from "@/components/ui/form-control";
-import { AlertCircleIcon, LucideIcon } from "lucide-react-native";
+import { AlertCircleIcon, ChevronDown, LucideIcon } from "lucide-react-native";
 import {
   Input as GlueInput,
   InputField,
@@ -22,28 +22,41 @@ import {
   Control,
   FieldErrors,
 } from "react-hook-form";
-import { TextInputProps } from "react-native";
-import { SearchIcon } from "./ui/icon";
+import { TextInputProps, TouchableOpacity, View } from "react-native";
+import { Icon, SearchIcon } from "./ui/icon";
 import { Pressable } from "./ui/pressable";
+import { Box } from "./ui/box";
+import Animated, { ZoomInDown, ZoomOutDown } from "react-native-reanimated";
+import { Text } from "./ui/text";
+import { Portal } from "./ui/portal";
+import { Menu, MenuItem, MenuItemLabel } from "./ui/menu";
 
-interface InputProps<T extends FieldValues> {
+type textInputT = {
+  inputType: "text";
+  leftIcon?: LucideIcon;
+  rightIcon?: LucideIcon;
+  leftIconOnpress?: () => void;
+  rightIconOnpress?: () => void;
+} & Omit<TextInputProps, "value" | "onChangeText">;
+
+type dropDownInputT<T> = {
+  inputType: "dropDown";
+  placeholder?: string;
+  options: { displayText: string; value: T }[];
+};
+
+interface InputProps<T extends FieldValues, K> {
   control: Control<T>;
   name: FieldPath<T>;
   errors?: FieldErrors<T>;
   label?: string;
   placeholder?: string;
-  type: {
-    inputType: "text";
-    leftIcon?: LucideIcon;
-    rightIcon?: LucideIcon;
-    leftIconOnpress?: () => void;
-    rightIconOnpress?: () => void;
-  } & Omit<TextInputProps, "value" | "onChangeText">;
+  type: textInputT | dropDownInputT<K>;
   helperText?: string;
   className?: string;
 }
 
-const Input = <T extends FieldValues>({
+const Input = <T extends FieldValues, K extends string>({
   control,
   name,
   errors,
@@ -51,10 +64,14 @@ const Input = <T extends FieldValues>({
   type,
   helperText = "",
   className,
-}: InputProps<T>) => {
+}: InputProps<T, K>) => {
   const error = errors?.[name];
-  let LeftIcon = type.leftIcon;
-  let RightIcon = type.rightIcon;
+  let LeftIcon: LucideIcon | undefined;
+  let RightIcon: LucideIcon | undefined;
+  if (type.inputType === "text") {
+    LeftIcon = type.leftIcon;
+    RightIcon = type.rightIcon;
+  }
   return (
     <Controller
       control={control}
@@ -86,6 +103,65 @@ const Input = <T extends FieldValues>({
                 </Pressable>
               )}
             </GlueInput>
+          )}
+          {type.inputType === "dropDown" && (
+            <Box className="relative">
+              <Menu
+                placement="bottom"
+                offset={5}
+                selectionMode="single"
+                trigger={({ ...triggerProps }) => {
+                  return (
+                    <Pressable
+                      className=" relative p-3 rounded-md border border-typography-200 flex flex-row justify-between items-center"
+                      {...triggerProps}
+                    >
+                      <Box className="flex-1">
+                        <Text
+                          size="xl"
+                          className={` ${
+                            !field.value && "text-typography-500"
+                          }  font-medium leading-none capitalize `}
+                          numberOfLines={1}
+                        >
+                          {field.value
+                            ? field.value
+                            : type.placeholder
+                            ? type.placeholder
+                            : "Select"}
+                        </Text>
+                      </Box>
+                      <View
+                      // style={{
+                      //   transform: [
+                      //     {
+                      //       rotate: type.focused === name ? "180deg" : "0deg",
+                      //     },
+                      //   ],
+                      // }}
+                      >
+                        <Icon
+                          className=" text-typography-400"
+                          as={ChevronDown}
+                        />
+                      </View>
+                    </Pressable>
+                  );
+                }}
+              >
+                {type.options.map((item) => (
+                  <MenuItem
+                    key={item.value}
+                    textValue={item.value}
+                    onPress={() => {
+                      field.onChange(item.value);
+                    }}
+                  >
+                    <MenuItemLabel size="lg">{item.displayText}</MenuItemLabel>
+                  </MenuItem>
+                ))}
+              </Menu>
+            </Box>
           )}
           {helperText && !error && (
             <FormControlHelper>
