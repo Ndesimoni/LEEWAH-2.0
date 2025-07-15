@@ -1,5 +1,5 @@
 import { Camera } from "expo-camera";
-
+import * as ImagePicker from 'expo-image-picker';
 export function handleSubmitErrorHandler(e:any) {
     console.log(e);
 }
@@ -18,4 +18,17 @@ export async function grantCameraPermission(){
     if (!granted) {
         await Camera.requestCameraPermissionsAsync()
    }
+}
+
+export async function getImageFromGallery (){
+     let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images', 'videos'],
+      allowsEditing: true,
+      aspect: [4, 3],
+      quality: 1,
+    });
+    if (result.canceled) {
+        return null
+    }
+    return result.assets[0]
 }
