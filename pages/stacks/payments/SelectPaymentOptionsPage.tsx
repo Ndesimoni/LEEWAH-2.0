@@ -114,8 +114,6 @@ const SelectPaymentOptionsPage = () => {
       </Box>
       <Button
         onPress={() => {
-          console.log("pressed");
-
           router.push({
             pathname: "/stacks/payments/pay",
             params: {

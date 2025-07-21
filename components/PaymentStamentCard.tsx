@@ -24,6 +24,7 @@ export type PaymentStatementCardT = {
   details: Record<string, number>;
   isListing?: boolean;
   minimal?: boolean;
+  defualtOpen?: boolean;
 };
 
 const PaymentStatementCard = ({
@@ -33,8 +34,9 @@ const PaymentStatementCard = ({
   isListing,
   id,
   minimal,
+  defualtOpen = false,
 }: PaymentStatementCardT) => {
-  const [showDetails, setShowDetails] = useState(false);
+  const [showDetails, setShowDetails] = useState(defualtOpen);
   const total = Object.values(details).reduce((a, b) => a + b, 0);
 
   return (
