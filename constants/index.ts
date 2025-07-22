@@ -28,3 +28,4 @@ export const paymentOptionsDetails:{name:(typeof paymentMethods)[number],
     icon: CreditCard,
     },
 ]
+export const academicSystems = ["english", "french"] as const

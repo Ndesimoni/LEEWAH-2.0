@@ -40,7 +40,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/stacks/evening-schools");
+        router.push("/stacks/past-questions");
       }, 1000);
     }
   }, [loaded]);

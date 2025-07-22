@@ -1,4 +1,4 @@
-import { accountTypes, languages, paymentMethods, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
+import { academicSystems, accountTypes, languages, paymentMethods, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
 
 export type languagesT = (typeof languages)[number]
 export type accountTypesT = (typeof accountTypes)[number]
@@ -6,6 +6,7 @@ export type socialSignInOptionsT = (typeof socialSignInOptions)[number]
 export type paymentStatesT = (typeof paymentStates)[number];
 export type paymentMethodsT = (typeof paymentMethods)[number];
 export type subscriptionModesT = (typeof subscriptionModes)[number];
+export type academicSystemsT = (typeof academicSystems)[number];
 
 export type schoolT = {
   id: string;
@@ -17,3 +18,19 @@ export type schoolT = {
   gallery: string[];
   tags: string[];
 };
+
+export type mcqT = { question:string, answer:string, options:string[]}  
+
+export type PastQuestionT = {
+    id:string,
+    instruction:string,
+    year:number,
+    price:number,
+    time: number, // In minutes
+    passMark:number,
+    answerReview?:boolean,
+    subject:string,
+    questions:[mcqT, ...mcqT[]],
+    paper?: number,
+    level:string
+}

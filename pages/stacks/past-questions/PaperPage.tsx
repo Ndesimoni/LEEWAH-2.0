@@ -1,0 +1,309 @@
+import {
+  Modal,
+  ModalBackdrop,
+  ModalBody,
+  ModalCloseButton,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+} from "@/components/ui/modal";
+import { Center } from "@/components/ui/center";
+import { Heading } from "@/components/ui/heading";
+import { Icon, CloseIcon } from "@/components/ui/icon";
+
+import { FlatList, ScrollView, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import Container from "@/components/Container";
+import { Text } from "@/components/ui/text";
+import { Button, ButtonText } from "@/components/ui/button";
+import { HStack } from "@/components/ui/hstack";
+import {
+  Checkbox,
+  CheckboxGroup,
+  CheckboxIcon,
+  CheckboxIndicator,
+  CheckboxLabel,
+} from "@/components/ui/checkbox";
+import { Check, File, FileText, X } from "lucide-react-native";
+import { Box } from "@/components/ui/box";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { pastQuestions } from "./PastQuestionsList";
+const PaperPage = () => {
+  const [showModal, setShowModal] = useState(false);
+  const { pastQuestionId } = useLocalSearchParams<{
+    pastQuestionId: string;
+  }>();
+  const [startTest, setStartTest] = useState(false);
+  const [endTest, setEndTest] = useState(false);
+  const [responses, setResponses] = useState<[number, string][]>([]);
+  const [timeLeft, setTimeLeft] = useState(0);
+  const [viewResults, setViewResults] = useState(false);
+  const paper = pastQuestions.find((item) => item.id === pastQuestionId);
+  const correctlyAnswer = responses.reduce((accumulated, item) => {
+    if (paper?.questions[item[0]].answer === item[1]) {
+      accumulated++;
+    }
+    return accumulated;
+  }, 0);
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (startTest && paper) {
+      setTimeLeft(paper.time);
+      interval = setInterval(() => {
+        setTimeLeft((prev) => {
+          if (prev === 1) {
+            setEndTest(true);
+            clearInterval(interval);
+          }
+          return prev - 1;
+        });
+      }, 1000 * 60);
+    }
+    return () => {
+      interval && clearInterval(interval);
+    };
+  }, [startTest]);
+  if (!paper) {
+    return <Redirect href={".."} />;
+  }
+  const percentage = Math.floor(
+    (correctlyAnswer / paper.questions.length) * 100
+  );
+  return (
+    <>
+      <Container paddingX full>
+        {!startTest ? (
+          <>
+            <Text>{paper.instruction}</Text>
+            <Text className=" py-1" bold>
+              Questions: {paper.questions.length}
+            </Text>
+            <Text className=" py-1" bold>
+              Time: {paper.time} Mins
+            </Text>
+            <Text className=" py-1" bold>
+              Pass mark: {paper.passMark}%
+            </Text>
+            <Text className=" py-1" bold>
+              Answer review: {paper.answerReview ? "Yes" : "No"}
+            </Text>
+            <Box className="py-6">
+              <Button size="lg" onPress={() => setStartTest(true)}>
+                <ButtonText>Start Test</ButtonText>
+              </Button>
+            </Box>
+          </>
+        ) : !viewResults ? (
+          <>
+            <HStack className=" pb-4 items-center justify-between">
+              <Text size="sm">
+                Answered {responses.length} of {paper.questions.length}{" "}
+                questions
+              </Text>
+              <Text bold>Time Left: {timeLeft} mins</Text>
+            </HStack>
+            <FlatList
+              data={paper.questions}
+              renderItem={({ item, index }) => (
+                <Box className=" gap-4 py-2">
+                  <HStack space="md" className=" items-start">
+                    <Text>{index + 1}</Text>
+                    <Text>{item.question}</Text>
+                  </HStack>
+                  <CheckboxGroup
+                    className="gap-4"
+                    value={responses.map((item) => item[1])}
+                    onChange={(e: string[]) => {
+                      if (Array.isArray(e)) {
+                        e.length &&
+                          setResponses((prev) => {
+                            const existingValueIndex = prev.findIndex(
+                              (value) => String(value[0]) === index.toString()
+                            );
+                            if (existingValueIndex < 0) {
+                              return [...prev, [index, e[e.length - 1]]];
+                            }
+                            prev[existingValueIndex][1] = e[e.length - 1];
+                            return [...prev];
+                          });
+                      }
+                    }}
+                  >
+                    {item.options.map((option) => {
+                      const selected = responses.find(
+                        (item) => item[0] === index
+                      );
+                      const isChecked =
+                        (selected && selected[1] === option) ||
+                        item.answer === option;
+                      if (endTest) {
+                        return (
+                          <HStack
+                            key={option}
+                            space="xl"
+                            className="  items-center"
+                          >
+                            <Checkbox
+                              value={option}
+                              className=" gap-4"
+                              isChecked={isChecked ?? undefined}
+                            >
+                              <CheckboxIndicator
+                                className={` rounded-full ${
+                                  isChecked &&
+                                  item.answer !== option &&
+                                  "bg-error-500 border-error-500"
+                                }`}
+                              >
+                                <CheckboxIcon
+                                  className={`rounded-full ${
+                                    isChecked &&
+                                    item.answer !== option &&
+                                    "bg-error-500 border-error-500"
+                                  }`}
+                                  as={item.answer === option ? Check : X}
+                                />
+                              </CheckboxIndicator>
+                              <CheckboxLabel>{option}</CheckboxLabel>
+                            </Checkbox>
+                            {isChecked && item.answer !== option && (
+                              <Text className="text-error-500" bold>
+                                Wrong answer selected
+                              </Text>
+                            )}
+                            {!selected && item.answer === option && (
+                              <Text className="text-secondary-500" bold>
+                                Right answer but not selected
+                              </Text>
+                            )}
+                          </HStack>
+                        );
+                      }
+                      return (
+                        <Checkbox
+                          key={option}
+                          value={option}
+                          className=" gap-4"
+                        >
+                          <CheckboxIndicator className="rounded-full">
+                            <CheckboxIcon as={Check} />
+                          </CheckboxIndicator>
+                          <CheckboxLabel>{option}</CheckboxLabel>
+                        </Checkbox>
+                      );
+                    })}
+                  </CheckboxGroup>
+                </Box>
+              )}
+            />
+
+            <Box className="py-2">
+              <Button
+                onPress={() => {
+                  !endTest ? setShowModal(true) : setViewResults(true);
+                }}
+              >
+                <ButtonText>{endTest ? "View Results" : "Submit"}</ButtonText>
+              </Button>
+            </Box>
+          </>
+        ) : (
+          <>
+            <Box className="py-10">
+              <Center className=" gap-4 ">
+                <Icon
+                  className={` w-20 h-20  ${
+                    percentage >= paper.passMark
+                      ? "fill-primary-100 text-primary-500"
+                      : "fill-error-100 text-error-500"
+                  }`}
+                  as={FileText}
+                />
+                <Heading size="4xl">{percentage}%</Heading>
+                <Text bold>
+                  {percentage >= paper.passMark
+                    ? " Congratulations. You passed"
+                    : "Your score is low"}
+                </Text>
+                <Text>{`You answered ${correctlyAnswer} of ${paper.questions.length} correctly`}</Text>
+                <Box className=" gap-4 w-full py-4">
+                  <Button
+                    size="lg"
+                    className=" rounded-2xl"
+                    onPress={() => {
+                      router.back();
+                    }}
+                  >
+                    <ButtonText>Proceed</ButtonText>
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className=" rounded-2xl"
+                    onPress={() => {
+                      setResponses([]);
+                      setStartTest(false);
+                      setEndTest(false);
+                      setViewResults(false);
+                    }}
+                  >
+                    <ButtonText>Try again</ButtonText>
+                  </Button>
+                </Box>
+              </Center>
+            </Box>
+          </>
+        )}
+      </Container>
+
+      <Modal
+        isOpen={showModal}
+        className=" max-h-[100vh]"
+        onClose={() => {
+          setShowModal(false);
+        }}
+      >
+        <ModalBackdrop />
+        <ModalContent className={" top-1/4"}>
+          <ModalHeader>
+            <Heading className=" text-center" size="lg">
+              Submit test
+            </Heading>
+            <ModalCloseButton>
+              <Icon as={CloseIcon} />
+            </ModalCloseButton>
+          </ModalHeader>
+          <ModalBody className=" gap-4">
+            <Text>
+              You still have {timeLeft} minute left to review your answers. You
+              wont be able to edit answers after you click submit. Do you still
+              want to submit?
+            </Text>
+            <Box className=" pt-4 gap-4">
+              <Button
+                size="lg"
+                onPress={() => {
+                  setShowModal(false);
+                  !endTest && setEndTest(true);
+                }}
+              >
+                <ButtonText>Yes Submit</ButtonText>
+              </Button>
+              <Button
+                size="lg"
+                variant="link"
+                onPress={() => {
+                  setShowModal(false);
+                }}
+              >
+                <ButtonText>I want to review</ButtonText>
+              </Button>
+            </Box>
+          </ModalBody>
+        </ModalContent>
+      </Modal>
+    </>
+  );
+};
+export default PaperPage;
