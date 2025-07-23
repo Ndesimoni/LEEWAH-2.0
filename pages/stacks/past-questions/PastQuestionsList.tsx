@@ -229,7 +229,10 @@ const PastQuestionsList = () => {
             ),
           }))}
         renderSectionHeader={({ section: { title } }) => (
-          <HStack className=" justify-between items-center " space="md">
+          <HStack
+            className=" justify-between items-center bg-background-100"
+            space="md"
+          >
             <Heading size="md" className=" capitalize">
               {title}
             </Heading>

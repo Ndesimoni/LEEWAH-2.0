@@ -40,7 +40,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/stacks/past-questions");
+        router.push("/stacks/quizzes");
       }, 1000);
     }
   }, [loaded]);

@@ -24,12 +24,26 @@ import {
   CheckboxIndicator,
   CheckboxLabel,
 } from "@/components/ui/checkbox";
-import { Check, File, FileText, X } from "lucide-react-native";
+import {
+  BookOpen,
+  Check,
+  Clock5,
+  FileText,
+  LockKeyhole,
+  Watch,
+  X,
+} from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { pastQuestions } from "./PastQuestionsList";
+import { BlurView } from "expo-blur";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+const paid = false;
+
 const PaperPage = () => {
   const [showModal, setShowModal] = useState(false);
+  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const { pastQuestionId } = useLocalSearchParams<{
     pastQuestionId: string;
   }>();
@@ -72,9 +86,9 @@ const PaperPage = () => {
   );
   return (
     <>
-      <Container paddingX full>
+      <Container full>
         {!startTest ? (
-          <>
+          <Container paddingX>
             <Text>{paper.instruction}</Text>
             <Text className=" py-1" bold>
               Questions: {paper.questions.length}
@@ -93,123 +107,251 @@ const PaperPage = () => {
                 <ButtonText>Start Test</ButtonText>
               </Button>
             </Box>
-          </>
+          </Container>
         ) : !viewResults ? (
           <>
-            <HStack className=" pb-4 items-center justify-between">
-              <Text size="sm">
-                Answered {responses.length} of {paper.questions.length}{" "}
-                questions
-              </Text>
-              <Text bold>Time Left: {timeLeft} mins</Text>
-            </HStack>
-            <FlatList
-              data={paper.questions}
-              renderItem={({ item, index }) => (
-                <Box className=" gap-4 py-2">
-                  <HStack space="md" className=" items-start">
-                    <Text>{index + 1}</Text>
-                    <Text>{item.question}</Text>
-                  </HStack>
-                  <CheckboxGroup
-                    className="gap-4"
-                    value={responses.map((item) => item[1])}
-                    onChange={(e: string[]) => {
-                      if (Array.isArray(e)) {
-                        e.length &&
-                          setResponses((prev) => {
-                            const existingValueIndex = prev.findIndex(
-                              (value) => String(value[0]) === index.toString()
-                            );
-                            if (existingValueIndex < 0) {
-                              return [...prev, [index, e[e.length - 1]]];
+            {!paid ? (
+              <>
+                <View className=" flex-1 relative">
+                  <Box className="p-4 gap-2 bg-primary-500">
+                    <Text className=" text-typography-50">
+                      Get full access to all past exam questions, timed practice
+                      tests, and expert solutions with a premium subscription.
+                    </Text>
+                    <HStack space="md" className=" items-center ">
+                      <Icon className=" text-typography-50" as={BookOpen} />
+                      <Text className=" text-typography-50">
+                        Full access to all subjects
+                      </Text>
+                    </HStack>
+                    <HStack space="md" className=" items-center ">
+                      <Icon className=" text-typography-50" as={Clock5} />
+                      <Text className=" text-typography-50">
+                        Timed quizzes & interactive practice
+                      </Text>
+                    </HStack>
+                    <HStack space="md" className=" items-center ">
+                      <Icon className=" text-typography-50" as={Watch} />
+                      <Text className=" text-typography-50">
+                        Track progress & performance
+                      </Text>
+                    </HStack>
+
+                    <Button
+                      size="lg"
+                      className=" bg-typography-100 rounded-lg my-2"
+                      onPress={() => setShowSubscriptionModal(true)}
+                    >
+                      <ButtonText className=" text-primary-500">
+                        Subscribe Now
+                      </ButtonText>
+                    </Button>
+                  </Box>
+                  <Container paddingX>
+                    {paper.questions.map((item, index) => (
+                      <Box key={index} className=" gap-4 py-2">
+                        <HStack space="md" className=" items-start">
+                          <Text>{index + 1}</Text>
+                          <Text>{item.question}</Text>
+                        </HStack>
+                        <CheckboxGroup
+                          className="gap-4"
+                          value={responses.map((item) => item[1])}
+                          onChange={(e: string[]) => {
+                            if (Array.isArray(e)) {
+                              e.length &&
+                                setResponses((prev) => {
+                                  const existingValueIndex = prev.findIndex(
+                                    (value) =>
+                                      String(value[0]) === index.toString()
+                                  );
+                                  if (existingValueIndex < 0) {
+                                    return [...prev, [index, e[e.length - 1]]];
+                                  }
+                                  prev[existingValueIndex][1] = e[e.length - 1];
+                                  return [...prev];
+                                });
                             }
-                            prev[existingValueIndex][1] = e[e.length - 1];
-                            return [...prev];
-                          });
-                      }
+                          }}
+                        >
+                          {item.options.map((option) => {
+                            return (
+                              <HStack
+                                key={option}
+                                space="xl"
+                                className="  items-center"
+                              >
+                                <Checkbox
+                                  value={option}
+                                  className=" gap-4"
+                                  isChecked={option === item.answer}
+                                >
+                                  <CheckboxIndicator
+                                    className={` rounded-full`}
+                                  >
+                                    <CheckboxIcon
+                                      className={`rounded-full`}
+                                      as={item.answer === option ? Check : X}
+                                    />
+                                  </CheckboxIndicator>
+                                  <CheckboxLabel>{option}</CheckboxLabel>
+                                </Checkbox>
+
+                                {item.answer === option && (
+                                  <Text className="text-success-500" bold>
+                                    Answer
+                                  </Text>
+                                )}
+                              </HStack>
+                            );
+                          })}
+                        </CheckboxGroup>
+                      </Box>
+                    ))}
+                  </Container>
+                  <BlurView
+                    intensity={8}
+                    style={{
+                      position: "absolute",
+                      width: "100%",
+                      height: "50%",
+                      bottom: 0,
+                      padding: 10,
+                      backgroundColor: "transparent",
                     }}
                   >
-                    {item.options.map((option) => {
-                      const selected = responses.find(
-                        (item) => item[0] === index
-                      );
-                      const isChecked =
-                        (selected && selected[1] === option) ||
-                        item.answer === option;
-                      if (endTest) {
-                        return (
-                          <HStack
-                            key={option}
-                            space="xl"
-                            className="  items-center"
-                          >
+                    <SafeAreaView className="flex-1 relative ">
+                      <Button
+                        className=" bottom-10 absolute w-full"
+                        size="lg"
+                        onPress={() => setShowSubscriptionModal(true)}
+                      >
+                        <ButtonText>Subcribe Now To Unlock</ButtonText>
+                      </Button>
+                    </SafeAreaView>
+                  </BlurView>
+                </View>
+              </>
+            ) : (
+              <Container paddingX full>
+                <HStack className=" pb-4 items-center justify-between">
+                  <Text size="sm">
+                    Answered {responses.length} of {paper.questions.length}{" "}
+                    questions
+                  </Text>
+                  <Text bold>Time Left: {timeLeft} mins</Text>
+                </HStack>
+                <FlatList
+                  data={paper.questions}
+                  renderItem={({ item, index }) => (
+                    <Box className=" gap-4 py-2">
+                      <HStack space="md" className=" items-start">
+                        <Text>{index + 1}</Text>
+                        <Text>{item.question}</Text>
+                      </HStack>
+                      <CheckboxGroup
+                        className="gap-4"
+                        value={responses.map((item) => item[1])}
+                        onChange={(e: string[]) => {
+                          if (Array.isArray(e)) {
+                            e.length &&
+                              setResponses((prev) => {
+                                const existingValueIndex = prev.findIndex(
+                                  (value) =>
+                                    String(value[0]) === index.toString()
+                                );
+                                if (existingValueIndex < 0) {
+                                  return [...prev, [index, e[e.length - 1]]];
+                                }
+                                prev[existingValueIndex][1] = e[e.length - 1];
+                                return [...prev];
+                              });
+                          }
+                        }}
+                      >
+                        {item.options.map((option) => {
+                          const selected = responses.find(
+                            (item) => item[0] === index
+                          );
+                          const isChecked =
+                            (selected && selected[1] === option) ||
+                            item.answer === option;
+                          if (endTest) {
+                            return (
+                              <HStack
+                                key={option}
+                                space="xl"
+                                className="  items-center"
+                              >
+                                <Checkbox
+                                  value={option}
+                                  className=" gap-4"
+                                  isChecked={isChecked ?? undefined}
+                                >
+                                  <CheckboxIndicator
+                                    className={` rounded-full ${
+                                      isChecked &&
+                                      item.answer !== option &&
+                                      "bg-error-500 border-error-500"
+                                    }`}
+                                  >
+                                    <CheckboxIcon
+                                      className={`rounded-full ${
+                                        isChecked &&
+                                        item.answer !== option &&
+                                        "bg-error-500 border-error-500"
+                                      }`}
+                                      as={item.answer === option ? Check : X}
+                                    />
+                                  </CheckboxIndicator>
+                                  <CheckboxLabel>{option}</CheckboxLabel>
+                                </Checkbox>
+                                {isChecked && item.answer !== option && (
+                                  <Text className="text-error-500" bold>
+                                    Wrong answer selected
+                                  </Text>
+                                )}
+                                {!selected && item.answer === option && (
+                                  <Text className="text-secondary-500" bold>
+                                    Right answer but not selected
+                                  </Text>
+                                )}
+                              </HStack>
+                            );
+                          }
+                          return (
                             <Checkbox
+                              key={option}
                               value={option}
                               className=" gap-4"
-                              isChecked={isChecked ?? undefined}
                             >
-                              <CheckboxIndicator
-                                className={` rounded-full ${
-                                  isChecked &&
-                                  item.answer !== option &&
-                                  "bg-error-500 border-error-500"
-                                }`}
-                              >
-                                <CheckboxIcon
-                                  className={`rounded-full ${
-                                    isChecked &&
-                                    item.answer !== option &&
-                                    "bg-error-500 border-error-500"
-                                  }`}
-                                  as={item.answer === option ? Check : X}
-                                />
+                              <CheckboxIndicator className="rounded-full">
+                                <CheckboxIcon as={Check} />
                               </CheckboxIndicator>
                               <CheckboxLabel>{option}</CheckboxLabel>
                             </Checkbox>
-                            {isChecked && item.answer !== option && (
-                              <Text className="text-error-500" bold>
-                                Wrong answer selected
-                              </Text>
-                            )}
-                            {!selected && item.answer === option && (
-                              <Text className="text-secondary-500" bold>
-                                Right answer but not selected
-                              </Text>
-                            )}
-                          </HStack>
-                        );
-                      }
-                      return (
-                        <Checkbox
-                          key={option}
-                          value={option}
-                          className=" gap-4"
-                        >
-                          <CheckboxIndicator className="rounded-full">
-                            <CheckboxIcon as={Check} />
-                          </CheckboxIndicator>
-                          <CheckboxLabel>{option}</CheckboxLabel>
-                        </Checkbox>
-                      );
-                    })}
-                  </CheckboxGroup>
+                          );
+                        })}
+                      </CheckboxGroup>
+                    </Box>
+                  )}
+                />
+                <Box className="py-2">
+                  <Button
+                    onPress={() => {
+                      !endTest ? setShowModal(true) : setViewResults(true);
+                    }}
+                  >
+                    <ButtonText>
+                      {endTest ? "View Results" : "Submit"}
+                    </ButtonText>
+                  </Button>
                 </Box>
-              )}
-            />
-
-            <Box className="py-2">
-              <Button
-                onPress={() => {
-                  !endTest ? setShowModal(true) : setViewResults(true);
-                }}
-              >
-                <ButtonText>{endTest ? "View Results" : "Submit"}</ButtonText>
-              </Button>
-            </Box>
+              </Container>
+            )}
           </>
         ) : (
-          <>
+          <Container paddingX>
             <Box className="py-10">
               <Center className=" gap-4 ">
                 <Icon
@@ -253,56 +395,107 @@ const PaperPage = () => {
                 </Box>
               </Center>
             </Box>
-          </>
+          </Container>
         )}
       </Container>
 
-      <Modal
-        isOpen={showModal}
-        className=" max-h-[100vh]"
-        onClose={() => {
-          setShowModal(false);
-        }}
-      >
-        <ModalBackdrop />
-        <ModalContent className={" top-1/4"}>
-          <ModalHeader>
-            <Heading className=" text-center" size="lg">
-              Submit test
-            </Heading>
-            <ModalCloseButton>
-              <Icon as={CloseIcon} />
-            </ModalCloseButton>
-          </ModalHeader>
-          <ModalBody className=" gap-4">
-            <Text>
-              You still have {timeLeft} minute left to review your answers. You
-              wont be able to edit answers after you click submit. Do you still
-              want to submit?
-            </Text>
-            <Box className=" pt-4 gap-4">
-              <Button
-                size="lg"
-                onPress={() => {
-                  setShowModal(false);
-                  !endTest && setEndTest(true);
-                }}
-              >
-                <ButtonText>Yes Submit</ButtonText>
-              </Button>
-              <Button
-                size="lg"
-                variant="link"
-                onPress={() => {
-                  setShowModal(false);
-                }}
-              >
-                <ButtonText>I want to review</ButtonText>
-              </Button>
-            </Box>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+      {
+        //@ts-ignore
+        <Modal
+          isOpen={showModal}
+          className=" max-h-[100vh]"
+          onClose={() => {
+            setShowModal(false);
+          }}
+        >
+          <ModalBackdrop />
+          <ModalContent className={" top-1/4"}>
+            <ModalHeader>
+              <Heading className=" text-center" size="lg">
+                Submit test
+              </Heading>
+              <ModalCloseButton>
+                <Icon as={CloseIcon} />
+              </ModalCloseButton>
+            </ModalHeader>
+            <ModalBody className=" gap-4">
+              <Text>
+                You still have {timeLeft} minute left to review your answers.
+                You wont be able to edit answers after you click submit. Do you
+                still want to submit?
+              </Text>
+              <Box className=" pt-4 gap-4">
+                <Button
+                  size="lg"
+                  onPress={() => {
+                    setShowModal(false);
+                    !endTest && setEndTest(true);
+                  }}
+                >
+                  <ButtonText>Yes Submit</ButtonText>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="link"
+                  onPress={() => {
+                    setShowModal(false);
+                  }}
+                >
+                  <ButtonText>I want to review</ButtonText>
+                </Button>
+              </Box>
+            </ModalBody>
+          </ModalContent>
+        </Modal>
+      }
+      {
+        //@ts-ignore
+        <Modal
+          isOpen={showSubscriptionModal}
+          className=" max-h-[100vh]"
+          onClose={() => {
+            setShowSubscriptionModal(false);
+          }}
+        >
+          <ModalBackdrop />
+          <ModalContent className={" top-1/4"}>
+            <ModalBody className=" gap-4">
+              <Center className=" gap-2">
+                <Box className=" p-4 border-2 aspect-square rounded-full border-primary-500">
+                  <Icon
+                    className=" w-10 h-10 text-primary-500"
+                    as={LockKeyhole}
+                  />
+                </Box>
+                <Heading size="sm">Get full access to all questions </Heading>
+                <Text className=" text-center">
+                  Unlock our complete library of questions and answers
+                </Text>
+              </Center>
+              <Box className=" pt-4 gap-4">
+                <Button
+                  size="lg"
+                  onPress={() => {
+                    router.push("/stacks/past-questions/subcriptions");
+                    setShowSubscriptionModal(false);
+                  }}
+                >
+                  <ButtonText>Upgrade Now</ButtonText>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="link"
+                  onPress={() => {
+                    console.log("swicth to quiz");
+                  }}
+                >
+                  <ButtonText>Take a Quiz</ButtonText>
+                </Button>
+              </Box>
+            </ModalBody>
+          </ModalContent>
+        </Modal>
+      }
     </>
   );
 };

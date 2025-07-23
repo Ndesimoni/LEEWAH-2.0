@@ -34,3 +34,11 @@ export type PastQuestionT = {
     paper?: number,
     level:string
 }
+export type QuizT = {
+    id:string,
+    time: number, // In minutes
+    passMark:number,
+    subject:string,
+    questions:[mcqT, ...mcqT[]],
+    level:string
+}
