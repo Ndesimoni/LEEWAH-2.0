@@ -196,7 +196,7 @@ const SelfieVerificationPage = () => {
           {!permissions?.granted ? (
             <Center className=" flex-1 p-6">
               <Text>
-                Please grantm this app permission to access your camera
+                Please grant this app permission to access your camera
               </Text>
               <Button>
                 <ButtonText onPress={requestPermission}>Grant</ButtonText>

@@ -1,4 +1,6 @@
+import { LucideIcon } from "lucide-react-native";
 import { academicSystems, accountTypes, languages, paymentMethods, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
+import { Href } from "expo-router";
 
 export type languagesT = (typeof languages)[number]
 export type accountTypesT = (typeof accountTypes)[number]
@@ -42,3 +44,20 @@ export type QuizT = {
     questions:[mcqT, ...mcqT[]],
     level:string
 }
+
+export type navSectionT = {
+  title: string;
+  data: (
+    | {
+        icon: LucideIcon;
+        title: string;
+        link: Href;
+      }
+    | {
+        icon: LucideIcon;
+        title: string;
+        action: VoidFunction;
+        danger?: boolean;
+      }
+  )[];
+};

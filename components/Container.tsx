@@ -4,17 +4,21 @@ import React from "react";
 const Container = ({
   full,
   paddingX,
+  paddingY,
   children,
   className,
 }: {
   full?: boolean;
   paddingX?: boolean;
+  paddingY?: boolean;
   className?: string;
   children: React.ReactNode;
 }) => {
   return (
     <View
-      className={`${full && "flex-1"} ${paddingX && " p-5"} ${className ?? ""}`}
+      className={`${full && "flex-1"} ${paddingX && " px-5"}  ${
+        paddingY && " py-5"
+      } ${className ?? ""}`}
     >
       {children}
     </View>

@@ -1,6 +1,8 @@
 import MTNmomo from "@/assets/images/mtn-momo.svg";
 import OrangeMoney from "@/assets/images/orange-money.svg";
 import CreditCard from "@/assets/images/mastercard.svg";
+import { navSectionT } from "@/types";
+import { BadgeCheck, BellDot, Copy, FileQuestionMark, FileText, GraduationCap, Languages, Layers, LockKeyhole, LogOut, MessageCircleHeart, Shield, Trash2, Users, WalletCards } from "lucide-react-native";
 
 export const languages = ["english", "french"] as const
 export const accountTypes =["parent" , "student"] as const
@@ -29,3 +31,54 @@ export const paymentOptionsDetails:{name:(typeof paymentMethods)[number],
     },
 ]
 export const academicSystems = ["english", "french"] as const
+
+export const childNavMenu: navSectionT[] = [
+  {
+    title: "Account",
+    data: [
+      { icon: LockKeyhole, title: "Security", link: "/" },
+      { icon: Shield, title: "Privacy", link: "/" },
+    ],
+  },
+  {
+    title: "Student Progress",
+    data: [
+      { icon: GraduationCap , title: "Academic Progress", link: "/" },
+      { icon: WalletCards, title: "Library", link: "/" },
+    ],
+  },
+  {
+    title: "Help & Support",
+    data: [
+      { icon: FileText , title: "About Leewah", link: "/" },
+      { icon: Copy, title: "Terms & Conditions", link: "/" },
+      { icon: MessageCircleHeart, title: "Contact Support", link: "/" },
+      { icon: FileQuestionMark, title: "FAQs", link: "/" },
+    ],
+  },
+  {
+    title: "Settings",
+    data: [
+      { icon: Languages , title: "Language", link: "/" },
+      { icon: BadgeCheck, title: "KYC Verification", link: "/" },
+      { icon: BellDot, title: "Notification", link: "/" },
+      { icon: Layers, title: "Back Up", link: "/" },
+      { icon: LogOut, title: "Logout", action: ()=>{} },
+      { icon: Trash2, title: "Delete account", action: ()=>{}, danger:true },
+    ],
+  },
+] as const;
+
+export const parentNavMenu = childNavMenu.map(item=>{
+    if (item.title.toLowerCase() === "account") {
+        item = {...item, data:[{
+            icon:Users,
+            title:"Children",
+            link:"/"
+        }, ...item.data]}
+    }
+    else if (item.title.toLowerCase() === "student progress") {
+        item = {...item, data:[item.data[0]]}
+    }
+    return item
+})
