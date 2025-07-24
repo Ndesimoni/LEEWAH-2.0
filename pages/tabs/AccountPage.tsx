@@ -10,10 +10,11 @@ import { ChevronRight, PenLine } from "lucide-react-native";
 import { Text } from "@/components/ui/text";
 import { Divider } from "@/components/ui/divider";
 import { Icon } from "@/components/ui/icon";
-import { childNavMenu, parentNavMenu } from "@/constants";
+import { childNavMenu, isParent, parentNavMenu } from "@/constants";
+import { router } from "expo-router";
+import { navItem } from "@/types";
 
 const AccountPage = () => {
-  const isParent = false;
   return (
     <Container full>
       <Container paddingX className=" gap-2">
@@ -69,7 +70,16 @@ const AccountPage = () => {
           const { item } = info;
           const ItemIcon = info.item.icon;
           return (
-            <Pressable className="py-2">
+            <Pressable
+              className="py-2"
+              onPress={() => {
+                if ("link" in item) {
+                  router.push(item.link);
+                } else if (item.action) {
+                  item.action();
+                }
+              }}
+            >
               <Container paddingX>
                 <HStack space="md">
                   <Icon

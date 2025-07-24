@@ -45,10 +45,7 @@ export type QuizT = {
     level:string
 }
 
-export type navSectionT = {
-  title: string;
-  data: (
-    | {
+export type navItem =  {
         icon: LucideIcon;
         title: string;
         link: Href;
@@ -59,5 +56,8 @@ export type navSectionT = {
         action: VoidFunction;
         danger?: boolean;
       }
-  )[];
+
+export type navSectionT = {
+  title: string;
+  data: navItem[];
 };

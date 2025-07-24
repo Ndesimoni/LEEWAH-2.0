@@ -150,16 +150,27 @@ const Input = <T extends FieldValues, K extends string>({
                     </Pressable>
                   );
                 }}
+                className={"p-4"}
               >
                 {type.options.map((item) => (
                   <MenuItem
                     key={item.value}
+                    className={`  ${
+                      item.value === field.value && "bg-primary-100"
+                    }`}
                     textValue={item.value}
                     onPress={() => {
                       field.onChange(item.value);
                     }}
                   >
-                    <MenuItemLabel size="lg">{item.displayText}</MenuItemLabel>
+                    <MenuItemLabel
+                      className={` font-medium  ${
+                        item.value === field.value && "text-primary-500"
+                      }`}
+                      size="lg"
+                    >
+                      {item.displayText}
+                    </MenuItemLabel>
                   </MenuItem>
                 ))}
               </Menu>

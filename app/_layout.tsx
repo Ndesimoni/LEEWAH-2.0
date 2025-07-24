@@ -40,7 +40,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/tabs/account");
+        router.push("/stacks/students/academic-progress");
       }, 1000);
     }
   }, [loaded]);

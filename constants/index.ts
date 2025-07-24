@@ -43,7 +43,7 @@ export const childNavMenu: navSectionT[] = [
   {
     title: "Student Progress",
     data: [
-      { icon: GraduationCap , title: "Academic Progress", link: "/" },
+      { icon: GraduationCap , title: "Academic Progress", link: "/stacks/students/academic-progress" },
       { icon: WalletCards, title: "Library", link: "/" },
     ],
   },
@@ -74,7 +74,7 @@ export const parentNavMenu = childNavMenu.map(item=>{
         item = {...item, data:[{
             icon:Users,
             title:"Children",
-            link:"/"
+            link:"/stacks/students"
         }, ...item.data]}
     }
     else if (item.title.toLowerCase() === "student progress") {
@@ -82,3 +82,6 @@ export const parentNavMenu = childNavMenu.map(item=>{
     }
     return item
 })
+
+export const demoProfileImage = "https://images.unsplash.com/photo-1585850728611-dd6ba5c490fc?q=80&w=386&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+export const isParent = true;
