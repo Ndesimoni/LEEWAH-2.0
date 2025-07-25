@@ -4,6 +4,7 @@ import { Tabs } from "expo-router";
 import { Icon } from "@/components/ui/icon";
 import { Home, LayoutDashboard, UserRound, Wallet } from "lucide-react-native";
 import { grantCameraPermission } from "@/utils";
+import DocumentVerificationProvider from "@/components/context/DocumentVerificationProvider";
 
 const _layout = () => {
   useEffect(() => {
@@ -11,70 +12,80 @@ const _layout = () => {
   }, []);
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: "#1957B4",
-        animation: "shift",
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "Home",
-          tabBarIcon: ({ focused }) => {
-            return (
-              <Icon
-                className={`${focused && " text-primary-500 fill-primary-500"}`}
-                as={Home}
-              />
-            );
-          },
-          headerShown: false,
+    <>
+      <Tabs
+        screenOptions={{
+          tabBarActiveTintColor: "#1957B4",
+          animation: "shift",
         }}
-      />
-      <Tabs.Screen
-        name="wallet"
-        options={{
-          title: "Wallet",
-          tabBarIcon: ({ focused }) => {
-            return (
-              <Icon
-                className={`${focused && " text-primary-500 fill-primary-500"}`}
-                as={Wallet}
-              />
-            );
-          },
-        }}
-      />
-      <Tabs.Screen
-        name="dashboard"
-        options={{
-          title: "Dashboard",
-          tabBarIcon: ({ focused }) => {
-            return (
-              <Icon
-                className={`${focused && " text-primary-500 fill-primary-500"}`}
-                as={LayoutDashboard}
-              />
-            );
-          },
-        }}
-      />
-      <Tabs.Screen
-        name="account"
-        options={{
-          title: "Account",
-          tabBarIcon: ({ focused }) => {
-            return (
-              <Icon
-                className={`${focused && " text-primary-500 fill-primary-500"}`}
-                as={UserRound}
-              />
-            );
-          },
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: "Home",
+            tabBarIcon: ({ focused }) => {
+              return (
+                <Icon
+                  className={`${
+                    focused && " text-primary-500 fill-primary-500"
+                  }`}
+                  as={Home}
+                />
+              );
+            },
+            headerShown: false,
+          }}
+        />
+        <Tabs.Screen
+          name="wallet"
+          options={{
+            title: "Wallet",
+            tabBarIcon: ({ focused }) => {
+              return (
+                <Icon
+                  className={`${
+                    focused && " text-primary-500 fill-primary-500"
+                  }`}
+                  as={Wallet}
+                />
+              );
+            },
+          }}
+        />
+        <Tabs.Screen
+          name="dashboard"
+          options={{
+            title: "Dashboard",
+            tabBarIcon: ({ focused }) => {
+              return (
+                <Icon
+                  className={`${
+                    focused && " text-primary-500 fill-primary-500"
+                  }`}
+                  as={LayoutDashboard}
+                />
+              );
+            },
+          }}
+        />
+        <Tabs.Screen
+          name="account"
+          options={{
+            title: "Account",
+            tabBarIcon: ({ focused }) => {
+              return (
+                <Icon
+                  className={`${
+                    focused && " text-primary-500 fill-primary-500"
+                  }`}
+                  as={UserRound}
+                />
+              );
+            },
+          }}
+        />
+      </Tabs>
+    </>
   );
 };
 

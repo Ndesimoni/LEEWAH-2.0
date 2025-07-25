@@ -1,5 +1,5 @@
 import { LucideIcon } from "lucide-react-native";
-import { academicSystems, accountTypes, languages, paymentMethods, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
+import { academicSystems, accountTypes, documentVerificationStatus, documentVerificationTypes, languages, notificationsTypes, paymentMethods, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
 import { Href } from "expo-router";
 
 export type languagesT = (typeof languages)[number]
@@ -61,3 +61,7 @@ export type navSectionT = {
   title: string;
   data: navItem[];
 };
+
+export type notificationsTypesT = (typeof notificationsTypes)[number]
+export type documentVerificationTypesT = (typeof documentVerificationTypes)[number]
+export type documentVerificationStatusT = (typeof documentVerificationStatus)[number]

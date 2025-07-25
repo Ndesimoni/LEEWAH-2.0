@@ -71,9 +71,9 @@ import {
 } from "@/components/ui/drawer";
 import VideoScreen from "@/components/VideoPlayer";
 import { router } from "expo-router";
+import VerificationCards from "@/components/VerificationCards";
+import VerificationOptionsPopOvers from "@/components/VerificationOptionsPopOvers";
 const HomePage = () => {
-  const [showFaceVerifyModal, setShowFaceVerifyModal] = useState(false);
-  const [showDocumentVerifyModal, setShowDocumentVerifyModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [lastLearnigProgress, setLastLearnigProgress] = useState(15);
   const [listOfActionsToComplete, setListOfActionsToComplete] = useState<
@@ -108,12 +108,6 @@ const HomePage = () => {
     },
   ]);
 
-  function toggleFaceVerifyModal() {
-    setShowFaceVerifyModal(!showFaceVerifyModal);
-  }
-  function toggleDocumentVerifyModal() {
-    setShowDocumentVerifyModal(!showDocumentVerifyModal);
-  }
   function toggleHelpModal() {
     setShowHelpModal(!showHelpModal);
   }
@@ -178,61 +172,7 @@ const HomePage = () => {
                 </VStack>
               </Box>
             </HStack>
-            <Box className=" gap-4">
-              <Heading size="sm" className=" text-typography-400 uppercase">
-                Verification
-              </Heading>
-              <VStack space="md">
-                <HStack
-                  space="md"
-                  className=" justify-between items-center p-2 border rounded-md border-typography-100"
-                >
-                  <Box className="gap-1">
-                    <Text size="sm" bold>
-                      Selfie
-                    </Text>
-                    <Text size="sm">Verify your facial id</Text>
-                  </Box>
-                  <Button
-                    size="sm"
-                    className=" bg-primary-100 rounded-full"
-                    onPress={toggleFaceVerifyModal}
-                  >
-                    <ButtonText className=" text-typography-950">
-                      Start now
-                    </ButtonText>
-                    <ButtonIcon
-                      className=" text-typography-950 bg-primary-200 rounded-full p-2"
-                      as={ChevronRight}
-                    />
-                  </Button>
-                </HStack>
-                <HStack
-                  space="md"
-                  className=" justify-between items-center p-2 border rounded-md border-typography-100"
-                >
-                  <Box className="gap-1 ">
-                    <Text size="sm" bold>
-                      Documents
-                    </Text>
-                    <Text size="sm">Verify your documents </Text>
-                  </Box>
-                  <Button
-                    size="sm"
-                    className=" bg-primary-100 rounded-full"
-                    onPress={toggleDocumentVerifyModal}
-                  >
-                    <ButtonText className=" text-typography-950">
-                      Start now
-                    </ButtonText>
-                    <ButtonIcon
-                      className=" text-typography-950 bg-primary-200 rounded-full p-2"
-                      as={ChevronRight}
-                    />
-                  </Button>
-                </HStack>
-              </VStack>
-            </Box>
+            <VerificationCards />
             {Boolean(listOfActionsToComplete.length) && (
               <Box className=" gap-4">
                 <HStack space="sm" className=" items-center justify-between">
@@ -336,7 +276,7 @@ const HomePage = () => {
                 <Button
                   size="sm"
                   className=" bg-primary-100 rounded-full"
-                  onPress={toggleDocumentVerifyModal}
+                  onPress={() => {}}
                 >
                   <ButtonText className=" text-typography-950">
                     Explore
@@ -367,11 +307,7 @@ const HomePage = () => {
                     Make education accessible. Every donation counts!
                   </Text>
                 </Box>
-                <Button
-                  size="sm"
-                  className=" rounded-full"
-                  onPress={toggleDocumentVerifyModal}
-                >
+                <Button size="sm" className=" rounded-full" onPress={() => {}}>
                   <ButtonText>Donate Now</ButtonText>
                 </Button>
               </HStack>
@@ -379,111 +315,7 @@ const HomePage = () => {
           </ScrollView>
         </SafeAreaView>
       </Container>
-      {true && (
-        //@ts-ignore
-        <Modal isOpen={showFaceVerifyModal} onClose={toggleFaceVerifyModal}>
-          <ModalBackdrop onPress={toggleFaceVerifyModal}>
-            <Pressable
-              className="flex-1 w-full"
-              onPress={toggleFaceVerifyModal}
-            ></Pressable>
-          </ModalBackdrop>
-          <ModalContent
-            className={
-              " flex-1 bg-transparent border-transparent justify-end w-screen"
-            }
-          >
-            <VStack
-              space="xl"
-              className=" bg-white rounded-2xl  px-4 py-12 items-center"
-            >
-              <Icon
-                size="xl"
-                className=" w-10 h-10 rotate-180 text-secondary-700"
-                as={Info}
-              />
-              <Heading>Get Verified</Heading>
-              <Text className=" text-center ">
-                To ensure your account is secure, please verify your identity.
-              </Text>
-              <Box className=" gap-2 py-4">
-                <Button
-                  className=" rounded-xl"
-                  onPress={() => {
-                    router.push("/stacks/face-verification");
-                    toggleFaceVerifyModal();
-                  }}
-                >
-                  <ButtonText>Start Verification</ButtonText>
-                </Button>
-                <Button
-                  className=" rounded-xl"
-                  variant="link"
-                  onPress={toggleFaceVerifyModal}
-                >
-                  <ButtonText>Remind me later</ButtonText>
-                </Button>
-              </Box>
-            </VStack>
-          </ModalContent>
-        </Modal>
-      )}
-
-      {true && (
-        //@ts-ignore
-        <Drawer
-          isOpen={showDocumentVerifyModal}
-          onClose={toggleDocumentVerifyModal}
-          size="sm"
-          anchor="bottom"
-        >
-          <Pressable
-            className="flex-1 py-10 w-screen"
-            onPress={toggleDocumentVerifyModal}
-          >
-            <DrawerBackdrop />
-          </Pressable>
-          <DrawerContent className={" rounded-t-3xl h-[40vh] "}>
-            <DrawerHeader className="rounded-t-2xl">
-              <Box>
-                <Heading>Select Document Type</Heading>
-                <Text>
-                  Upload proof of your identity by submitting a document below
-                </Text>
-              </Box>
-            </DrawerHeader>
-            <DrawerBody className=" gap-8">
-              <Button
-                size="lg"
-                variant="link"
-                className=" justify-start"
-                onPress={() => {
-                  router.push("/stacks/document-verification");
-                  toggleDocumentVerifyModal();
-                }}
-              >
-                <ButtonIcon as={UserSquare} />
-                <ButtonText className=" text-typography-800">
-                  National ID
-                </ButtonText>
-              </Button>
-              <Button size="lg" variant="link" className=" justify-start">
-                <ButtonIcon as={Globe} />
-                <ButtonText className=" text-typography-800">
-                  Passport
-                </ButtonText>
-              </Button>
-              <Button size="lg" variant="link" className=" justify-start">
-                <ButtonIcon as={FileText} />
-                <ButtonText className=" text-typography-800">
-                  Driver's License
-                </ButtonText>
-              </Button>
-            </DrawerBody>
-          </DrawerContent>
-        </Drawer>
-      )}
-
+      <VerificationOptionsPopOvers />
       {true && (
         //@ts-ignore
         <Drawer

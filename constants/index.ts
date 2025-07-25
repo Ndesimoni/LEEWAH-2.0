@@ -59,9 +59,9 @@ export const childNavMenu: navSectionT[] = [
   {
     title: "Settings",
     data: [
-      { icon: Languages , title: "Language", link: "/" },
-      { icon: BadgeCheck, title: "KYC Verification", link: "/" },
-      { icon: BellDot, title: "Notification", link: "/" },
+      { icon: Languages , title: "Language", link: "/stacks/language" },
+      { icon: BadgeCheck, title: "KYC Verification", link: "/stacks/security/kyc-list" },
+      { icon: BellDot, title: "Notification", link: "/stacks/notifications/settings" },
       { icon: Layers, title: "Back Up", link: "/" },
       { icon: LogOut, title: "Logout", action: ()=>{} },
       { icon: Trash2, title: "Delete account", action: ()=>{}, danger:true },
@@ -82,6 +82,14 @@ export const parentNavMenu = childNavMenu.map(item=>{
     }
     return item
 })
+export const notificationsTypes = [
+  "unusual activity",
+  "new sign in",
+  "news",
+  "new features",
+] as const;
 
 export const demoProfileImage = "https://images.unsplash.com/photo-1585850728611-dd6ba5c490fc?q=80&w=386&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 export const isParent = true;
+export const documentVerificationTypes = ["National ID", "Passport", "Driver's License"] as const
+export const documentVerificationStatus = ["pending", "verified","failed"] as const

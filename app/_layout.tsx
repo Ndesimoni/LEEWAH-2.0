@@ -7,6 +7,7 @@ import { router, Slot, Stack } from "expo-router";
 
 import "../global.css";
 import ToastContextProvider from "@/components/context/ToastContextProvider";
+import DocumentVerificationProvider from "@/components/context/DocumentVerificationProvider";
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -40,7 +41,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/stacks/students/academic-progress");
+        router.push("/tabs");
       }, 1000);
     }
   }, [loaded]);
@@ -60,7 +61,9 @@ function RootLayoutNav() {
   return (
     <GluestackUIProvider mode={"light"}>
       <ToastContextProvider>
-        <Stack screenOptions={{ headerShown: false }}></Stack>
+        <DocumentVerificationProvider>
+          <Stack screenOptions={{ headerShown: false }}></Stack>
+        </DocumentVerificationProvider>
       </ToastContextProvider>
     </GluestackUIProvider>
   );
