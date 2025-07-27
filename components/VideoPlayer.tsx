@@ -10,8 +10,8 @@ export default function VideoScreen({
   setProgress,
 }: {
   videoSource: string;
-  progress: number;
-  setProgress(progress: number): void;
+  progress?: number;
+  setProgress?: (progress: number) => void;
 }) {
   const videoSource1 =
     "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
@@ -24,15 +24,15 @@ export default function VideoScreen({
     isPlaying: player.playing,
   });
 
-  useEffect(() => {
-    !isPlaying &&
-      loaded.current &&
-      setProgress(Math.floor((player.currentTime / player.duration) * 100));
-    if (!loaded.current) {
-      player.seekBy(Math.floor((player.duration * progress) / 100));
-      loaded.current = true;
-    }
-  }, [isPlaying]);
+  // useEffect(() => {
+  //   !isPlaying &&
+  //     loaded.current &&
+  //     setProgress(Math.floor((player.currentTime / player.duration) * 100));
+  //   if (!loaded.current) {
+  //     player.seekBy(Math.floor((player.duration * progress) / 100));
+  //     loaded.current = true;
+  //   }
+  // }, [isPlaying]);
 
   return (
     <View className="w-full aspect-video rounded-2xl overflow-hidden">

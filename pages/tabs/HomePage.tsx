@@ -73,6 +73,8 @@ import VideoScreen from "@/components/VideoPlayer";
 import { router } from "expo-router";
 import VerificationCards from "@/components/VerificationCards";
 import VerificationOptionsPopOvers from "@/components/VerificationOptionsPopOvers";
+import LibraryCard from "@/components/LibraryCard";
+import { libraries } from "../stacks/library/LibraryListPage";
 const HomePage = () => {
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [lastLearnigProgress, setLastLearnigProgress] = useState(15);
@@ -113,7 +115,7 @@ const HomePage = () => {
   }
   return (
     <>
-      <Container full paddingX>
+      <Container full paddingX className=" pb-20">
         <SafeAreaView className=" gap-6">
           <HStack space="sm" className=" justify-between items-center">
             <HStack space="md" className=" items-center">
@@ -225,36 +227,8 @@ const HomePage = () => {
                   Continue learning
                 </Heading>
               </HStack>
-              <Box className="gap-4 p-4 rounded-lg bg-typography-50 border border-typography-100 ">
-                <HStack space="md" className=" items-center">
-                  <Icon className=" text-primary-500" as={BookOpen} />
-                  <Text size="sm">{"Mathematics Past question"}</Text>
-                </HStack>
-                <HStack space="md" className=" items-center">
-                  <Box className="w-1/2">
-                    <Text size="md" numberOfLines={1} bold>
-                      {"Chapter 1 Algebra level 7"}
-                    </Text>
-                  </Box>
-                  <Box className="w-1/2">
-                    <Text
-                      size="sm"
-                      className=" text-end"
-                    >{`Progress ${lastLearnigProgress}%`}</Text>
-                  </Box>
-                </HStack>
-                <Progress value={lastLearnigProgress} size={"md"}>
-                  <ProgressFilledTrack />
-                </Progress>
-                <Button size="sm" className=" bg-primary-100 rounded-full">
-                  <ButtonText className=" text-typography-950">
-                    Continue reading
-                  </ButtonText>
-                  <ButtonIcon
-                    className=" text-typography-950 bg-primary-200 rounded-full p-2"
-                    as={ChevronRight}
-                  />
-                </Button>
+              <Box>
+                <LibraryCard {...libraries[0]} />
               </Box>
             </Box>
             <Box className=" gap-4">

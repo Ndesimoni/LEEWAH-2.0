@@ -81,3 +81,20 @@ export type paymentHistoryT = {
   amount:number,
   fundingMode?:paymentModesT
 }
+
+type lessonPartT = {
+  video:string,
+  title:string,
+  description:string
+}|{
+    title:string,
+    blocks:{heading:string, paragraphs:string[]}[]
+}
+
+export type lessonT =  {
+  id: string;
+  subject: string;
+  topic: string;
+  parts:lessonPartT[],
+  rating:number,
+}
