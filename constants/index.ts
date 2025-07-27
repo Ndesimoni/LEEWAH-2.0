@@ -11,6 +11,7 @@ export const paymentStates = ["due", "upcoming", "completed"] as const;
 export const subscriptionModes = ["One time", "Installment"] as const;
 export const currency = "FCFA"
 export const paymentMethods = ["MTN MoMo", "Orange Mobile Money", "Credit Card"] as const
+export const paymentModes = ["momo", "card"] as const
 export const paymentOptionsDetails:{name:(typeof paymentMethods)[number],
     description:string
     icon: any}[] = [
@@ -93,3 +94,4 @@ export const demoProfileImage = "https://images.unsplash.com/photo-1585850728611
 export const isParent = true;
 export const documentVerificationTypes = ["National ID", "Passport", "Driver's License"] as const
 export const documentVerificationStatus = ["pending", "verified","failed"] as const
+

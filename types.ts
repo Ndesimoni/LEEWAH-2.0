@@ -1,5 +1,5 @@
 import { LucideIcon } from "lucide-react-native";
-import { academicSystems, accountTypes, documentVerificationStatus, documentVerificationTypes, languages, notificationsTypes, paymentMethods, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
+import { academicSystems, accountTypes, documentVerificationStatus, documentVerificationTypes, languages, notificationsTypes, paymentMethods, paymentModes, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
 import { Href } from "expo-router";
 
 export type languagesT = (typeof languages)[number]
@@ -7,6 +7,7 @@ export type accountTypesT = (typeof accountTypes)[number]
 export type socialSignInOptionsT = (typeof socialSignInOptions)[number]
 export type paymentStatesT = (typeof paymentStates)[number];
 export type paymentMethodsT = (typeof paymentMethods)[number];
+export type paymentModesT = (typeof paymentModes)[number];
 export type subscriptionModesT = (typeof subscriptionModes)[number];
 export type academicSystemsT = (typeof academicSystems)[number];
 
@@ -65,3 +66,18 @@ export type navSectionT = {
 export type notificationsTypesT = (typeof notificationsTypes)[number]
 export type documentVerificationTypesT = (typeof documentVerificationTypes)[number]
 export type documentVerificationStatusT = (typeof documentVerificationStatus)[number]
+export type creditCardT= {
+  number: string;
+  exp: `${string}/${string}`;
+  code: string;
+  isDefault?: boolean;
+  type: "visa" | "mastercard";
+};
+
+export type paymentHistoryT = {
+  id:string,
+  title:string,
+  date:string,
+  amount:number,
+  fundingMode?:paymentModesT
+}
