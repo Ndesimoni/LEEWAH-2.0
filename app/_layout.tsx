@@ -41,7 +41,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/stacks/support/faqs");
+        router.push("/stacks/support/ai-chat");
       }, 1000);
     }
   }, [loaded]);

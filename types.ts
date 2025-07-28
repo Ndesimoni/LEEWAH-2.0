@@ -120,3 +120,14 @@ export type notificationT = {
   category:string,
   id:string
 }
+
+export type tutorT = {
+  id:string,
+  tutorPicture:string,
+  tutorName:string,
+  experience:number,
+  certification:string,
+  subjects:string[],
+  about:string,
+  rating:number
+}
