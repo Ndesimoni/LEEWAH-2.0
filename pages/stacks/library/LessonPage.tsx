@@ -17,6 +17,7 @@ import {
   Video,
 } from "lucide-react-native";
 import { Button, ButtonText } from "@/components/ui/button";
+import HeadingParagraphsBlocks from "@/components/HeadingParagraphsBlocks";
 
 const LessonPage = () => {
   const { id, part } = useLocalSearchParams<{ id: string; part?: string }>();
@@ -66,14 +67,7 @@ const LessonPage = () => {
           ) : (
             <>
               {lessonPart.blocks.map((item) => {
-                return (
-                  <Box key={item.heading} className=" gap-4 py-4">
-                    <Heading size="md">{item.heading}</Heading>
-                    {item.paragraphs.map((paragraph, index) => (
-                      <Text key={`p-${index}`}>{paragraph}</Text>
-                    ))}
-                  </Box>
-                );
+                return <HeadingParagraphsBlocks key={item.heading} {...item} />;
               })}
             </>
           )}

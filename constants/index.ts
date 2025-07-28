@@ -94,4 +94,4 @@ export const demoProfileImage = "https://images.unsplash.com/photo-1585850728611
 export const isParent = true;
 export const documentVerificationTypes = ["National ID", "Passport", "Driver's License"] as const
 export const documentVerificationStatus = ["pending", "verified","failed"] as const
-
+export const donationCategories = ["urgent", "school", "project", "student"] as const

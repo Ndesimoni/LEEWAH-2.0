@@ -32,3 +32,10 @@ export async function getImageFromGallery (){
     }
     return result.assets[0]
 }
+
+export function getMonthDay(dateStr: string): string {
+  const date = new Date(dateStr);
+  const month = date.toLocaleString("en-US", { month: "long" }).toLowerCase();
+  const day = date.getDate();
+  return `${month} ${day}`;
+}

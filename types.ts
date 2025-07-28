@@ -1,5 +1,5 @@
 import { LucideIcon } from "lucide-react-native";
-import { academicSystems, accountTypes, documentVerificationStatus, documentVerificationTypes, languages, notificationsTypes, paymentMethods, paymentModes, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
+import { academicSystems, accountTypes, documentVerificationStatus, documentVerificationTypes, donationCategories, languages, notificationsTypes, paymentMethods, paymentModes, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
 import { Href } from "expo-router";
 
 export type languagesT = (typeof languages)[number]
@@ -82,13 +82,15 @@ export type paymentHistoryT = {
   fundingMode?:paymentModesT
 }
 
+export type headingParagraphsBlocksT = {heading:string, paragraphs:string[]}
+
 type lessonPartT = {
   video:string,
   title:string,
   description:string
 }|{
     title:string,
-    blocks:{heading:string, paragraphs:string[]}[]
+    blocks: headingParagraphsBlocksT[]
 }
 
 export type lessonT =  {
@@ -97,4 +99,16 @@ export type lessonT =  {
   topic: string;
   parts:lessonPartT[],
   rating:number,
+}
+
+export type donationsCampaignT= {
+  id:string,
+  image:string,
+  title: string,
+  description:string,
+  amountTargeted:number,
+  amountReceived:number,
+  endDate:string,
+  category: (typeof donationCategories)[number],
+  story:headingParagraphsBlocksT[]
 }
