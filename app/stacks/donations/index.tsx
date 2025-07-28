@@ -1,3 +1,3 @@
-import DonationsListPage from "@/pages/donations/DonationsListPage";
+import DonationsListPage from "@/pages/stacks/donations/DonationsListPage";
 
 export default DonationsListPage;

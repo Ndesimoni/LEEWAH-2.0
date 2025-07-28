@@ -1,3 +1,3 @@
-import CampaignPage from "@/pages/donations/CampaignPage";
+import CampaignPage from "@/pages/stacks/donations/CampaignPage";
 
 export default CampaignPage;
