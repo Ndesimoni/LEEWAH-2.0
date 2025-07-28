@@ -37,7 +37,7 @@ export const childNavMenu: navSectionT[] = [
   {
     title: "Account",
     data: [
-      { icon: LockKeyhole, title: "Security", link: "/" },
+      { icon: LockKeyhole, title: "Security", link: "/stacks/security/change-password" },
       { icon: Shield, title: "Privacy", link: "/" },
     ],
   },
@@ -45,7 +45,7 @@ export const childNavMenu: navSectionT[] = [
     title: "Student Progress",
     data: [
       { icon: GraduationCap , title: "Academic Progress", link: "/stacks/students/academic-progress" },
-      { icon: WalletCards, title: "Library", link: "/" },
+      { icon: WalletCards, title: "Library", link: "/stacks/library" },
     ],
   },
   {
@@ -53,8 +53,8 @@ export const childNavMenu: navSectionT[] = [
     data: [
       { icon: FileText , title: "About Leewah", link: "/" },
       { icon: Copy, title: "Terms & Conditions", link: "/" },
-      { icon: MessageCircleHeart, title: "Contact Support", link: "/" },
-      { icon: FileQuestionMark, title: "FAQs", link: "/" },
+      { icon: MessageCircleHeart, title: "Contact Support", link: "/stacks/support" },
+      { icon: FileQuestionMark, title: "FAQs", link: "/stacks/support/faqs" },
     ],
   },
   {

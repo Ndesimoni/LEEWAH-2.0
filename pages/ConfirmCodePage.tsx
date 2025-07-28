@@ -63,7 +63,7 @@ const ConfirmCodePage = () => {
           <VStack space="md">
             <Heading size="2xl">Email Verification</Heading>
             <Text>Enter the OTP that was sent to {email}.</Text>
-            <View className=" relative py-4">
+            <View className=" relative py-16">
               <HStack space="md" className=" justify-center">
                 {codeBoxs.map((item, index) => (
                   <Box
@@ -76,7 +76,7 @@ const ConfirmCodePage = () => {
                   </Box>
                 ))}
               </HStack>
-              <Box className=" absolute w-full h-full ">
+              <Box className=" absolute inset-0 ">
                 <TextInput
                   className=" h-full bg-transparent focus:outline-none focus:border-0 border-0 outline-none text-transparent cursor-none"
                   value={code}

@@ -56,7 +56,11 @@ function AccountTypeCard(
   }
 ) {
   return (
-    <Card className=" gap-4 bg-[#FEF9E7]" size={"lg"} variant={"filled"}>
+    <Card
+      className={`gap-4  ${props.name === "parent" && "bg-[#FEF9E7]"}`}
+      size={"lg"}
+      variant={"filled"}
+    >
       <HStack className="items-center justify-between">
         <Heading size="lg" className={"mb-1 capitalize"}>
           {props.name}

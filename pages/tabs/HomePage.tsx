@@ -64,7 +64,7 @@ import {
   DrawerHeader,
 } from "@/components/ui/drawer";
 import VideoScreen from "@/components/VideoPlayer";
-import { router } from "expo-router";
+import { Link, router } from "expo-router";
 import VerificationCards from "@/components/VerificationCards";
 import VerificationOptionsPopOvers from "@/components/VerificationOptionsPopOvers";
 import LibraryCard from "@/components/LibraryCard";
@@ -85,21 +85,27 @@ const HomePage = () => {
     {
       name: "fee",
       description: "Pay School Fees With Ease",
-      function: () => {},
+      function: () => {
+        router.push("/stacks/students/pay-fee");
+      },
       callToActionText: "Get started",
       icon: GraduationCap,
     },
     {
       name: "tutor",
       description: "Find Qualified Tutors Instantly",
-      function: () => {},
+      function: () => {
+        router.push("/stacks/tutors");
+      },
       callToActionText: "Explore tutors",
       icon: UserPen,
     },
     {
       name: "quiz",
       description: "Ace Your Exams With Past Questions",
-      function: () => {},
+      function: () => {
+        router.push("/stacks/past-questions");
+      },
       callToActionText: "View resources",
       icon: Files,
     },
@@ -110,8 +116,8 @@ const HomePage = () => {
   }
   return (
     <>
-      <Container full paddingX className=" pb-20">
-        <SafeAreaView className=" gap-6">
+      <Container full paddingX>
+        <SafeAreaView className=" gap-4 space-y-4">
           <HStack space="sm" className=" justify-between items-center">
             <HStack space="md" className=" items-center">
               <Avatar size={"lg"}>
@@ -135,39 +141,78 @@ const HomePage = () => {
               >
                 <MessageQuestion />
               </Pressable>
-              <Pressable>
+              <Pressable
+                onPress={() => {
+                  router.push("/stacks/notifications");
+                }}
+              >
                 <Bell />
               </Pressable>
             </HStack>
           </HStack>
-          <ScrollView className=" gap-6" showsVerticalScrollIndicator={false}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerClassName="gap-4 pb-20"
+          >
             <HStack className=" flex-wrap items-stretch">
-              <Box className="pr-1 py-2 w-1/2 ">
-                <VStack space="3xl" className=" p-4 bg-[#E1F2F5] rounded-lg">
+              <Pressable
+                className="pr-1 py-2 w-1/2 "
+                onPress={() => {
+                  router.push("/stacks/students/pay-fee");
+                }}
+              >
+                <VStack
+                  space="3xl"
+                  className=" p-4 bg-[#E1F2F5] rounded-lg flex-1"
+                >
                   <Home1 />
                   <Text numberOfLines={2} bold>
                     Pay School Fee
                   </Text>
                 </VStack>
-              </Box>
-              <Box className="pl-1 py-2 w-1/2">
-                <VStack space="3xl" className=" p-4 bg-[#E8F5E5] rounded-lg">
+              </Pressable>
+              <Pressable
+                className="pl-1 py-2 w-1/2"
+                onPress={() => {
+                  router.push("/stacks/past-questions");
+                }}
+              >
+                <VStack
+                  space="3xl"
+                  className=" p-4 bg-[#E8F5E5] rounded-lg flex-1"
+                >
                   <Home2 />
                   <Text bold>Access Past Exam Questions</Text>
                 </VStack>
-              </Box>
-              <Box className="pr-1 py-2 w-1/2">
-                <VStack space="3xl" className=" p-4 bg-[#F2EBB8] rounded-lg">
+              </Pressable>
+              <Pressable
+                className="pr-1 py-2 w-1/2"
+                onPress={() => {
+                  router.push("/stacks/evening-schools");
+                }}
+              >
+                <VStack
+                  space="3xl"
+                  className=" p-4 bg-[#F2EBB8] rounded-lg flex-1"
+                >
                   <Home3 />
                   <Text bold>Enroll in Evening Program</Text>
                 </VStack>
-              </Box>
-              <Box className="pl-1 py-2 w-1/2">
-                <VStack space="3xl" className=" p-4 bg-[#F5E4EF] rounded-lg">
+              </Pressable>
+              <Pressable
+                className="pl-1 py-2 w-1/2"
+                onPress={() => {
+                  router.push("/stacks/tutors");
+                }}
+              >
+                <VStack
+                  space="3xl"
+                  className=" p-4 bg-[#F5E4EF] rounded-lg flex-1"
+                >
                   <Home4 />
                   <Text bold>Explore Tutors</Text>
                 </VStack>
-              </Box>
+              </Pressable>
             </HStack>
             <VerificationCards />
             {Boolean(listOfActionsToComplete.length) && (
@@ -245,7 +290,9 @@ const HomePage = () => {
                 <Button
                   size="sm"
                   className=" bg-primary-100 rounded-full"
-                  onPress={() => {}}
+                  onPress={() => {
+                    router.push("/stacks/library");
+                  }}
                 >
                   <ButtonText className=" text-typography-950">
                     Explore
@@ -276,7 +323,13 @@ const HomePage = () => {
                     Make education accessible. Every donation counts!
                   </Text>
                 </Box>
-                <Button size="sm" className=" rounded-full" onPress={() => {}}>
+                <Button
+                  size="sm"
+                  className=" rounded-full"
+                  onPress={() => {
+                    router.push("/stacks/donations");
+                  }}
+                >
                   <ButtonText>Donate Now</ButtonText>
                 </Button>
               </HStack>
@@ -307,20 +360,32 @@ const HomePage = () => {
             </DrawerHeader>
             <DrawerBody className=" ">
               <Box className=" gap-4 py-2">
-                <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
-                  <HStack space="md" className=" items-center">
-                    <Message />
-                    <Text>Chat with an agent</Text>
-                  </HStack>
-                  <Icon as={ChevronRight} />
-                </Pressable>
-                <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
-                  <HStack space="md" className=" items-center">
-                    <MessageQuestion />
-                    <Text>FAQ</Text>
-                  </HStack>
-                  <Icon as={ChevronRight} />
-                </Pressable>
+                <Link
+                  href={"/stacks/support/chat"}
+                  onPress={toggleHelpModal}
+                  asChild
+                >
+                  <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
+                    <HStack space="md" className=" items-center">
+                      <Message />
+                      <Text>Chat with an agent</Text>
+                    </HStack>
+                    <Icon as={ChevronRight} />
+                  </Pressable>
+                </Link>
+                <Link
+                  href={"/stacks/support/faqs"}
+                  onPress={toggleHelpModal}
+                  asChild
+                >
+                  <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
+                    <HStack space="md" className=" items-center">
+                      <MessageQuestion />
+                      <Text>FAQ</Text>
+                    </HStack>
+                    <Icon as={ChevronRight} />
+                  </Pressable>
+                </Link>
               </Box>
               <SocialMediaLinks />
             </DrawerBody>

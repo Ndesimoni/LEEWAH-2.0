@@ -44,7 +44,12 @@ const AccountPage = () => {
                   <Text className="text-typography-50">Student - Grade 10</Text>
                   <Text className="text-typography-50">ABC High school</Text>
                 </Box>
-                <Button variant="link">
+                <Button
+                  variant="link"
+                  onPress={() => {
+                    router.push("/stacks/account/edit-profile");
+                  }}
+                >
                   <ButtonIcon className=" text-typography-50" as={PenLine} />
                 </Button>
               </HStack>

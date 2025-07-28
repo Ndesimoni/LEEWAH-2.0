@@ -126,8 +126,8 @@ const Input = <T extends FieldValues, K extends string>({
                         >
                           {field.value
                             ? type.options.find(
-                                (item) => item.value === field.value
-                              )!.displayText
+                                (item) => item.value == field.value
+                              )?.displayText || field.value
                             : type.placeholder
                             ? type.placeholder
                             : "Select"}

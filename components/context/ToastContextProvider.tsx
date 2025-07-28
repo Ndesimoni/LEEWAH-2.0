@@ -21,15 +21,17 @@ export const useToastContext = () => {
   return toast;
 };
 
-const ToastCard = (props: ToastCardPropsT) => {
+const ToastCard = ({ success = true, message }: ToastCardPropsT) => {
   return (
     <Center className=" p-6 gap-6 bg-white rounded-2xl">
       <Icon
-        className=" text-success-500 w-10 h-10"
-        as={props.success ? CheckCircle : CircleX}
+        className={`${
+          success ? "text-success-500 " : "text-error-500 "
+        } w-10 h-10 `}
+        as={success ? CheckCircle : CircleX}
       />
 
-      <Text>{props.message}</Text>
+      <Text>{message}</Text>
     </Center>
   );
 };

@@ -248,8 +248,7 @@ const AddStudentPage = () => {
                     // Background Linear Gradient
                     colors={["#F9C58D", "#60EFFF"]}
                     style={{
-                      width: "100%",
-                      height: "100%",
+                      inset: 0,
                       position: "absolute",
                     }}
                     start={{ x: 0, y: 0.3 }}
