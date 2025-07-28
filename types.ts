@@ -112,3 +112,10 @@ export type donationsCampaignT= {
   category: (typeof donationCategories)[number],
   story:headingParagraphsBlocksT[]
 }
+
+export type notificationT = {
+  time:string,
+  title:string,
+  message:string,
+  category:string
+}
