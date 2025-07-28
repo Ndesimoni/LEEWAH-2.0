@@ -41,7 +41,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/tabs");
+        // router.push("/tabs");
       }, 1000);
     }
   }, [loaded]);
