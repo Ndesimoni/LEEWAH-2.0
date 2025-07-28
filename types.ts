@@ -117,5 +117,6 @@ export type notificationT = {
   time:string,
   title:string,
   message:string,
-  category:string
+  category:string,
+  id:string
 }

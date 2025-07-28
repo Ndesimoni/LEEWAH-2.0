@@ -52,13 +52,7 @@ import Home2 from "@/assets/images/Home2.svg";
 import Home3 from "@/assets/images/Home3.svg";
 import Home4 from "@/assets/images/Home4.svg";
 import Message from "@/assets/images/message.svg";
-import LinkedIn from "@/assets/images/linkedin.svg";
-import Instagram from "@/assets/images/instagram.svg";
-import Facebook from "@/assets/images/Facebook.svg";
-import Whatsapp from "@/assets/images/whatsapp.svg";
-import Gmail from "@/assets/images/gmail.svg";
-import { Grid, GridItem } from "@/components/ui/grid";
-import { Tabs } from "expo-router";
+
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
 import {
@@ -75,6 +69,7 @@ import VerificationCards from "@/components/VerificationCards";
 import VerificationOptionsPopOvers from "@/components/VerificationOptionsPopOvers";
 import LibraryCard from "@/components/LibraryCard";
 import { libraries } from "../stacks/library/LibraryListPage";
+import SocialMediaLinks from "@/components/SocialMediaLinks";
 const HomePage = () => {
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [lastLearnigProgress, setLastLearnigProgress] = useState(15);
@@ -304,47 +299,30 @@ const HomePage = () => {
           >
             <DrawerBackdrop />
           </Pressable>
-          <DrawerContent className={" rounded-t-2xl h-[40vh]"}>
+          <DrawerContent className={" rounded-t-2xl h-[45vh]"}>
             <DrawerHeader className="rounded-t-2xl">
               <Box>
                 <Heading>How can we help?</Heading>
               </Box>
             </DrawerHeader>
-            <DrawerBody className=" gap-8">
-              <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
-                <HStack space="md" className=" items-center">
-                  <Message />
-                  <Text>Chat with an agent</Text>
-                </HStack>
-                <Icon as={ChevronRight} />
-              </Pressable>
-              <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
-                <HStack space="md" className=" items-center">
-                  <MessageQuestion />
-                  <Text>FAQ</Text>
-                </HStack>
-                <Icon as={ChevronRight} />
-              </Pressable>
-              <Box className=" gap-2">
-                <Text>Contact us on our social media outlets</Text>
-                <HStack space="xl" className=" items-center ">
-                  <Pressable>
-                    <LinkedIn />
-                  </Pressable>
-                  <Pressable>
-                    <Instagram />
-                  </Pressable>
-                  <Pressable>
-                    <Facebook />
-                  </Pressable>
-                  <Pressable>
-                    <Whatsapp />
-                  </Pressable>
-                  <Pressable>
-                    <Gmail />
-                  </Pressable>
-                </HStack>
+            <DrawerBody className=" ">
+              <Box className=" gap-4 py-2">
+                <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
+                  <HStack space="md" className=" items-center">
+                    <Message />
+                    <Text>Chat with an agent</Text>
+                  </HStack>
+                  <Icon as={ChevronRight} />
+                </Pressable>
+                <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
+                  <HStack space="md" className=" items-center">
+                    <MessageQuestion />
+                    <Text>FAQ</Text>
+                  </HStack>
+                  <Icon as={ChevronRight} />
+                </Pressable>
               </Box>
+              <SocialMediaLinks />
             </DrawerBody>
           </DrawerContent>
         </Drawer>

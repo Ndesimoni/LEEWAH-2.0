@@ -41,7 +41,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/stacks/notifications");
+        router.push("/stacks/support/faqs");
       }, 1000);
     }
   }, [loaded]);
