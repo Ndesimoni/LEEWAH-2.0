@@ -10,6 +10,7 @@ import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react-native";
 import VerificationCards from "@/components/VerificationCards";
 import VerificationOptionsPopOvers from "@/components/VerificationOptionsPopOvers";
+import { Stack } from "expo-router";
 
 const KYCListPage = () => {
   return (
@@ -17,6 +18,7 @@ const KYCListPage = () => {
       <VerificationCards />
 
       <VerificationOptionsPopOvers />
+      <Stack.Screen options={{ title: "KYC Verification" }} />
     </Container>
   );
 };

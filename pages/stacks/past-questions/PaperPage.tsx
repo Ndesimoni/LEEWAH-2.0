@@ -34,7 +34,7 @@ import {
   X,
 } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
-import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 import { pastQuestions } from "./PastQuestionsList";
 import { BlurView } from "expo-blur";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -496,6 +496,9 @@ const PaperPage = () => {
           </ModalContent>
         </Modal>
       }
+      <Stack.Screen
+        options={{ title: `${paper.level} ${paper.subject} ${paper.year}` }}
+      />
     </>
   );
 };

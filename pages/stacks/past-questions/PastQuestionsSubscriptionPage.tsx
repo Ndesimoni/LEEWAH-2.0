@@ -7,6 +7,7 @@ import { Check, ChevronRight } from "lucide-react-native";
 import { Icon } from "@/components/ui/icon";
 import { currency } from "@/constants";
 import { Heading } from "@/components/ui/heading";
+import { Stack } from "expo-router";
 
 const PastQuestionsSubscriptionPage = () => {
   return (
@@ -41,6 +42,7 @@ const PastQuestionsSubscriptionPage = () => {
           </Box>
         </Box>
       </Box>
+      <Stack.Screen options={{ title: "Subscription Plan" }} />
     </Container>
   );
 };

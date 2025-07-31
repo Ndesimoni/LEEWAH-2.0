@@ -13,7 +13,7 @@ import {
 import PaymentStatementCard from "@/components/PaymentStamentCard";
 import { payments } from "../payments/ListPaymentsPage";
 import { Check } from "lucide-react-native";
-import { Link, router } from "expo-router";
+import { Link, router, Stack } from "expo-router";
 
 const EvenSchoolPaymentPage = () => {
   const paymentInfo = payments[0];
@@ -56,6 +56,7 @@ const EvenSchoolPaymentPage = () => {
       >
         <ButtonText>Make Payment</ButtonText>
       </Button>
+      <Stack.Screen options={{ title: "School fees" }} />
     </Container>
   );
 };

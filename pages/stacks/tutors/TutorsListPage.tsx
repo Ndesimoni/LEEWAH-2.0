@@ -24,6 +24,7 @@ import { tutorT } from "@/types";
 import { demoProfileImage } from "@/constants";
 
 import TutorCard from "@/components/TutorCard";
+import { Stack } from "expo-router";
 
 export const tutors: tutorT[] = [
   {
@@ -68,6 +69,7 @@ const TutorsListPage = () => {
         renderItem={({ item }) => <TutorCard key={item.id} {...item} />}
         ItemSeparatorComponent={() => <Box className="py-2"></Box>}
       />
+      <Stack.Screen options={{ title: "Find a tutor" }} />
     </Container>
   );
 };

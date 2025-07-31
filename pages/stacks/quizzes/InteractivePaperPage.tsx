@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/checkbox";
 import { Check, FileText } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
-import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 
 import { BlurView } from "expo-blur";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -219,6 +219,8 @@ const InteractivePaperPage = () => {
           </Container>
         )}
       </Container>
+
+      <Stack.Screen options={{ title: "Interactive Practice" }} />
 
       {
         //@ts-ignore

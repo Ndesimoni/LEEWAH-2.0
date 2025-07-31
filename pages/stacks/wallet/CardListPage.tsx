@@ -20,7 +20,7 @@ import {
   DrawerContent,
   DrawerHeader,
 } from "@/components/ui/drawer";
-import { router } from "expo-router";
+import { router, Stack } from "expo-router";
 import Input from "@/components/Input";
 import { useForm } from "react-hook-form";
 import {
@@ -240,6 +240,7 @@ const CardListPage = () => {
           </DrawerContent>
         </Drawer>
       )}
+      <Stack.Screen options={{ title: "Cards" }} />
     </>
   );
 };

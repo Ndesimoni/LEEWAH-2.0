@@ -3,6 +3,7 @@ import { router, Stack } from "expo-router";
 import { Pressable } from "react-native";
 import { Icon } from "@/components/ui/icon";
 import { ChevronLeft } from "lucide-react-native";
+import { Box } from "@/components/ui/box";
 
 const _layout = () => {
   return (
@@ -18,6 +19,10 @@ const _layout = () => {
             <Icon as={ChevronLeft} />
           </Pressable>
         ),
+        headerBackground() {
+          return <Box className="w-full h-full bg-background-100"></Box>;
+        },
+        headerShadowVisible: true,
       }}
     />
   );

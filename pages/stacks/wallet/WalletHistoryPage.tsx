@@ -10,6 +10,7 @@ import { currency } from "@/constants";
 import { paymentHistoryT } from "@/types";
 import WalletHistoryCard from "@/components/WalletHistoryCard";
 import { Divider } from "@/components/ui/divider";
+import { Stack } from "expo-router";
 
 const tabs = ["Credits", "Payments"] as const;
 
@@ -65,6 +66,7 @@ const WalletHistoryPage = () => {
           </Box>
         )}
       />
+      <Stack.Screen options={{ title: "Wallet History" }} />
     </Container>
   );
 };

@@ -20,6 +20,7 @@ import { paymentStates } from "@/constants";
 import PaymentStatementCard, {
   PaymentStatementCardT,
 } from "@/components/PaymentStamentCard";
+import { Stack } from "expo-router";
 
 export const payments: PaymentStatementCardT[] = [
   {
@@ -130,20 +131,25 @@ const ListPaymentsPage = () => {
     setSelectedPaymentState(state);
   }
   return (
-    <Container full paddingX>
-      <GroupToggleButtons
-        options={paymentStates}
-        selected={selectedPaymentState}
-        updateFunc={toggleSelectedState}
-      />
-      <FlatList
-        className="mt-6"
-        data={payments.filter(
-          (item) => item.paymentState === selectedPaymentState
-        )}
-        renderItem={({ item }) => <PaymentStatementCard {...item} isListing />}
-      />
-    </Container>
+    <>
+      <Container full paddingX>
+        <GroupToggleButtons
+          options={paymentStates}
+          selected={selectedPaymentState}
+          updateFunc={toggleSelectedState}
+        />
+        <FlatList
+          className="mt-6"
+          data={payments.filter(
+            (item) => item.paymentState === selectedPaymentState
+          )}
+          renderItem={({ item }) => (
+            <PaymentStatementCard {...item} isListing />
+          )}
+        />
+      </Container>
+      <Stack.Screen options={{ title: "School fees Payments" }}></Stack.Screen>
+    </>
   );
 };
 

@@ -29,7 +29,7 @@ import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { Center } from "@/components/ui/center";
 import DonationCampaignCard from "@/components/DonationCampaignCard";
-import { Redirect, useLocalSearchParams } from "expo-router";
+import { Redirect, Stack, useLocalSearchParams } from "expo-router";
 import { campaigns } from "./DonationsListPage";
 import HeadingParagraphsBlocks from "@/components/HeadingParagraphsBlocks";
 import {
@@ -133,6 +133,7 @@ const CampaignPage = () => {
           <ButtonText>Donate Now</ButtonText>
         </Button>
       </Container>
+      <Stack.Screen options={{ title: "Donation campaign" }} />
     </ScrollView>
   );
 };

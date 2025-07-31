@@ -39,12 +39,7 @@ const DocumentVerificationProvider = ({ children }: PropsWithChildren) => {
   const [showDocumentVerifyModal, setShowDocumentVerifyModal] = useState(false);
   const [documentVerificationStates, setDocumentVerificationStates] = useState<
     DocumentVerificationContextT["documentVerificationStates"]
-  >([
-    {
-      type: "Selfie",
-      status: "pending",
-    },
-  ]);
+  >([]);
 
   function toggleFaceVerifyModal() {
     setShowFaceVerifyModal(!showFaceVerifyModal);

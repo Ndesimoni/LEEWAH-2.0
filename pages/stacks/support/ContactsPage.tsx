@@ -10,22 +10,26 @@ import Container from "@/components/Container";
 import SocialMediaLinks from "@/components/SocialMediaLinks";
 import { Heading } from "@/components/ui/heading";
 import { Box } from "@/components/ui/box";
-import { Link } from "expo-router";
+import { Link, Stack } from "expo-router";
+import { Divider } from "@/components/ui/divider";
 
 const ContactsPage = () => {
   return (
     <Container className=" gap-4" full paddingX paddingY>
-      <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
-        <HStack space="md" className=" items-center">
-          <Message />
-          <Text>Chat with an agent</Text>
-        </HStack>
-        <Icon as={ChevronRight} />
-      </Pressable>
+      <Link asChild href={"/stacks/support/chat"}>
+        <Pressable className=" p-4 border border-typography-100 rounded-lg flex flex-row  justify-between items-center">
+          <HStack space="md" className=" items-center">
+            <Message />
+            <Text>Chat with an agent</Text>
+          </HStack>
+          <Icon as={ChevronRight} />
+        </Pressable>
+      </Link>
+      <Divider />
       <Heading size="md" className=" uppercase text-typography-500">
         Get in touch
       </Heading>
-      <Box className=" gap-2">
+      <Box className=" gap-3">
         <HStack space="md" className=" items-center">
           <Icon as={Phone} />
           <HStack space="xl" className=" items-center">
@@ -63,9 +67,11 @@ const ContactsPage = () => {
           </HStack>
         </HStack>
       </Box>
-      <Box className="py-10">
-        <SocialMediaLinks />
+      <Box className="py-6">
+        <Divider />
       </Box>
+      <SocialMediaLinks />
+      <Stack.Screen options={{ title: "Contact support" }} />
     </Container>
   );
 };

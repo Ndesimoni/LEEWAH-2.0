@@ -10,6 +10,7 @@ import { Text } from "@/components/ui/text";
 import { Switch } from "@/components/ui/switch";
 import { notificationsTypesT } from "@/types";
 import { notificationsTypes } from "@/constants";
+import { Stack } from "expo-router";
 
 const NotificationSettingsPage = () => {
   const [activeNotifications, setActiveNotifications] = useState<
@@ -102,6 +103,7 @@ const NotificationSettingsPage = () => {
           />
         </HStack>
       </Box>
+      <Stack.Screen options={{ title: "Notification setting" }} />
     </Container>
   );
 };

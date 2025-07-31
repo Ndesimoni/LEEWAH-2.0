@@ -1,6 +1,6 @@
 import { TouchableOpacity, View } from "react-native";
 import React, { FC, ReactNode, useState } from "react";
-import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 import Container from "@/components/Container";
 import { payments } from "./ListPaymentsPage";
 import PaymentStatementCard from "@/components/PaymentStamentCard";
@@ -127,6 +127,7 @@ const SelectPaymentOptionsPage = () => {
       >
         <ButtonText>Proceed</ButtonText>
       </Button>
+      <Stack.Screen options={{ title: "School fees Payments" }}></Stack.Screen>
     </Container>
   );
 };

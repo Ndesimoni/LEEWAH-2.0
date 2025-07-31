@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/button";
 import { Eye, ShoppingBag } from "lucide-react-native";
 import { Text } from "@/components/ui/text";
-import { router } from "expo-router";
+import { router, Stack } from "expo-router";
 
 export const pastQuestions: PastQuestionT[] = [
   {
@@ -155,134 +155,137 @@ const PastQuestionsList = () => {
   const subject = watch("subject");
   const level = watch("level");
   return (
-    <Container className=" gap-4" full paddingX>
-      <GroupToggleButtons
-        options={academicSystems}
-        selected={selectedAcademicSystem}
-        updateFunc={(value) => {
-          setSelectedAcademicSystem(value);
-        }}
-      />
+    <>
+      <Container className=" gap-4" full paddingX>
+        <GroupToggleButtons
+          options={academicSystems}
+          selected={selectedAcademicSystem}
+          updateFunc={(value) => {
+            setSelectedAcademicSystem(value);
+          }}
+        />
 
-      <HStack space="md">
-        <Box className="flex-1">
-          <Input
-            control={control}
-            name="subject"
-            type={{
-              inputType: "dropDown",
-              options: [
-                {
-                  displayText: "All subjects",
-                  value: "all",
-                },
-                ...subjects.map((item) => ({
-                  displayText: item,
-                  value: item,
-                })),
-              ],
-            }}
-          />
-        </Box>
-        <Box className="flex-1">
-          <Input
-            control={control}
-            name="level"
-            type={{
-              inputType: "dropDown",
-              options: [
-                {
-                  displayText: "All Levels",
-                  value: "all",
-                },
-                {
-                  displayText: "Grade 1",
-                  value: "grade 1",
-                },
-                {
-                  displayText: "Grade 2",
-                  value: "grade 2",
-                },
-                {
-                  displayText: "Grade 3",
-                  value: "grade 3",
-                },
-              ],
-            }}
-          />
-        </Box>
-      </HStack>
-
-      <SectionList
-        sections={sections
-          .filter(
-            (item) =>
-              subject === "all" ||
-              item.title.toLowerCase() === subject.toLowerCase()
-          )
-          .map((item) => ({
-            ...item,
-            data: item.data.filter(
-              (item) =>
-                level === "all" ||
-                item.level.toLowerCase() === level.toLowerCase()
-            ),
-          }))}
-        renderSectionHeader={({ section: { title } }) => (
-          <HStack
-            className=" justify-between items-center bg-background-100"
-            space="md"
-          >
-            <Heading size="md" className=" capitalize">
-              {title}
-            </Heading>
-            <Button variant="link" onPress={() => setValue("subject", title)}>
-              <ButtonText>View All</ButtonText>
-            </Button>
-          </HStack>
-        )}
-        renderItem={({ item }) => (
-          <Box className=" gap-2 p-2 border border-typography-200 rounded-md mb-2">
-            <HStack space="md" className=" justify-between items-center">
-              <Text size="lg" bold>
-                {`${item.year} ${item.subject} ${
-                  item.paper && `paper ${item.paper}`
-                }`}
-              </Text>
-              <Text bold>{`${currency} ${item.price}`}</Text>
-            </HStack>
-            <Text numberOfLines={2} className=" text-typography-600">
-              {item.questions[0].question}
-            </Text>
-            <ButtonGroup space="sm" flexDirection="row">
-              <Button
-                variant="outline"
-                className="flex-1 rounded-xl"
-                onPress={() => {
-                  router.push({
-                    pathname: "/stacks/past-questions/paper",
-                    params: {
-                      pastQuestionId: item.id,
-                    },
-                  });
-                }}
-              >
-                <ButtonIcon as={Eye} />
-                <ButtonText>Preview</ButtonText>
-              </Button>
-              <Button
-                variant="outline"
-                className="flex-1 bg-primary-100 rounded-xl border-0"
-              >
-                <ButtonIcon as={ShoppingBag} />
-                <ButtonText>Purchase</ButtonText>
-              </Button>
-            </ButtonGroup>
+        <HStack space="md">
+          <Box className="flex-1">
+            <Input
+              control={control}
+              name="subject"
+              type={{
+                inputType: "dropDown",
+                options: [
+                  {
+                    displayText: "All subjects",
+                    value: "all",
+                  },
+                  ...subjects.map((item) => ({
+                    displayText: item,
+                    value: item,
+                  })),
+                ],
+              }}
+            />
           </Box>
-        )}
-      />
-      <Box className="gap-2"></Box>
-    </Container>
+          <Box className="flex-1">
+            <Input
+              control={control}
+              name="level"
+              type={{
+                inputType: "dropDown",
+                options: [
+                  {
+                    displayText: "All Levels",
+                    value: "all",
+                  },
+                  {
+                    displayText: "Grade 1",
+                    value: "grade 1",
+                  },
+                  {
+                    displayText: "Grade 2",
+                    value: "grade 2",
+                  },
+                  {
+                    displayText: "Grade 3",
+                    value: "grade 3",
+                  },
+                ],
+              }}
+            />
+          </Box>
+        </HStack>
+
+        <SectionList
+          sections={sections
+            .filter(
+              (item) =>
+                subject === "all" ||
+                item.title.toLowerCase() === subject.toLowerCase()
+            )
+            .map((item) => ({
+              ...item,
+              data: item.data.filter(
+                (item) =>
+                  level === "all" ||
+                  item.level.toLowerCase() === level.toLowerCase()
+              ),
+            }))}
+          renderSectionHeader={({ section: { title } }) => (
+            <HStack
+              className=" justify-between items-center bg-background-100"
+              space="md"
+            >
+              <Heading size="md" className=" capitalize">
+                {title}
+              </Heading>
+              <Button variant="link" onPress={() => setValue("subject", title)}>
+                <ButtonText>View All</ButtonText>
+              </Button>
+            </HStack>
+          )}
+          renderItem={({ item }) => (
+            <Box className=" gap-2 p-2 border border-typography-200 rounded-md mb-2">
+              <HStack space="md" className=" justify-between items-center">
+                <Text size="lg" bold>
+                  {`${item.year} ${item.subject} ${
+                    item.paper && `paper ${item.paper}`
+                  }`}
+                </Text>
+                <Text bold>{`${currency} ${item.price}`}</Text>
+              </HStack>
+              <Text numberOfLines={2} className=" text-typography-600">
+                {item.questions[0].question}
+              </Text>
+              <ButtonGroup space="sm" flexDirection="row">
+                <Button
+                  variant="outline"
+                  className="flex-1 rounded-xl"
+                  onPress={() => {
+                    router.push({
+                      pathname: "/stacks/past-questions/paper",
+                      params: {
+                        pastQuestionId: item.id,
+                      },
+                    });
+                  }}
+                >
+                  <ButtonIcon as={Eye} />
+                  <ButtonText>Preview</ButtonText>
+                </Button>
+                <Button
+                  variant="outline"
+                  className="flex-1 bg-primary-100 rounded-xl border-0"
+                >
+                  <ButtonIcon as={ShoppingBag} />
+                  <ButtonText>Purchase</ButtonText>
+                </Button>
+              </ButtonGroup>
+            </Box>
+          )}
+        />
+        <Box className="gap-2"></Box>
+      </Container>
+      <Stack.Screen options={{ title: "Past Exam Questions" }} />
+    </>
   );
 };
 

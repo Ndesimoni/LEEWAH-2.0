@@ -8,11 +8,12 @@ import { Box } from "@/components/ui/box";
 import { useForm } from "react-hook-form";
 import Input from "@/components/Input";
 import { Button, ButtonText } from "@/components/ui/button";
+import { Stack } from "expo-router";
 
 const DeleteAccountPage = () => {
   const { control } = useForm();
   return (
-    <Container className=" gap-4" full paddingX paddingY>
+    <Container className=" gap-4" full paddingX>
       <Icon className=" text-error-500 w-10 h-10" as={TriangleAlert} />
       <Text>
         Deleting this account is an irreversible action and it means you will
@@ -50,6 +51,7 @@ const DeleteAccountPage = () => {
           <ButtonText className=" text-error-500">Delete account</ButtonText>
         </Button>
       </Box>
+      <Stack.Screen options={{ title: "Delete account" }} />
     </Container>
   );
 };

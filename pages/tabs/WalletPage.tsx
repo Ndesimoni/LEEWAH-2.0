@@ -37,6 +37,7 @@ import {
 import { Link, router } from "expo-router";
 import { paymentHistories } from "../stacks/wallet/WalletHistoryPage";
 import WalletHistoryCard from "@/components/WalletHistoryCard";
+import { Divider } from "@/components/ui/divider";
 const WalletPage = () => {
   const [showFundingDrawer, setShowFundingDrawer] = useState(false);
   const [showBalance, setShowBalance] = useState(false);
@@ -51,7 +52,7 @@ const WalletPage = () => {
 
   return (
     <>
-      <Container className="gap-2" full paddingX paddingY>
+      <Container className="gap-2" full paddingX>
         <HStack className="items-center justify-between">
           <Box className=" gap-4 py-2 flex-1">
             <Text size="sm">Total wallet balance</Text>
@@ -97,8 +98,9 @@ const WalletPage = () => {
             <ButtonText>Fund Wallet</ButtonText>
           </Button>
         </HStack>
-        <ScrollView className="flex-1">
+        <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
           <Box className="py-4 gap-2  ">
+            <Divider className="my-2" />
             <Heading className=" capitalize text-typography-600  " size="sm">
               Payment methods
             </Heading>
@@ -129,6 +131,7 @@ const WalletPage = () => {
             </Box>
           </Box>
           <Box className=" gap-2">
+            <Divider className="my-2" />
             <HStack className=" justify-between items-center">
               <Heading className=" capitalize text-typography-600  " size="sm">
                 Wallet History
@@ -139,9 +142,14 @@ const WalletPage = () => {
                 </Button>
               </Link>
             </HStack>
-            {paymentHistories.map((item) => (
-              <WalletHistoryCard key={item.id} {...item} />
-            ))}
+            <Box className="gap-2">
+              {paymentHistories.map((item) => (
+                <Box key={item.id}>
+                  <WalletHistoryCard {...item} />
+                  <Divider className="my-2" />
+                </Box>
+              ))}
+            </Box>
           </Box>
         </ScrollView>
       </Container>

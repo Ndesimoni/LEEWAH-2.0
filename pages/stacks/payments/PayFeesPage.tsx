@@ -1,7 +1,7 @@
 import { View, Text } from "react-native";
 import React from "react";
 import Container from "@/components/Container";
-import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 import { payments } from "./ListPaymentsPage";
 import PaymentStatementCard from "@/components/PaymentStamentCard";
 import { useForm } from "react-hook-form";
@@ -69,6 +69,7 @@ const PayFeesPage = () => {
       >
         <ButtonText>Make Payment</ButtonText>
       </ButtonWithSubmit>
+      <Stack.Screen options={{ title: "School fees Payments" }}></Stack.Screen>
     </Container>
   );
 };

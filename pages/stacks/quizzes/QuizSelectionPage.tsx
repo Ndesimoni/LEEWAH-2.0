@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/button";
 import { BookOpen, Eye, ShoppingBag } from "lucide-react-native";
 import { Text } from "@/components/ui/text";
-import { router } from "expo-router";
+import { router, Stack } from "expo-router";
 
 export const quizzes: QuizT[] = [
   {
@@ -163,69 +163,72 @@ const QuizSelectionPage = () => {
       : groupedQuizzes[subject].filter((item) => item.level === level);
 
   return (
-    <Container className=" gap-4" full paddingX>
-      <Text>Test your knowledge with quizzes or timed challenges.</Text>
-      <Box className=" gap-4 py-2">
-        <Box>
-          <Input
-            control={control}
-            name="subject"
-            label="Select Subject"
-            type={{
-              inputType: "dropDown",
-              placeholder: "Choose a subject",
-              options: subjects.map((item) => ({
-                displayText: item,
-                value: item,
-              })),
-            }}
-          />
+    <>
+      <Container className=" gap-4" full paddingX>
+        <Text>Test your knowledge with quizzes or timed challenges.</Text>
+        <Box className=" gap-4 py-2">
+          <Box>
+            <Input
+              control={control}
+              name="subject"
+              label="Select Subject"
+              type={{
+                inputType: "dropDown",
+                placeholder: "Choose a subject",
+                options: subjects.map((item) => ({
+                  displayText: item,
+                  value: item,
+                })),
+              }}
+            />
+          </Box>
+          <Box>
+            <Input
+              control={control}
+              name="level"
+              label="Select grade"
+              type={{
+                inputType: "dropDown",
+                placeholder: "Select a grade",
+                options: [
+                  {
+                    displayText: "Grade 1",
+                    value: "grade 1",
+                  },
+                  {
+                    displayText: "Grade 2",
+                    value: "grade 2",
+                  },
+                  {
+                    displayText: "Grade 3",
+                    value: "grade 3",
+                  },
+                ],
+              }}
+            />
+          </Box>
         </Box>
-        <Box>
-          <Input
-            control={control}
-            name="level"
-            label="Select grade"
-            type={{
-              inputType: "dropDown",
-              placeholder: "Select a grade",
-              options: [
-                {
-                  displayText: "Grade 1",
-                  value: "grade 1",
+        <Box className=" py-10">
+          <Button
+            size="lg"
+            isDisabled={!level || !subject}
+            onPress={() => {
+              router.push({
+                pathname: "/stacks/quizzes/interactive-quiz",
+                params: {
+                  quizId:
+                    questions[Math.floor(Math.random() * questions.length)].id,
                 },
-                {
-                  displayText: "Grade 2",
-                  value: "grade 2",
-                },
-                {
-                  displayText: "Grade 3",
-                  value: "grade 3",
-                },
-              ],
+              });
             }}
-          />
+          >
+            <ButtonIcon as={BookOpen} />
+            <ButtonText>Start Quiz</ButtonText>
+          </Button>
         </Box>
-      </Box>
-      <Box className=" py-10">
-        <Button
-          size="lg"
-          isDisabled={!level || !subject}
-          onPress={() => {
-            router.push({
-              pathname: "/stacks/quizzes/interactive-quiz",
-              params: {
-                quizId:
-                  questions[Math.floor(Math.random() * questions.length)].id,
-              },
-            });
-          }}
-        >
-          <ButtonIcon as={BookOpen} />
-          <ButtonText>Start Quiz</ButtonText>
-        </Button>
-      </Box>
-    </Container>
+      </Container>
+      <Stack.Screen options={{ title: "Interactive Practice" }} />
+    </>
   );
 };
 

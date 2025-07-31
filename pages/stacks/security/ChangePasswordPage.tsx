@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { Eye, EyeOff } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { Button, ButtonText } from "@/components/ui/button";
+import { Stack } from "expo-router";
 
 const ChangePasswordPage = () => {
   const {
@@ -52,6 +53,7 @@ const ChangePasswordPage = () => {
           <ButtonText>Save Changes</ButtonText>
         </Button>
       </Box>
+      <Stack.Screen options={{ title: "Security" }} />
     </Container>
   );
 };

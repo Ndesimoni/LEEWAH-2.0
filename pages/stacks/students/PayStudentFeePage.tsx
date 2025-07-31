@@ -4,7 +4,7 @@ import Container from "@/components/Container";
 import Input from "@/components/Input";
 import { useForm } from "react-hook-form";
 import { Button, ButtonText } from "@/components/ui/button";
-import { router } from "expo-router";
+import { router, Stack } from "expo-router";
 
 const PayStudentFeePage = () => {
   const { control } = useForm({
@@ -78,6 +78,7 @@ const PayStudentFeePage = () => {
       >
         <ButtonText>Continue to payment</ButtonText>
       </Button>
+      <Stack.Screen options={{ title: "Pay fees" }} />
     </Container>
   );
 };

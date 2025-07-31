@@ -12,7 +12,7 @@ import { Box } from "@/components/ui/box";
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { schoolT } from "@/types";
-import { Link } from "expo-router";
+import { Link, Stack } from "expo-router";
 import EveningSchoolCard from "@/components/EveningSchoolCard";
 
 export const schools: schoolT[] = [
@@ -59,7 +59,7 @@ const EveningSchoolsListPage = () => {
 
   return (
     <Container full paddingX>
-      <Box className=" pb-4 ">
+      <Box className=" pb-4 border-b border-typography-200">
         <Input
           control={control}
           name="search"
@@ -81,6 +81,7 @@ const EveningSchoolsListPage = () => {
           </Link>
         )}
       />
+      <Stack.Screen options={{ title: "Evening Schools" }} />
     </Container>
   );
 };

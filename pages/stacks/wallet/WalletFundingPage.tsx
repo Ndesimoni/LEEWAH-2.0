@@ -20,7 +20,7 @@ import {
   DrawerHeader,
 } from "@/components/ui/drawer";
 import { Heading } from "@/components/ui/heading";
-import { Link, router, useLocalSearchParams } from "expo-router";
+import { Link, router, Stack, useLocalSearchParams } from "expo-router";
 import { creditCardT, paymentModesT } from "@/types";
 import CreditCardCard from "@/components/CreditCardCard";
 import { fakeRequest } from "@/utils";
@@ -168,6 +168,7 @@ const WalletFundingPage = () => {
           </DrawerContent>
         </Drawer>
       )}
+      <Stack.Screen options={{ title: "Fund wallet" }} />
     </>
   );
 };

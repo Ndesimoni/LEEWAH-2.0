@@ -18,6 +18,7 @@ import { HStack } from "@/components/ui/hstack";
 import { Text } from "@/components/ui/text";
 import { Center } from "@/components/ui/center";
 import DonationCampaignCard from "@/components/DonationCampaignCard";
+import { Stack } from "expo-router";
 
 const tabs = ["All Donations", "Past Success Stories"] as const;
 export const campaigns: donationsCampaignT[] = [
@@ -193,6 +194,7 @@ const DonationsListPage = () => {
         stickyHeaderIndices={[1]}
         ItemSeparatorComponent={() => <Box className="py-2"></Box>}
       />
+      <Stack.Screen options={{ title: "Donation campaigns" }} />
     </Container>
   );
 };

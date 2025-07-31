@@ -1,7 +1,7 @@
 import { View, Text, ScrollView } from "react-native";
 import React from "react";
 import Container from "@/components/Container";
-import { Redirect, useLocalSearchParams } from "expo-router";
+import { Redirect, Stack, useLocalSearchParams } from "expo-router";
 import { tutors } from "./TutorsListPage";
 import TutorCard from "@/components/TutorCard";
 import { Box } from "@/components/ui/box";
@@ -31,6 +31,7 @@ const TutorPage = () => {
           <ButtonText>Request Physical Tutoring</ButtonText>
         </Button>
       </Box>
+      <Stack.Screen options={{ title: "Find a tutor" }} />
     </Container>
   );
 };

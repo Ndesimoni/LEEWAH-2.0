@@ -10,6 +10,7 @@ import { languagesT } from "@/types";
 import { languages } from "@/constants";
 import { CheckIcon, Icon } from "@/components/ui/icon";
 import Container from "@/components/Container";
+import { Stack } from "expo-router";
 
 export default function SelectLanguagePage() {
   const [language, setLanguage] = useState<languagesT>("english");
@@ -50,6 +51,7 @@ export default function SelectLanguagePage() {
           ))}
         </Box>
       </VStack>
+      <Stack.Screen options={{ title: "Select Language" }} />
     </Container>
   );
 }

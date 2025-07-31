@@ -1,7 +1,7 @@
 import { ScrollView, View } from "react-native";
 import React, { useState } from "react";
 import { Box } from "@/components/ui/box";
-import { Redirect, useLocalSearchParams } from "expo-router";
+import { Redirect, Stack, useLocalSearchParams } from "expo-router";
 import { lessons } from "./LibraryListPage";
 import { Text } from "@/components/ui/text";
 import Container from "@/components/Container";
@@ -134,6 +134,7 @@ const LessonPage = () => {
           ))}
         </ScrollView>
       </Container>
+      <Stack.Screen options={{ title: "Library" }} />
     </View>
   );
 };

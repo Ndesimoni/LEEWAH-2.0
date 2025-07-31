@@ -3,7 +3,7 @@ import { VStack } from "@/components/ui/vstack";
 import { Center } from "@/components/ui/center";
 
 import { ScrollView, View } from "react-native";
-import React from "react";
+import React, { useState } from "react";
 import Container from "@/components/Container";
 import { Heading } from "@/components/ui/heading";
 import { HStack } from "@/components/ui/hstack";
@@ -12,8 +12,8 @@ import { Box } from "@/components/ui/box";
 import { Progress } from "@/components/ui/progress";
 import { currency, isParent } from "@/constants";
 import { Icon } from "@/components/ui/icon";
-import { Calendar, CheckSquare, Users, XSquare } from "lucide-react-native";
-import { Button, ButtonText } from "@/components/ui/button";
+import { Calendar, CheckSquare, Users, X, XSquare } from "lucide-react-native";
+import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
 import AcademicProgressBySubject, {
   AcademicProgressBySubjectPropsT,
 } from "@/components/AcademicProgressBySubject";
@@ -22,6 +22,7 @@ import WalletHistoryCard from "@/components/WalletHistoryCard";
 import { Link } from "expo-router";
 import LibraryCard from "@/components/LibraryCard";
 import { libraries } from "../stacks/library/LibraryListPage";
+import { Divider } from "@/components/ui/divider";
 
 const subjectProgress: AcademicProgressBySubjectPropsT[] = [
   {
@@ -37,21 +38,51 @@ const subjectProgress: AcademicProgressBySubjectPropsT[] = [
 ];
 
 const DashboardPage = () => {
+  const [showOutStandingBalance, setShowOutStandingBalance] = useState(true);
   const amountToPay = 100000;
   const amountPaid = 80000;
   const percentagePaid = Math.floor((amountPaid * 100) / amountToPay);
+
   return (
-    <ScrollView>
-      <Container paddingX paddingY className=" gap-x-40">
-        <HStack className=" items-end justify-between">
+    <ScrollView showsVerticalScrollIndicator={false}>
+      <Container paddingX className=" gap-x-40">
+        {showOutStandingBalance && (
+          <Box>
+            <Box className=" gap-4 p-4 rounded-2xl bg-primary-50 border-primary-500 border">
+              <HStack className=" justify-between items-center">
+                <Heading>Outstanding Balance</Heading>
+                <Button
+                  variant="link"
+                  onPress={() => {
+                    setShowOutStandingBalance(false);
+                  }}
+                >
+                  <ButtonIcon className=" text-typography-500" as={X} />
+                </Button>
+              </HStack>
+              <Text>
+                Sandra Emmanuel’s $50 balance was due on 18th Feb., 2025. Please
+                pay up
+              </Text>
+              <Button className=" rounded-full">
+                <ButtonText>Pay Now</ButtonText>
+              </Button>
+            </Box>
+            <Divider className="mt-4 mb-2" />
+          </Box>
+        )}
+        <HStack className=" items-center justify-between">
           <Heading size="md" className=" uppercase text-typography-500">
             Payment Progress
           </Heading>
-          <Text size="sm">Due: 18 Feb, 2025</Text>
+          <Text size="sm">
+            Due: <Text underline>18 Feb, 2025</Text>
+          </Text>
         </HStack>
         <Box className=" gap-2 py-4">
           <Text size="sm">
-            {`${currency}${amountPaid}`}/{`${currency}${amountToPay}`} paid
+            {`${currency}${amountPaid.toLocaleString()} / ${amountToPay.toLocaleString()}`}{" "}
+            paid
           </Text>
 
           <Progress
@@ -59,15 +90,19 @@ const DashboardPage = () => {
             size={"sm"}
             className=" bg-secondary-500"
           >
-            <ProgressFilledTrack className="bg-success-500" />
+            <ProgressFilledTrack className="bg-success-500 relative">
+              <Box className=" absolute w-2 aspect-square rounded-full bg-success-500 border-typography-50 -right-1 border"></Box>
+            </ProgressFilledTrack>
           </Progress>
           <HStack className=" items-center justify-between">
             <Text size="sm">
-              You owe {`${currency} ${amountToPay - amountPaid}`}
+              You owe{" "}
+              {`${currency} ${(amountToPay - amountPaid).toLocaleString()}`}
             </Text>
             <Text size="sm">{`${100 - percentagePaid}% remaining`}</Text>
           </HStack>
         </Box>
+        <Divider className="mt-4 mb-2" />
         <Heading size="md" className=" uppercase text-typography-500 my-2">
           Tutor sessions
         </Heading>
@@ -104,6 +139,7 @@ const DashboardPage = () => {
             <Text bold>3</Text>
           </HStack>
         </Box>
+        <Divider className="mt-4 mb-2" />
         <HStack className="items-center justify-between py-2">
           <Heading size="md" className=" uppercase text-typography-500">
             Latest Academic Progress
@@ -120,6 +156,7 @@ const DashboardPage = () => {
 
         {isParent ? (
           <>
+            <Divider className="mt-4 mb-2" />
             <Heading size="md" className=" uppercase text-typography-500">
               Linked Children
             </Heading>
@@ -137,6 +174,7 @@ const DashboardPage = () => {
           </>
         ) : (
           <>
+            <Divider className="mt-4 mb-2" />
             <HStack className=" items-center justify-between">
               <Heading size="md" className=" uppercase text-typography-500">
                 Library
@@ -152,7 +190,7 @@ const DashboardPage = () => {
             </Box>
           </>
         )}
-
+        <Divider className="mt-4 mb-2" />
         <HStack className=" items-center justify-between">
           <Heading size="md" className=" uppercase text-typography-500">
             Recent transactions
@@ -165,7 +203,10 @@ const DashboardPage = () => {
         </HStack>
         <Box className=" gap-2 py-4">
           {paymentHistories.map((item) => (
-            <WalletHistoryCard key={item.id} {...item} />
+            <Box key={item.id}>
+              <WalletHistoryCard {...item} />
+              <Divider className="my-1" />
+            </Box>
           ))}
         </Box>
       </Container>

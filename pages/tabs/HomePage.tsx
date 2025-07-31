@@ -39,7 +39,7 @@ import { VStack } from "@/components/ui/vstack";
 import { Icon } from "@/components/ui/icon";
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
-import { FlatList, ScrollView, View } from "react-native";
+import { FlatList, ScrollView, TouchableOpacity, View } from "react-native";
 import React from "react";
 import Container from "@/components/Container";
 import { HStack } from "@/components/ui/hstack";
@@ -70,8 +70,13 @@ import VerificationOptionsPopOvers from "@/components/VerificationOptionsPopOver
 import LibraryCard from "@/components/LibraryCard";
 import { libraries } from "../stacks/library/LibraryListPage";
 import SocialMediaLinks from "@/components/SocialMediaLinks";
+import { Divider } from "@/components/ui/divider";
 const HomePage = () => {
   const [showHelpModal, setShowHelpModal] = useState(false);
+  const [showListOfItemsToComplete, setShowListOfItemsToComplete] =
+    useState(true);
+  const [showVerificationCard, setShowVerificationCard] = useState(true);
+  const [showIntroVideo, setShowIntroVideo] = useState(true);
   const [lastLearnigProgress, setLastLearnigProgress] = useState(15);
   const [listOfActionsToComplete, setListOfActionsToComplete] = useState<
     {
@@ -120,14 +125,18 @@ const HomePage = () => {
         <SafeAreaView className=" gap-4 space-y-4">
           <HStack space="sm" className=" justify-between items-center">
             <HStack space="md" className=" items-center">
-              <Avatar size={"lg"}>
-                <AvatarFallbackText>""</AvatarFallbackText>
-                <AvatarImage
-                  source={{
-                    uri: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80",
-                  }}
-                />
-              </Avatar>
+              <Link asChild href={"/stacks/account/edit-profile"}>
+                <TouchableOpacity>
+                  <Avatar size={"lg"}>
+                    <AvatarFallbackText>""</AvatarFallbackText>
+                    <AvatarImage
+                      source={{
+                        uri: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80",
+                      }}
+                    />
+                  </Avatar>
+                </TouchableOpacity>
+              </Link>
               <Box className=" gap-2 ">
                 <Text size="xs">Welcome</Text>
                 <Text bold>Thanau Abbas</Text>
@@ -214,52 +223,70 @@ const HomePage = () => {
                 </VStack>
               </Pressable>
             </HStack>
-            <VerificationCards />
-            {Boolean(listOfActionsToComplete.length) && (
-              <Box className=" gap-4">
-                <HStack space="sm" className=" items-center justify-between">
-                  <Heading size="sm" className=" text-typography-400 uppercase">
-                    Complete your profile setup
-                  </Heading>
-                  <Button action="secondary" variant="link">
-                    <ButtonIcon as={X} />
-                  </Button>
-                </HStack>
-                <FlatList
-                  className=" gap-2"
-                  data={listOfActionsToComplete}
-                  horizontal
-                  ItemSeparatorComponent={() => <Box className=" p-1" />}
-                  showsHorizontalScrollIndicator={false}
-                  renderItem={({ item }) => (
-                    <Box className="gap-2 p-4 rounded-lg bg-typography-50 border border-typography-100 w-[40vw]">
-                      <Icon className=" text-primary-500" as={item.icon} />
-                      <Text size="sm">{item.description}</Text>
-                      <Button
-                        size="sm"
-                        onPress={() => {
-                          item.function(item.name);
-                        }}
-                        className=" justify-start"
-                        variant="link"
-                      >
-                        <ButtonText>{item.callToActionText}</ButtonText>
-                        <ButtonIcon
-                          className="  bg-primary-200 rounded-full p-2"
-                          as={ChevronRight}
-                        />
-                      </Button>
-                    </Box>
-                  )}
-                />
-              </Box>
+            {showVerificationCard && (
+              <>
+                <Divider className="my-1" />
+                <VerificationCards />
+              </>
             )}
+            {Boolean(listOfActionsToComplete.length) &&
+              showListOfItemsToComplete && (
+                <Box className=" gap-4">
+                  <Divider className="" />
+                  <HStack space="sm" className=" items-center justify-between">
+                    <Heading
+                      size="sm"
+                      className=" text-typography-400 uppercase"
+                    >
+                      Complete your profile setup
+                    </Heading>
+                    <Button
+                      action="secondary"
+                      variant="link"
+                      onPress={() => {
+                        setShowListOfItemsToComplete(false);
+                      }}
+                    >
+                      <ButtonIcon as={X} />
+                    </Button>
+                  </HStack>
 
-            <VideoScreen
-              videoSource=""
-              progress={lastLearnigProgress}
-              setProgress={setLastLearnigProgress}
-            />
+                  <FlatList
+                    className=" gap-2"
+                    data={listOfActionsToComplete}
+                    horizontal
+                    ItemSeparatorComponent={() => <Box className=" p-1" />}
+                    showsHorizontalScrollIndicator={false}
+                    renderItem={({ item }) => (
+                      <Box className="gap-2 p-4 rounded-lg bg-typography-50 border border-typography-100 w-[40vw]">
+                        <Icon className=" text-primary-500" as={item.icon} />
+                        <Text size="sm">{item.description}</Text>
+                        <Button
+                          size="sm"
+                          onPress={() => {
+                            item.function(item.name);
+                          }}
+                          className=" justify-start"
+                          variant="link"
+                        >
+                          <ButtonText>{item.callToActionText}</ButtonText>
+                          <ButtonIcon
+                            className="  bg-primary-200 rounded-full p-2"
+                            as={ChevronRight}
+                          />
+                        </Button>
+                      </Box>
+                    )}
+                  />
+                </Box>
+              )}
+            {showIntroVideo && (
+              <VideoScreen
+                videoSource=""
+                progress={lastLearnigProgress}
+                setProgress={setLastLearnigProgress}
+              />
+            )}
 
             <Box className=" gap-4">
               <HStack space="sm" className=" items-center justify-between">

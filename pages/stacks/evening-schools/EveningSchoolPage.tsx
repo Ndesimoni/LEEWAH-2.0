@@ -14,7 +14,7 @@ import { View, FlatList, ScrollView } from "react-native";
 import React, { useState } from "react";
 import Container from "@/components/Container";
 import { Image } from "@/components/ui/image";
-import { Redirect, router, useLocalSearchParams } from "expo-router";
+import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
 import { schools } from "./EveningSchoolsListPage";
 import EveningSchoolCard from "@/components/EveningSchoolCard";
 import { Box } from "@/components/ui/box";
@@ -248,6 +248,7 @@ const EveningSchoolPage = () => {
           </DrawerContent>
         </Drawer>
       }
+      <Stack.Screen options={{ title: "Evening School" }} />
     </>
   );
 };

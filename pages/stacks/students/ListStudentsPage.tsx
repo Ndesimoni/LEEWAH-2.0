@@ -5,10 +5,12 @@ import { Text } from "@/components/ui/text";
 import { Box } from "@/components/ui/box";
 import NoResults from "@/assets/images/NoResultsBook.svg";
 import Container from "@/components/Container";
-import { Link, router } from "expo-router";
+import { Link, router, Stack } from "expo-router";
 import { Heading } from "@/components/ui/heading";
 import { PlusCircle } from "lucide-react-native";
 import ProfileCard from "@/components/ProfileCard";
+import { Center } from "@/components/ui/center";
+import { HStack } from "@/components/ui/hstack";
 const ListStudentsPage = () => {
   const childrenList = [1];
   return (
@@ -22,7 +24,9 @@ const ListStudentsPage = () => {
     >
       {!childrenList.length ? (
         <>
-          <NoResults style={{ height: 100, width: 50 }} />
+          <Center>
+            <NoResults style={{ height: 100, width: 50 }} />
+          </Center>
 
           <Box className=" gap-2  items-center">
             <Text bold> No child added</Text>
@@ -31,7 +35,7 @@ const ListStudentsPage = () => {
             </Text>
           </Box>
           <Link href={"/stacks/students/add"} asChild>
-            <Button size="lg" className=" rounded-lg w-full">
+            <Button size="xl" className=" rounded-lg w-full mt-6">
               <ButtonText>Add a child</ButtonText>
             </Button>
           </Link>
@@ -41,19 +45,24 @@ const ListStudentsPage = () => {
           <Heading className=" text-typography-700">
             All children added ({childrenList.length})
           </Heading>
-          <Link href={"/stacks/students/add"} asChild>
-            <Button size="xl" variant="outline" className=" justify-start">
-              <ButtonIcon as={PlusCircle} />
-              <ButtonText>Add another child</ButtonText>
-            </Button>
-          </Link>
+          <HStack>
+            <Link href={"/stacks/students/add"} asChild>
+              <Button size="md" variant="outline" className=" justify-start">
+                <ButtonIcon as={PlusCircle} />
+                <ButtonText>Add another child</ButtonText>
+              </Button>
+            </Link>
+          </HStack>
           <FlatList
             data={childrenList}
             renderItem={() => {
               return (
                 <TouchableOpacity
                   onPress={() => {
-                    router.push("/stacks/account/edit-profile");
+                    router.push({
+                      pathname: "/stacks/account/edit-profile",
+                      params: { studentId: "abc" },
+                    });
                   }}
                 >
                   <ProfileCard
@@ -66,6 +75,7 @@ const ListStudentsPage = () => {
           />
         </>
       )}
+      <Stack.Screen options={{ title: "Students" }}></Stack.Screen>
     </Container>
   );
 };

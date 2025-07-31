@@ -47,7 +47,12 @@ const AccountPage = () => {
                 <Button
                   variant="link"
                   onPress={() => {
-                    router.push("/stacks/account/edit-profile");
+                    router.push({
+                      pathname: "/stacks/account/edit-profile",
+                      params: {
+                        ...(!isParent ? { studentId: "abc" } : {}),
+                      },
+                    });
                   }}
                 >
                   <ButtonIcon className=" text-typography-50" as={PenLine} />
@@ -128,6 +133,7 @@ const AccountPage = () => {
             );
           }}
           stickyHeaderHiddenOnScroll={true}
+          showsVerticalScrollIndicator={false}
         />
       </Container>
       {true && (

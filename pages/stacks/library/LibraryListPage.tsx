@@ -7,6 +7,7 @@ import { Box } from "@/components/ui/box";
 import { pastQuestions } from "../past-questions/PastQuestionsList";
 import SavedPaperCard from "@/components/SavedPaperCard";
 import { lessonT } from "@/types";
+import { Stack } from "expo-router";
 
 const tabs = ["Continue learing", "Saved papers"] as const;
 
@@ -122,6 +123,7 @@ const LibraryListPage = () => {
           ItemSeparatorComponent={() => <Box className=" p-2"></Box>}
         />
       )}
+      <Stack.Screen options={{ title: "Library" }} />
     </Container>
   );
 };

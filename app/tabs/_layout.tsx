@@ -5,6 +5,7 @@ import { Icon } from "@/components/ui/icon";
 import { Home, LayoutDashboard, UserRound, Wallet } from "lucide-react-native";
 import { grantCameraPermission } from "@/utils";
 import DocumentVerificationProvider from "@/components/context/DocumentVerificationProvider";
+import { Box } from "@/components/ui/box";
 
 const _layout = () => {
   useEffect(() => {
@@ -16,7 +17,15 @@ const _layout = () => {
       <Tabs
         screenOptions={{
           tabBarActiveTintColor: "#1957B4",
+          headerShadowVisible: true,
           animation: "shift",
+          headerBackground() {
+            return <Box className="w-full h-full bg-background-100"></Box>;
+          },
+          tabBarBackground() {
+            return <Box className="w-full h-full bg-background-100"></Box>;
+          },
+          headerLeftContainerStyle: { display: "none" },
         }}
       >
         <Tabs.Screen

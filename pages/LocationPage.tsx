@@ -1,4 +1,4 @@
-import { FlatList, ScrollView } from "react-native";
+import { FlatList, ScrollView, TouchableOpacity } from "react-native";
 import React, { FC, ReactNode, useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Heading } from "@/components/ui/heading";
@@ -24,7 +24,7 @@ import { Link } from "expo-router";
 const countries = Object.keys(countriesJson);
 
 const LocationPage = () => {
-  const [location, setLocation] = useState<string>();
+  const [location, setLocation] = useState<string>("CM");
   const locationForm = useForm<{ locationSearch: string }>();
   const SelectedSVG = location ? SvgCountries[location]?.default : undefined;
   const locationSearchText = locationForm.watch("locationSearch");
@@ -38,95 +38,101 @@ const LocationPage = () => {
       return countryName.includes(locationSearchText);
     }
   );
+
   return (
-    <Container className=" gap-4" full paddingX>
-      <SafeAreaView>
-        <VStack space="lg">
-          <Box className="gap-2">
-            <Heading size="2xl">Select Location</Heading>
-            <Text>Where are you currently based?</Text>
+    <SafeAreaView className="flex-1">
+      <Container className=" gap-4" full paddingX>
+        <Box className="gap-2">
+          <Heading size="2xl">Select Location</Heading>
+          <Text>Where are you currently based?</Text>
+        </Box>
+        <Input
+          control={locationForm.control}
+          name="locationSearch"
+          errors={locationForm.formState.errors}
+          type={{
+            inputType: "text",
+            rightIcon: SearchIcon,
+            placeholder: "Search country",
+          }}
+          className=" rounded-2xl bg-typography-50"
+        />
+        {location && (
+          <Box className=" gap-6">
+            <Text className=" font-light text-lg  uppercase">
+              Current Location
+            </Text>
+            <HStack space="md" className=" items-center justify-center">
+              {SelectedSVG && <SelectedSVG width={30} height={20} />}
+              <Box>
+                <Text className=" capitalize" bold>
+                  {
+                    //@ts-ignore
+                    countriesJson[location]
+                  }
+                </Text>
+              </Box>
+            </HStack>
+            <Link href={"/account-type"} asChild>
+              <Button>
+                <ButtonText>Next</ButtonText>
+                <ButtonIcon as={ArrowRight} />
+              </Button>
+            </Link>
+            <Divider />
           </Box>
-          <Input
-            control={locationForm.control}
-            name="locationSearch"
-            errors={locationForm.formState.errors}
-            type={{
-              inputType: "text",
-              rightIcon: SearchIcon,
-              placeholder: "Search country",
-            }}
-            className=" rounded-2xl bg-typography-50"
-          />
-          {location && (
-            <Box className=" gap-6">
-              <Text className=" font-light text-lg  uppercase">
-                Current Location
-              </Text>
-              <HStack space="md" className=" items-center justify-center">
-                {SelectedSVG && <SelectedSVG width={30} height={20} />}
-                <Box>
-                  <Text className=" capitalize" bold>
-                    {
-                      //@ts-ignore
-                      countriesJson[location]
-                    }
-                  </Text>
-                </Box>
-              </HStack>
-              <Link href={"/account-type"} asChild>
-                <Button>
-                  <ButtonText>Next</ButtonText>
-                  <ButtonIcon as={ArrowRight} />
-                </Button>
-              </Link>
-              <Divider />
-            </Box>
+        )}
+        <FlatList
+          data={filteredCountries.sort((a, b) =>
+            b === "CM" ? 1 : a !== "CM" && b !== "CM" ? -1 : 0
           )}
-          <FlatList
-            data={filteredCountries}
-            showsVerticalScrollIndicator={false}
-            renderItem={({ item }) => {
-              const SVG = SvgCountries[item]?.default;
-              if (!SVG) {
-                return null;
-              }
-              return (
-                <Pressable
-                  key={item}
-                  className={`p-4 border  ${
-                    item == location
-                      ? "border-primary-400 rounded-2xl"
-                      : "border-transparent"
-                  }`}
-                  onPress={() => {
-                    setLocation(item);
-                  }}
-                >
-                  <HStack space="md" className="items-center justify-between">
-                    <HStack space="md" className=" items-center">
-                      {SVG && <SVG width={30} height={20} />}
-                      <Box>
-                        <Text className=" capitalize">
-                          {
-                            //@ts-ignore
-                            countriesJson[item]
-                          }
-                        </Text>
-                      </Box>
-                    </HStack>
-                    {item === location && (
-                      <Box>
-                        <Icon className=" text-primary-400" as={CheckIcon} />
-                      </Box>
-                    )}
+          showsVerticalScrollIndicator={false}
+          className="flex-1"
+          renderItem={({ item }) => {
+            const SVG = SvgCountries[item]?.default;
+            if (!SVG) {
+              return null;
+            }
+            return (
+              <TouchableOpacity
+                key={item}
+                className={`p-4 border relative mb-2 ${
+                  item == location
+                    ? "border-primary-400 rounded-2xl"
+                    : "border-transparent"
+                }`}
+                onPress={() => {
+                  //  setLocation(item);
+                }}
+              >
+                <HStack space="md" className="items-center justify-between">
+                  <HStack space="md" className=" items-center">
+                    {SVG && <SVG width={30} height={20} />}
+                    <Box className="flex-1">
+                      <Text className=" capitalize">
+                        {
+                          //@ts-ignore
+                          countriesJson[item]
+                        }
+                      </Text>
+                    </Box>
+                    {item !== "CM" && <Text>Coming soon</Text>}
                   </HStack>
-                </Pressable>
-              );
-            }}
-          />
-        </VStack>
-      </SafeAreaView>
-    </Container>
+                  {item === location && (
+                    <Box>
+                      <Icon className=" text-primary-400" as={CheckIcon} />
+                    </Box>
+                  )}
+                </HStack>
+                {item !== "CM" && (
+                  <Box className="inset-0 bg-typography-900/60 absolute rounded-2xl"></Box>
+                )}
+              </TouchableOpacity>
+            );
+          }}
+        />
+      </Container>
+    </SafeAreaView>
   );
 };
 
