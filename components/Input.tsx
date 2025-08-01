@@ -30,6 +30,7 @@ import Animated, { ZoomInDown, ZoomOutDown } from "react-native-reanimated";
 import { Text } from "./ui/text";
 import { Portal } from "./ui/portal";
 import { Menu, MenuItem, MenuItemLabel } from "./ui/menu";
+import { HStack } from "./ui/hstack";
 
 type textInputT = {
   inputType: "text";
@@ -54,6 +55,7 @@ interface InputProps<T extends FieldValues, K> {
   type: textInputT | dropDownInputT<K>;
   helperText?: string;
   className?: string;
+  setvalue?: (name: FieldPath<T>, value: string) => any;
 }
 
 const Input = <T extends FieldValues, K extends string>({
@@ -64,6 +66,7 @@ const Input = <T extends FieldValues, K extends string>({
   type,
   helperText = "",
   className,
+  setvalue,
 }: InputProps<T, K>) => {
   const error = errors?.[name];
   let LeftIcon: LucideIcon | undefined;
@@ -77,7 +80,7 @@ const Input = <T extends FieldValues, K extends string>({
       <Controller
         control={control}
         name={name}
-        render={({ field }) => (
+        render={({ field, formState: { errors } }) => (
           <FormControl isInvalid={!!error} size={"lg"}>
             {label && (
               <FormControlLabel>
@@ -109,49 +112,53 @@ const Input = <T extends FieldValues, K extends string>({
               <Box className="relative">
                 <Menu
                   placement="bottom"
-                  offset={5}
                   selectionMode="single"
                   trigger={({ ...triggerProps }) => {
+                    console.log(field.value);
+
                     return (
                       <Pressable
-                        className=" relative p-3 rounded-md border border-typography-200 flex flex-row justify-between items-center"
+                        className=" relative p-3 rounded-md border border-typography-200"
                         {...triggerProps}
                       >
-                        <Box className="flex-1">
-                          <Text
-                            size="lg"
-                            className={` ${
-                              !field.value && "text-typography-500"
-                            }  font-medium leading-none capitalize `}
-                            numberOfLines={1}
-                          >
-                            {field.value
-                              ? type.options.find(
-                                  (item) => item.value == field.value
-                                )?.displayText || field.value
-                              : type.placeholder
-                              ? type.placeholder
-                              : "Select"}
-                          </Text>
-                        </Box>
-                        <View
-                        // style={{
-                        //   transform: [
-                        //     {
-                        //       rotate: type.focused === name ? "180deg" : "0deg",
-                        //     },
-                        //   ],
-                        // }}
-                        >
-                          <Icon
-                            className=" text-typography-400"
-                            as={ChevronDown}
-                          />
-                        </View>
+                        <HStack className="justify-between items-center">
+                          <Box className="flex-1">
+                            <Text
+                              size="lg"
+                              className={` ${
+                                !field.value && "text-typography-500"
+                              }  font-medium leading-none capitalize `}
+                              numberOfLines={1}
+                            >
+                              {field.value
+                                ? type.options.find(
+                                    (item) => item.value == field.value
+                                  )?.displayText || field.value
+                                : type.placeholder
+                                ? type.placeholder
+                                : "Select"}
+                            </Text>
+                          </Box>
+                          <View>
+                            <Icon
+                              className=" text-typography-400"
+                              as={ChevronDown}
+                            />
+                          </View>
+                        </HStack>
                       </Pressable>
                     );
                   }}
-                  className={"p-4"}
+                  className={"p-4 bg-background-100"}
+                  onSelectionChange={(e) => {
+                    if (typeof e !== "string") {
+                      e.forEach((item) => {
+                        setvalue
+                          ? setvalue(name, item.toString())
+                          : field.onChange(item.toString());
+                      });
+                    }
+                  }}
                 >
                   {type.options.map((item) => (
                     <MenuItem
@@ -160,9 +167,6 @@ const Input = <T extends FieldValues, K extends string>({
                         item.value === field.value && "bg-primary-100"
                       }`}
                       textValue={item.value}
-                      onPress={() => {
-                        field.onChange(item.value);
-                      }}
                     >
                       <MenuItemLabel
                         className={` font-medium  ${
@@ -177,16 +181,16 @@ const Input = <T extends FieldValues, K extends string>({
                 </Menu>
               </Box>
             )}
-            {helperText && !error && (
+            {helperText && !errors[name] && (
               <FormControlHelper>
                 <FormControlHelperText>{helperText}</FormControlHelperText>
               </FormControlHelper>
             )}
-            {error && (
+            {errors[name] && (
               <FormControlError>
                 <FormControlErrorIcon as={AlertCircleIcon} />
                 <FormControlErrorText>
-                  {error.message as string}
+                  {errors[name].message as string}
                 </FormControlErrorText>
               </FormControlError>
             )}

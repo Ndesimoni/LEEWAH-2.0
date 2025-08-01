@@ -182,12 +182,16 @@ const AddStudentPage = () => {
                   inputType: "dropDown",
                   placeholder: "Select school category",
                   options: [
-                    { value: "primary", displayText: "Primary school" },
-                    { value: "secondary", displayText: "Secondary school" },
+                    { value: "Primary school", displayText: "Primary school" },
+                    {
+                      value: "Secondary school",
+                      displayText: "Secondary school",
+                    },
                   ],
                 }}
                 label="School category"
                 errors={formTwo.formState.errors}
+                setvalue={formTwo.setValue}
               />
 
               <Input
@@ -203,6 +207,7 @@ const AddStudentPage = () => {
                 }}
                 label="Region/Province"
                 errors={formTwo.formState.errors}
+                setvalue={formTwo.setValue}
               />
 
               <Input

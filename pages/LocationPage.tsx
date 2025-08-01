@@ -83,9 +83,7 @@ const LocationPage = () => {
           </Box>
         )}
         <FlatList
-          data={filteredCountries.sort((a, b) =>
-            b === "CM" ? 1 : a !== "CM" && b !== "CM" ? -1 : 0
-          )}
+          data={["CM", ...filteredCountries.filter((item) => item !== "CM")]}
           showsVerticalScrollIndicator={false}
           className="flex-1"
           renderItem={({ item }) => {
@@ -125,7 +123,7 @@ const LocationPage = () => {
                   )}
                 </HStack>
                 {item !== "CM" && (
-                  <Box className="inset-0 bg-typography-900/60 absolute rounded-2xl"></Box>
+                  <Box className="inset-0 bg-[#000000]/60 absolute rounded-2xl"></Box>
                 )}
               </TouchableOpacity>
             );
