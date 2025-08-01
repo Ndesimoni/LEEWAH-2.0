@@ -73,125 +73,127 @@ const Input = <T extends FieldValues, K extends string>({
     RightIcon = type.rightIcon;
   }
   return (
-    <Controller
-      control={control}
-      name={name}
-      render={({ field }) => (
-        <FormControl isInvalid={!!error} size={"lg"}>
-          {label && (
-            <FormControlLabel>
-              <FormControlLabelText>{label}</FormControlLabelText>
-            </FormControlLabel>
-          )}
+    <Box>
+      <Controller
+        control={control}
+        name={name}
+        render={({ field }) => (
+          <FormControl isInvalid={!!error} size={"lg"}>
+            {label && (
+              <FormControlLabel>
+                <FormControlLabelText>{label}</FormControlLabelText>
+              </FormControlLabel>
+            )}
 
-          {type.inputType === "text" && (
-            <GlueInput className={className} size="xl">
-              {LeftIcon && (
-                <Pressable className="px-2" onPress={type.leftIconOnpress}>
-                  <InputIcon as={LeftIcon} />
-                </Pressable>
-              )}
-              <InputField
-                {...field}
-                {...type}
-                value={field.value}
-                onChangeText={field.onChange}
-              />
-              {RightIcon && (
-                <Pressable className="px-2" onPress={type.rightIconOnpress}>
-                  <InputIcon as={RightIcon} />
-                </Pressable>
-              )}
-            </GlueInput>
-          )}
-          {type.inputType === "dropDown" && (
-            <Box className="relative">
-              <Menu
-                placement="bottom"
-                offset={5}
-                selectionMode="single"
-                trigger={({ ...triggerProps }) => {
-                  return (
-                    <Pressable
-                      className=" relative p-3 rounded-md border border-typography-200 flex flex-row justify-between items-center"
-                      {...triggerProps}
-                    >
-                      <Box className="flex-1">
-                        <Text
-                          size="xl"
-                          className={` ${
-                            !field.value && "text-typography-500"
-                          }  font-medium leading-none capitalize `}
-                          numberOfLines={1}
-                        >
-                          {field.value
-                            ? type.options.find(
-                                (item) => item.value == field.value
-                              )?.displayText || field.value
-                            : type.placeholder
-                            ? type.placeholder
-                            : "Select"}
-                        </Text>
-                      </Box>
-                      <View
-                      // style={{
-                      //   transform: [
-                      //     {
-                      //       rotate: type.focused === name ? "180deg" : "0deg",
-                      //     },
-                      //   ],
-                      // }}
+            {type.inputType === "text" && (
+              <GlueInput className={className} size="xl">
+                {LeftIcon && (
+                  <Pressable className="px-2" onPress={type.leftIconOnpress}>
+                    <InputIcon as={LeftIcon} />
+                  </Pressable>
+                )}
+                <InputField
+                  {...field}
+                  {...type}
+                  value={field.value}
+                  onChangeText={field.onChange}
+                />
+                {RightIcon && (
+                  <Pressable className="px-2" onPress={type.rightIconOnpress}>
+                    <InputIcon as={RightIcon} />
+                  </Pressable>
+                )}
+              </GlueInput>
+            )}
+            {type.inputType === "dropDown" && (
+              <Box className="relative">
+                <Menu
+                  placement="bottom"
+                  offset={5}
+                  selectionMode="single"
+                  trigger={({ ...triggerProps }) => {
+                    return (
+                      <Pressable
+                        className=" relative p-3 rounded-md border border-typography-200 flex flex-row justify-between items-center"
+                        {...triggerProps}
                       >
-                        <Icon
-                          className=" text-typography-400"
-                          as={ChevronDown}
-                        />
-                      </View>
-                    </Pressable>
-                  );
-                }}
-                className={"p-4"}
-              >
-                {type.options.map((item) => (
-                  <MenuItem
-                    key={item.value}
-                    className={`  ${
-                      item.value === field.value && "bg-primary-100"
-                    }`}
-                    textValue={item.value}
-                    onPress={() => {
-                      field.onChange(item.value);
-                    }}
-                  >
-                    <MenuItemLabel
-                      className={` font-medium  ${
-                        item.value === field.value && "text-primary-500"
+                        <Box className="flex-1">
+                          <Text
+                            size="lg"
+                            className={` ${
+                              !field.value && "text-typography-500"
+                            }  font-medium leading-none capitalize `}
+                            numberOfLines={1}
+                          >
+                            {field.value
+                              ? type.options.find(
+                                  (item) => item.value == field.value
+                                )?.displayText || field.value
+                              : type.placeholder
+                              ? type.placeholder
+                              : "Select"}
+                          </Text>
+                        </Box>
+                        <View
+                        // style={{
+                        //   transform: [
+                        //     {
+                        //       rotate: type.focused === name ? "180deg" : "0deg",
+                        //     },
+                        //   ],
+                        // }}
+                        >
+                          <Icon
+                            className=" text-typography-400"
+                            as={ChevronDown}
+                          />
+                        </View>
+                      </Pressable>
+                    );
+                  }}
+                  className={"p-4"}
+                >
+                  {type.options.map((item) => (
+                    <MenuItem
+                      key={item.value}
+                      className={`  ${
+                        item.value === field.value && "bg-primary-100"
                       }`}
-                      size="lg"
+                      textValue={item.value}
+                      onPress={() => {
+                        field.onChange(item.value);
+                      }}
                     >
-                      {item.displayText}
-                    </MenuItemLabel>
-                  </MenuItem>
-                ))}
-              </Menu>
-            </Box>
-          )}
-          {helperText && !error && (
-            <FormControlHelper>
-              <FormControlHelperText>{helperText}</FormControlHelperText>
-            </FormControlHelper>
-          )}
-          {error && (
-            <FormControlError>
-              <FormControlErrorIcon as={AlertCircleIcon} />
-              <FormControlErrorText>
-                {error.message as string}
-              </FormControlErrorText>
-            </FormControlError>
-          )}
-        </FormControl>
-      )}
-    />
+                      <MenuItemLabel
+                        className={` font-medium  ${
+                          item.value === field.value && "text-primary-500"
+                        }`}
+                        size="lg"
+                      >
+                        {item.displayText}
+                      </MenuItemLabel>
+                    </MenuItem>
+                  ))}
+                </Menu>
+              </Box>
+            )}
+            {helperText && !error && (
+              <FormControlHelper>
+                <FormControlHelperText>{helperText}</FormControlHelperText>
+              </FormControlHelper>
+            )}
+            {error && (
+              <FormControlError>
+                <FormControlErrorIcon as={AlertCircleIcon} />
+                <FormControlErrorText>
+                  {error.message as string}
+                </FormControlErrorText>
+              </FormControlError>
+            )}
+          </FormControl>
+        )}
+      />
+    </Box>
   );
 };
 export default Input;

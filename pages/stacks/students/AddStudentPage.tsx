@@ -61,11 +61,14 @@ const AddStudentPage = () => {
             <Box key={item} className=" items-center p-1 bg-background-100">
               {index < stage ? (
                 <Box className=" aspect-square p-1 bg-primary-500 rounded-full w-6">
-                  <Icon className="text-primary-50 w-4 h-4" as={Check} />
+                  <Icon className="text-primary-50 w-4 h-4 " as={Check} />
                 </Box>
               ) : index === stage ? (
                 <Box className=" aspect-square p-1 border-primary-500 border border-dashed rounded-full w-6">
-                  <Box className=" w-full h-full rounded-full bg-primary-500"></Box>
+                  <Box
+                    className=" w-full h-full  bg-primary-500"
+                    style={{ borderRadius: "100%" }}
+                  ></Box>
                 </Box>
               ) : (
                 <Box className=" aspect-square p-1 border border-typography-200 rounded-full w-6">

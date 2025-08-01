@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
 
 import { router, Slot, Stack } from "expo-router";
-
+import { StatusBar } from "expo-status-bar";
 import "../global.css";
 import ToastContextProvider from "@/components/context/ToastContextProvider";
 import DocumentVerificationProvider from "@/components/context/DocumentVerificationProvider";
@@ -41,7 +41,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        // router.push("/tabs");
+        router.push("/tabs");
       }, 1000);
     }
   }, [loaded]);
@@ -63,6 +63,7 @@ function RootLayoutNav() {
       <ToastContextProvider>
         <DocumentVerificationProvider>
           <Stack screenOptions={{ headerShown: false }}></Stack>
+          <StatusBar style="auto" />
         </DocumentVerificationProvider>
       </ToastContextProvider>
     </GluestackUIProvider>

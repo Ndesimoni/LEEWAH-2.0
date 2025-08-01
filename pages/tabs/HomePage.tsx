@@ -123,7 +123,7 @@ const HomePage = () => {
     <>
       <Container full paddingX>
         <SafeAreaView className=" gap-4 space-y-4">
-          <HStack space="sm" className=" justify-between items-center">
+          <HStack space="sm" className=" justify-between items-center pt-2">
             <HStack space="md" className=" items-center">
               <Link asChild href={"/stacks/account/edit-profile"}>
                 <TouchableOpacity>
@@ -165,15 +165,13 @@ const HomePage = () => {
           >
             <HStack className=" flex-wrap items-stretch">
               <Pressable
-                className="pr-1 py-2 w-1/2 "
+                className="py-2 w-1/2 "
                 onPress={() => {
                   router.push("/stacks/students/pay-fee");
                 }}
+                style={{ paddingRight: 8 }}
               >
-                <VStack
-                  space="3xl"
-                  className=" p-4 bg-[#E1F2F5] rounded-lg flex-1"
-                >
+                <VStack space="3xl" className=" p-4 bg-[#E1F2F5] rounded-2xl ">
                   <Home1 />
                   <Text numberOfLines={2} bold>
                     Pay School Fee
@@ -181,43 +179,41 @@ const HomePage = () => {
                 </VStack>
               </Pressable>
               <Pressable
-                className="pl-1 py-2 w-1/2"
+                className="py-2 w-1/2"
                 onPress={() => {
                   router.push("/stacks/past-questions");
                 }}
+                style={{ paddingLeft: 8 }}
               >
-                <VStack
-                  space="3xl"
-                  className=" p-4 bg-[#E8F5E5] rounded-lg flex-1"
-                >
+                <VStack space="3xl" className=" p-4 bg-[#E8F5E5] rounded-2xl ">
                   <Home2 />
                   <Text bold>Access Past Exam Questions</Text>
                 </VStack>
               </Pressable>
               <Pressable
-                className="pr-1 py-2 w-1/2"
+                className="py-2 w-1/2 relative"
                 onPress={() => {
                   router.push("/stacks/evening-schools");
                 }}
+                style={{ paddingRight: 8 }}
               >
                 <VStack
                   space="3xl"
-                  className=" p-4 bg-[#F2EBB8] rounded-lg flex-1"
+                  className=" p-4 bg-[#F2EBB8] rounded-2xl absolute "
+                  style={{ bottom: 8 }}
                 >
                   <Home3 />
                   <Text bold>Enroll in Evening Program</Text>
                 </VStack>
               </Pressable>
               <Pressable
-                className="pl-1 py-2 w-1/2"
+                className=" py-2 w-1/2"
                 onPress={() => {
                   router.push("/stacks/tutors");
                 }}
+                style={{ paddingLeft: 8 }}
               >
-                <VStack
-                  space="3xl"
-                  className=" p-4 bg-[#F5E4EF] rounded-lg flex-1"
-                >
+                <VStack space="3xl" className=" p-4 bg-[#F5E4EF] rounded-2xl ">
                   <Home4 />
                   <Text bold>Explore Tutors</Text>
                 </VStack>

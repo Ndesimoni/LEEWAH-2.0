@@ -35,7 +35,7 @@ export default function VideoScreen({
   // }, [isPlaying]);
 
   return (
-    <View className="w-full aspect-video rounded-2xl overflow-hidden">
+    <View className="w-full aspect-video rounded-2xl overflow-hidden my-4">
       <VideoView
         style={{ width: "100%", height: "100%" }}
         player={player}

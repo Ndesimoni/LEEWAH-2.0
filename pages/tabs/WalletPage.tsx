@@ -80,7 +80,6 @@ const WalletPage = () => {
           <Button
             variant="outline"
             className="flex-1 rounded-xl"
-            size="lg"
             onPress={() => {
               router.push("/stacks/payments");
             }}
@@ -91,7 +90,6 @@ const WalletPage = () => {
           <Button
             variant="solid"
             className="flex-1 rounded-xl"
-            size="lg"
             onPress={toggleShowFundingDrawer}
           >
             <ButtonIcon as={WalletMinimal} />

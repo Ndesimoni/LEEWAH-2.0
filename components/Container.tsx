@@ -16,7 +16,7 @@ const Container = ({
 }) => {
   return (
     <View
-      className={`${full && "flex-1"} ${paddingX && " px-5"}  ${
+      className={`${full && "flex-1"} ${paddingX && " px-6"}  ${
         paddingY && " py-5"
       } ${className ?? ""}`}
     >
