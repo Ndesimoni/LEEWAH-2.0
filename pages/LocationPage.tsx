@@ -21,7 +21,15 @@ import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
 import countryCodes from "@/constants/country_codes";
 import { Link } from "expo-router";
 
-const countries = Object.keys(countriesJson);
+const countries = Object.keys({
+  NG: "Nigeria",
+  CM: "Cameroon",
+  CF: "Central African Republic",
+  TD: "Chad",
+  CG: "Congo",
+  GQ: "Equatorial Guinea",
+  GA: "Gabon",
+});
 
 const LocationPage = () => {
   const [location, setLocation] = useState<string>("CM");
