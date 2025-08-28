@@ -8,6 +8,7 @@ import { StatusBar } from "expo-status-bar";
 import "../global.css";
 import ToastContextProvider from "@/components/context/ToastContextProvider";
 import DocumentVerificationProvider from "@/components/context/DocumentVerificationProvider";
+import AppContextProvider from "@/context/AppContextProvider";
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -41,7 +42,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       setTimeout(() => {
-        router.push("/tabs");
+        router.push("/signup");
       }, 1000);
     }
   }, [loaded]);
@@ -60,12 +61,14 @@ export default function RootLayout() {
 function RootLayoutNav() {
   return (
     <GluestackUIProvider mode={"light"}>
-      <ToastContextProvider>
-        <DocumentVerificationProvider>
-          <Stack screenOptions={{ headerShown: false }}></Stack>
-          <StatusBar style="auto" />
-        </DocumentVerificationProvider>
-      </ToastContextProvider>
+      <AppContextProvider>
+        <ToastContextProvider>
+          <DocumentVerificationProvider>
+            <Stack screenOptions={{ headerShown: false }}></Stack>
+            <StatusBar style="auto" />
+          </DocumentVerificationProvider>
+        </ToastContextProvider>
+      </AppContextProvider>
     </GluestackUIProvider>
   );
 }

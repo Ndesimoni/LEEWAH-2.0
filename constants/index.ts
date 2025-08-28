@@ -95,3 +95,7 @@ export const isParent = true;
 export const documentVerificationTypes = ["National ID", "Passport", "Driver's License"] as const
 export const documentVerificationStatus = ["pending", "verified","failed"] as const
 export const donationCategories = ["urgent", "school", "project", "student"] as const
+
+export const schoolCategories = ["nursery school","primary school","secondary school"] as const
+export const regions= ["north west", "south west", "center", "littoral"] as const
+export const grades= ["grade one", "grade two", "grade three", "ordinary level", "advanced level"] as const

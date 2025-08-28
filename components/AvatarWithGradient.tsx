@@ -3,13 +3,16 @@ import React from "react";
 import { Box } from "./ui/box";
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "./ui/image";
+import { Avatar, AvatarFallbackText, AvatarImage } from "./ui/avatar";
 
 const AvatarWithGradient = ({
   url,
   className,
+  userName,
 }: {
-  url: string;
+  url?: string;
   className?: string;
+  userName?: string;
 }) => {
   return (
     <Box className=" w-full aspect-square rounded-full overflow-hidden">
@@ -24,11 +27,14 @@ const AvatarWithGradient = ({
         start={{ x: 0, y: 0.3 }}
       />
       <Box className={`p-1 rounded-full w-full h-full ${className}`}>
-        <Image
-          source={{ uri: url }}
-          className="w-full h-full rounded-full"
-          alt={"selfie"}
-        />
+        <Avatar className="w-full h-full rounded-full">
+          <AvatarFallbackText>{userName ?? ""}</AvatarFallbackText>
+          <AvatarImage
+            source={{
+              uri: url,
+            }}
+          />
+        </Avatar>
       </Box>
     </Box>
   );

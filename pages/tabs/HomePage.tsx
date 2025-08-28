@@ -64,13 +64,14 @@ import {
   DrawerHeader,
 } from "@/components/ui/drawer";
 import VideoScreen from "@/components/VideoPlayer";
-import { Link, router } from "expo-router";
+import { Link, Redirect, router } from "expo-router";
 import VerificationCards from "@/components/VerificationCards";
 import VerificationOptionsPopOvers from "@/components/VerificationOptionsPopOvers";
 import LibraryCard from "@/components/LibraryCard";
 import { libraries } from "../stacks/library/LibraryListPage";
 import SocialMediaLinks from "@/components/SocialMediaLinks";
 import { Divider } from "@/components/ui/divider";
+import { useAppContext } from "@/context/AppContextProvider";
 const HomePage = () => {
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [showListOfItemsToComplete, setShowListOfItemsToComplete] =
@@ -116,8 +117,13 @@ const HomePage = () => {
     },
   ]);
 
+  const { user } = useAppContext();
+
   function toggleHelpModal() {
     setShowHelpModal(!showHelpModal);
+  }
+  if (!user) {
+    return <Redirect href={".."} />;
   }
   return (
     <>
@@ -128,10 +134,10 @@ const HomePage = () => {
               <Link asChild href={"/stacks/account/edit-profile"}>
                 <TouchableOpacity>
                   <Avatar size={"lg"}>
-                    <AvatarFallbackText>""</AvatarFallbackText>
+                    <AvatarFallbackText>{user.name}</AvatarFallbackText>
                     <AvatarImage
                       source={{
-                        uri: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80",
+                        uri: user.profilePicture,
                       }}
                     />
                   </Avatar>
@@ -139,7 +145,9 @@ const HomePage = () => {
               </Link>
               <Box className=" gap-2 ">
                 <Text size="xs">Welcome</Text>
-                <Text bold>Thanau Abbas</Text>
+                <Text className=" capitalize" bold>
+                  {user.name}
+                </Text>
               </Box>
             </HStack>
             <HStack space="xl" className=" items-center">

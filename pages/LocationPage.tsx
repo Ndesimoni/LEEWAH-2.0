@@ -20,6 +20,7 @@ import { Divider } from "@/components/ui/divider";
 import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
 import countryCodes from "@/constants/country_codes";
 import { Link } from "expo-router";
+import { useAppContext } from "@/context/AppContextProvider";
 
 const countries = Object.keys({
   NG: "Nigeria",
@@ -32,9 +33,9 @@ const countries = Object.keys({
 });
 
 const LocationPage = () => {
-  const [location, setLocation] = useState<string>("CM");
+  const { country, setCountry } = useAppContext();
   const locationForm = useForm<{ locationSearch: string }>();
-  const SelectedSVG = location ? SvgCountries[location]?.default : undefined;
+  const SelectedSVG = country ? SvgCountries[country]?.default : undefined;
   const locationSearchText = locationForm.watch("locationSearch");
   const filteredCountries = countries.filter(
     //@ts-ignore
@@ -65,7 +66,7 @@ const LocationPage = () => {
           }}
           className=" rounded-2xl bg-typography-50"
         />
-        {location && (
+        {country && (
           <Box className=" gap-6">
             <Text className=" font-light text-lg  uppercase">
               Current Location
@@ -76,7 +77,7 @@ const LocationPage = () => {
                 <Text className=" capitalize" bold>
                   {
                     //@ts-ignore
-                    countriesJson[location]
+                    countriesJson[country]
                   }
                 </Text>
               </Box>
@@ -103,12 +104,12 @@ const LocationPage = () => {
               <TouchableOpacity
                 key={item}
                 className={`p-4 border relative mb-2 ${
-                  item == location
+                  item == country
                     ? "border-primary-400 rounded-2xl"
                     : "border-transparent"
                 }`}
                 onPress={() => {
-                  //  setLocation(item);
+                  item == "CM" && setCountry(item);
                 }}
               >
                 <HStack space="md" className="items-center justify-between">
@@ -124,7 +125,7 @@ const LocationPage = () => {
                     </Box>
                     {item !== "CM" && <Text>Coming soon</Text>}
                   </HStack>
-                  {item === location && (
+                  {item === country && (
                     <Box>
                       <Icon className=" text-primary-400" as={CheckIcon} />
                     </Box>

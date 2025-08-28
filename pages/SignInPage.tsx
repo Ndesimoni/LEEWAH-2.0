@@ -18,8 +18,15 @@ import { fakeRequest, handleSubmitErrorHandler } from "@/utils";
 import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
 import { socialSignInOptionsT } from "@/types";
 import { Link, router } from "expo-router";
+import { userSchema } from "@/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
-type signUpDataT = { email: string; password: string };
+const signInSchema = userSchema.pick({
+  email: true,
+  password: true,
+});
+type signInDataT = z.infer<typeof signInSchema>;
 
 const SignInPage = () => {
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -30,13 +37,13 @@ const SignInPage = () => {
     formState: { errors, isSubmitting },
     handleSubmit,
     watch,
-  } = useForm<signUpDataT>();
+  } = useForm({ resolver: zodResolver(signInSchema) });
   const email = watch("email");
   const password = watch("password");
   function togglePasswordVisibility() {
     setPasswordVisible(!passwordVisible);
   }
-  async function submit(data: signUpDataT) {
+  async function submit(data: signInDataT) {
     await fakeRequest();
     router.push({ pathname: "/verify-code", params: { email } });
   }
@@ -48,7 +55,7 @@ const SignInPage = () => {
   return (
     <SafeAreaView className="flex-1">
       <Container full className="justify-between pb-10" paddingX>
-        <VStack space="md">
+        <VStack space="md" className="flex-1 py-4">
           <Heading size="2xl">Welcome Back!</Heading>
           {/* <Text>Enter your details to get started</Text> */}
           <ScrollView showsVerticalScrollIndicator={false}>
@@ -90,7 +97,7 @@ const SignInPage = () => {
               <Box className="py-4">
                 <ButtonWithSubmit
                   isSubmitting={isSubmitting}
-                  isDisabled={!(email && name && password)}
+                  isDisabled={!(email && password)}
                   size="xl"
                   className=" rounded-2xl"
                   onPress={handleSubmit(submit, handleSubmitErrorHandler)}

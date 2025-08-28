@@ -19,15 +19,16 @@ import { fakeRequest, handleSubmitErrorHandler } from "@/utils";
 import { Link, router, useLocalSearchParams } from "expo-router";
 import { Pressable } from "@/components/ui/pressable";
 import { Spinner } from "@/components/ui/spinner";
+import { useAppContext } from "@/context/AppContextProvider";
+import { userSchema } from "@/schemas";
+import { mockImages, mockUsers } from "@/constants/mockedData";
 
 let codeBoxs: unknown[] = new Array(6).fill("");
-
-console.log(codeBoxs);
 
 type codeDataT = { code: string };
 
 const ConfirmCodePage = () => {
-  const [passwordVisible, setPasswordVisible] = useState(false);
+  const { setUser, accountType } = useAppContext();
   const [sendingCodeRequest, setSendingCodeRequests] = useState(false);
   const [code, setCode] = useState("");
   const { email } = useLocalSearchParams<{ email: string }>();
@@ -40,10 +41,21 @@ const ConfirmCodePage = () => {
   }, [code]);
 
   async function submit() {
-    setSendingCodeRequests(true);
-    await fakeRequest();
-    setSendingCodeRequests(false);
-    router.push("/tabs");
+    try {
+      setSendingCodeRequests(true);
+      await fakeRequest();
+      setUser({
+        ...userSchema.parse(mockUsers[0]),
+        profilePicture:
+          accountType === "parent"
+            ? mockImages.parentImageUrl
+            : mockImages.studentImageUrl,
+      });
+      setSendingCodeRequests(false);
+      router.push("/tabs");
+    } catch (error) {
+      console.log(error);
+    }
   }
   async function reSubmitCredentials() {
     setSendingCodeRequests(true);
@@ -68,11 +80,15 @@ const ConfirmCodePage = () => {
                 {codeBoxs.map((item, index) => (
                   <Box
                     key={index}
-                    className=" w-12 h-12 border rounded-md flex items-center justify-center"
+                    className=" w-12 h-14 border rounded-md flex items-center justify-center"
                   >
-                    <Heading className=" leading-none">
-                      {code[index] ?? ""}
-                    </Heading>
+                    {code.length === index && !code[index] ? (
+                      <Divider orientation="vertical" className="h-2/3" />
+                    ) : (
+                      <Heading className=" leading-none">
+                        {code[index] ?? ""}
+                      </Heading>
+                    )}
                   </Box>
                 ))}
               </HStack>

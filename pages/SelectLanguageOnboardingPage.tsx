@@ -27,8 +27,9 @@ import { languagesT } from "@/types";
 import { languages } from "@/constants";
 import { CheckIcon, Icon } from "@/components/ui/icon";
 import Container from "@/components/Container";
+import { useAppContext } from "@/context/AppContextProvider";
 export default function SelectLanguageOnboardingPage() {
-  const [language, setLanguage] = useState<languagesT>();
+  const { language, setLanguage } = useAppContext();
   return (
     <Container className="py-10" full paddingX>
       <SafeAreaView>

@@ -7,15 +7,18 @@ import { Heading } from "./ui/heading";
 import { Text } from "./ui/text";
 import { Button, ButtonIcon } from "./ui/button";
 import { PenLine } from "lucide-react-native";
+import { userT } from "@/types";
 
 const ProfileCard = ({
   className,
   withEditButton,
   textClassName,
+  user,
 }: {
   className?: string;
   textClassName?: string;
   withEditButton?: boolean;
+  user: userT;
 }) => {
   return (
     <HStack
@@ -23,25 +26,22 @@ const ProfileCard = ({
       space="md"
     >
       <Box className=" w-[65px] aspect-square">
-        <AvatarWithGradient
-          className="p-0.5"
-          url="https://images.unsplash.com/photo-1585850728611-dd6ba5c490fc?q=80&w=386&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-        />
+        <AvatarWithGradient className="p-0.5" url={user.profilePicture} />
       </Box>
       <Box className="flex-1 gap-2">
         <Heading
           size="md"
           className={`capitalize text-typography-50  ${textClassName} `}
         >
-          Wale Eyol
+          {user.name}
         </Heading>
         <HStack className=" justify-between items-baseline">
           <Box className=" gap-2">
             <Text className={`text-typography-50  ${textClassName} `}>
-              Student - Grade 10
+              Student - {user.student?.grade}
             </Text>
             <Text className={`text-typography-50  ${textClassName} `}>
-              ABC High school
+              {user.school?.name}
             </Text>
           </Box>
           {withEditButton && (

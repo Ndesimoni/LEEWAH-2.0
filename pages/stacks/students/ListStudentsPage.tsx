@@ -11,8 +11,12 @@ import { PlusCircle } from "lucide-react-native";
 import ProfileCard from "@/components/ProfileCard";
 import { Center } from "@/components/ui/center";
 import { HStack } from "@/components/ui/hstack";
+import { mockUsers } from "@/constants/mockedData";
+import { userSchema } from "@/schemas";
 const ListStudentsPage = () => {
-  const childrenList = [1];
+  const [userInfo, ...childrenList] = mockUsers;
+  console.log(childrenList);
+
   return (
     <Container
       className={
@@ -34,7 +38,7 @@ const ListStudentsPage = () => {
               You have not added any student/child yet. Start by adding a child
             </Text>
           </Box>
-          <Link href={"/stacks/students/add"} asChild>
+          <Link href={"/stacks/students/add/0"} asChild>
             <Button size="xl" className=" rounded-lg w-full mt-6">
               <ButtonText>Add a child</ButtonText>
             </Button>
@@ -46,7 +50,7 @@ const ListStudentsPage = () => {
             All children added ({childrenList.length})
           </Heading>
           <HStack>
-            <Link href={"/stacks/students/add"} asChild>
+            <Link href={"/stacks/students/add/0"} asChild>
               <Button size="md" variant="outline" className=" justify-start">
                 <ButtonIcon as={PlusCircle} />
                 <ButtonText>Add another child</ButtonText>
@@ -55,19 +59,20 @@ const ListStudentsPage = () => {
           </HStack>
           <FlatList
             data={childrenList}
-            renderItem={() => {
+            renderItem={({ item }) => {
               return (
                 <TouchableOpacity
                   onPress={() => {
                     router.push({
                       pathname: "/stacks/account/edit-profile",
-                      params: { studentId: "abc" },
+                      params: { studentId: item.id },
                     });
                   }}
                 >
                   <ProfileCard
                     className=" bg-primary-100"
                     textClassName="text-typography-700"
+                    user={userSchema.parse(item)}
                   />
                 </TouchableOpacity>
               );

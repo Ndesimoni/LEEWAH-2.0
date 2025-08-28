@@ -12,34 +12,61 @@ import { Text } from "@/components/ui/text";
 import { useForm } from "react-hook-form";
 import Input from "@/components/Input";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { fakeRequest, getImageFromGallery } from "@/utils";
+import {
+  fakeRequest,
+  getImageFromGallery,
+  handleSubmitErrorHandler,
+} from "@/utils";
 import { ImagePickerAsset } from "expo-image-picker";
 import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
 import { useToastContext } from "@/components/context/ToastContextProvider";
+import { useAppContext } from "@/context/AppContextProvider";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { userSchema } from "@/schemas";
+import { userT } from "@/types";
+import { mockUsers } from "@/constants/mockedData";
 
 const isPaymentDue = true;
 
 const EditProfile = () => {
   const { studentId } = useLocalSearchParams<{ studentId: string }>();
-  const defaultValues = {
-    name: "Sandra Emmanuel",
-    email: "sandraemmanuel@gmail.com",
-    school: "ABC High School",
-  };
   const [newImage, setNewImage] = useState<ImagePickerAsset | null>(null);
+  const { user, accountType, setUser } = useAppContext();
+  const defaultUser = studentId
+    ? mockUsers.find((item) => item.id === studentId)
+    : user;
   const {
     control,
     formState: { isDirty, isSubmitting },
     handleSubmit,
+    getValues,
   } = useForm({
-    defaultValues,
+    defaultValues: defaultUser,
+    resolver: zodResolver(userSchema.partial()),
   });
   const toast = useToastContext();
 
-  async function submit() {
+  const isParent = accountType === "parent";
+
+  async function submit(data: Partial<userT>) {
     await fakeRequest();
+    if (newImage) {
+      data.profilePicture = newImage.uri;
+    }
+    let index = mockUsers.findIndex((item) => item.id === defaultUser?.id);
+    index = index < 0 ? 0 : index;
+    mockUsers[index] = { ...mockUsers[index], ...data };
+    if (isParent && !studentId) {
+      setUser(userSchema.parse(mockUsers[index]));
+    } else {
+      setUser(userSchema.parse(mockUsers[index]));
+    }
     toast.show({ message: "Account successfully edited" });
     router.back();
+  }
+
+  if (!user) {
+    return null;
   }
 
   return (
@@ -47,7 +74,9 @@ const EditProfile = () => {
       <Container paddingX paddingY full>
         <Center>
           <Box className=" w-1/2 aspect-square relative">
-            <AvatarWithGradient url={newImage?.uri ?? demoProfileImage} />
+            <AvatarWithGradient
+              url={newImage?.uri ?? defaultUser?.profilePicture}
+            />
             <Button
               variant="link"
               className=" absolute right-4 bottom-4 p-4 aspect-square bg-background-100 rounded-full border"
@@ -63,7 +92,9 @@ const EditProfile = () => {
         </Center>
         <Center className="p-4">
           <Box className="py-1 px-2 rounded-full bg-background-300">
-            <Text bold>{!studentId ? "Parent" : "Grade 10"}</Text>
+            <Text className=" capitalize" bold>
+              {!studentId ? "Parent" : defaultUser?.student?.grade}
+            </Text>
           </Box>
         </Center>
         {!isDirty && !studentId && (
@@ -104,7 +135,7 @@ const EditProfile = () => {
               {studentId && (
                 <Input
                   control={control}
-                  name="school"
+                  name="school.name"
                   type={{ inputType: "text" }}
                   label="School"
                 />
@@ -143,7 +174,7 @@ const EditProfile = () => {
           className="round-2xl my-4"
           size="lg"
           isSubmitting={isSubmitting}
-          onPress={handleSubmit(submit)}
+          onPress={handleSubmit(submit, handleSubmitErrorHandler)}
         >
           <ButtonText> {isDirty ? "Save Edits" : "Edit"}</ButtonText>
         </ButtonWithSubmit>

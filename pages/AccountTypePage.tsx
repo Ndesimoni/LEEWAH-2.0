@@ -15,6 +15,7 @@ import { Check } from "lucide-react-native";
 import { accountTypesT } from "@/types";
 import { router } from "expo-router";
 import { accountTypes } from "@/constants";
+import { useAppContext } from "@/context/AppContextProvider";
 
 type accountDescriptionT = {
   name: accountTypesT;
@@ -39,8 +40,8 @@ const accountDescriptions: accountDescriptionT[] = [
   },
   {
     name: "student",
-    price: 30000,
-    topText: "Take charge of your educational journey! as a student, You can:",
+    price: 10000,
+    topText: "Take charge of your educational journey! As a student, You can:",
     pointsList: [
       "Pay school fees securely and track your payment history",
       "Your role ensures transparency, security and independence",
@@ -53,11 +54,14 @@ const accountDescriptions: accountDescriptionT[] = [
 function AccountTypeCard(
   props: accountDescriptionT & {
     choose(value: accountTypesT): void;
+    selectedType: accountTypesT;
   }
 ) {
   return (
     <Card
-      className={`gap-4  ${props.name === "parent" && "bg-[#FEF9E7]"}`}
+      className={`gap-2 my-2  ${
+        props.name === props.selectedType && "bg-[#FEF9E7]"
+      }`}
       size={"lg"}
       variant={"filled"}
     >
@@ -99,25 +103,32 @@ function AccountTypeCard(
 }
 
 const AccountTypePage = () => {
-  const [accountType, setAccountType] = useState<accountTypesT>();
+  const { accountType, setAccountType } = useAppContext();
   const choose = (value: accountTypesT) => {
     setAccountType(value);
-    router.push("/signup");
+    setTimeout(() => {
+      router.push("/signup");
+    }, 1500);
   };
   return (
-    <SafeAreaView>
-      <Container paddingX>
+    <Container paddingX full>
+      <SafeAreaView className="flex-1">
         <VStack space="md">
           <Heading size="2xl">Sign up as a:</Heading>
           <Text>Please select which best describes you.</Text>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            {accountDescriptions.map((item) => (
-              <AccountTypeCard key={item.name} {...item} choose={choose} />
-            ))}
-          </ScrollView>
         </VStack>
-      </Container>
-    </SafeAreaView>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {accountDescriptions.map((item) => (
+            <AccountTypeCard
+              key={item.name}
+              {...item}
+              selectedType={accountType}
+              choose={choose}
+            />
+          ))}
+        </ScrollView>
+      </SafeAreaView>
+    </Container>
   );
 };
 export default AccountTypePage;

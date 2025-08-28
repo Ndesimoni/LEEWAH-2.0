@@ -75,6 +75,7 @@ const Input = <T extends FieldValues, K extends string>({
     LeftIcon = type.leftIcon;
     RightIcon = type.rightIcon;
   }
+
   return (
     <Box>
       <Controller
@@ -114,11 +115,11 @@ const Input = <T extends FieldValues, K extends string>({
                   placement="bottom"
                   selectionMode="single"
                   trigger={({ ...triggerProps }) => {
-                    console.log(field.value);
-
                     return (
                       <Pressable
-                        className=" relative p-3 rounded-md border border-typography-200"
+                        className={`p-3 rounded-md border ${
+                          !error ? "border-typography-200" : "border-error-500"
+                        }`}
                         {...triggerProps}
                       >
                         <HStack className="justify-between items-center">

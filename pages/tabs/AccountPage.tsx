@@ -6,21 +6,40 @@ import { Box } from "@/components/ui/box";
 import AvatarWithGradient from "@/components/AvatarWithGradient";
 import { Heading } from "@/components/ui/heading";
 import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
-import { ChevronRight, PenLine, TriangleAlert } from "lucide-react-native";
+import {
+  ChevronRight,
+  LogOut,
+  PenLine,
+  TriangleAlert,
+} from "lucide-react-native";
 import { Text } from "@/components/ui/text";
 import { Divider } from "@/components/ui/divider";
 import { Icon } from "@/components/ui/icon";
-import { childNavMenu, isParent, parentNavMenu } from "@/constants";
+import { childNavMenu, parentNavMenu } from "@/constants";
 import { router } from "expo-router";
 import { navItem } from "@/types";
 import { Modal, ModalBackdrop, ModalContent } from "@/components/ui/modal";
 import { VStack } from "@/components/ui/vstack";
+import { useAppContext } from "@/context/AppContextProvider";
+import { mockImages } from "@/constants/mockedData";
 
 const AccountPage = () => {
   const [showDeletionModal, setShowDeletionModal] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const { user, accountType, setUser } = useAppContext();
   function toggleAccountDeletionModal() {
     setShowDeletionModal(!showDeletionModal);
   }
+  function toggleLogoutModal() {
+    setShowLogoutModal(!showLogoutModal);
+  }
+
+  const isParent = accountType === "parent";
+
+  if (!user) {
+    return null;
+  }
+
   return (
     <>
       <Container full>
@@ -30,19 +49,29 @@ const AccountPage = () => {
             space="md"
           >
             <Box className=" w-[65px] aspect-square">
-              <AvatarWithGradient
-                className="p-0.5"
-                url="https://images.unsplash.com/photo-1585850728611-dd6ba5c490fc?q=80&w=386&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-              />
+              <AvatarWithGradient className="p-0.5" url={user.profilePicture} />
             </Box>
             <Box className="flex-1 gap-2">
               <Heading size="md" className=" capitalize text-typography-50">
-                Wale Eyol
+                {user.name}
               </Heading>
               <HStack className=" justify-between items-baseline">
                 <Box className=" gap-2">
-                  <Text className="text-typography-50">Student - Grade 10</Text>
-                  <Text className="text-typography-50">ABC High school</Text>
+                  {isParent ? (
+                    <>
+                      <Text className="text-typography-50">Parent</Text>
+                      <Text className="text-typography-50">{user.email}</Text>
+                    </>
+                  ) : (
+                    <>
+                      <Text className="text-typography-50">
+                        Student - Grade 10
+                      </Text>
+                      <Text className="text-typography-50">
+                        ABC High school
+                      </Text>
+                    </>
+                  )}
                 </Box>
                 <Button
                   variant="link"
@@ -95,6 +124,8 @@ const AccountPage = () => {
                   } else if (item.action) {
                     if (item.title.toLowerCase() === "delete account") {
                       setShowDeletionModal(true);
+                    } else if (item.title.toLowerCase() === "logout") {
+                      setShowLogoutModal(true);
                     } else {
                       item.action();
                     }
@@ -140,11 +171,7 @@ const AccountPage = () => {
         //@ts-ignore
         <Modal isOpen={showDeletionModal} onClose={toggleAccountDeletionModal}>
           <ModalBackdrop></ModalBackdrop>
-          <ModalContent
-            className={
-              " flex-1 bg-transparent border-transparent justify-end w-screen"
-            }
-          >
+          <ModalContent className={" bottom-10"}>
             <VStack
               space="xl"
               className=" bg-white rounded-2xl  px-4 py-12 items-center"
@@ -174,6 +201,49 @@ const AccountPage = () => {
                   onPress={toggleAccountDeletionModal}
                 >
                   <ButtonText>No, don't delete my account</ButtonText>
+                </Button>
+              </Box>
+            </VStack>
+          </ModalContent>
+        </Modal>
+      )}
+      {true && (
+        //@ts-ignore
+        <Modal isOpen={showLogoutModal} onClose={toggleLogoutModal}>
+          <ModalBackdrop></ModalBackdrop>
+          <ModalContent className={" bottom-10"}>
+            <VStack
+              space="xl"
+              className=" bg-white rounded-2xl  px-4 py-12 items-center"
+            >
+              <Icon
+                size="xl"
+                className=" w-10 h-10 text-error-500"
+                as={LogOut}
+              />
+              <Heading>
+                Are you sure you want to log out from your account?
+              </Heading>
+
+              <Box className=" gap-4 py-4 w-full">
+                <Button
+                  className=" rounded-xl bg-error-100"
+                  onPress={() => {
+                    setUser(undefined);
+                    router.push("/signin");
+                    toggleLogoutModal();
+                  }}
+                >
+                  <ButtonText className=" text-error-500">
+                    Yes, Log me Out
+                  </ButtonText>
+                </Button>
+                <Button
+                  className=" rounded-xl"
+                  action="positive"
+                  onPress={toggleLogoutModal}
+                >
+                  <ButtonText>No, don't log me out</ButtonText>
                 </Button>
               </Box>
             </VStack>
