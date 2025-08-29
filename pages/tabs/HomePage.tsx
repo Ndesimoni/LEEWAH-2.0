@@ -1,6 +1,6 @@
 import { Progress, ProgressFilledTrack } from "@/components/ui/progress";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Modal,
   ModalBackdrop,
@@ -72,12 +72,17 @@ import { libraries } from "../stacks/library/LibraryListPage";
 import SocialMediaLinks from "@/components/SocialMediaLinks";
 import { Divider } from "@/components/ui/divider";
 import { useAppContext } from "@/context/AppContextProvider";
+import { useDocumentVerificationContext } from "@/components/context/DocumentVerificationProvider";
+
 const HomePage = () => {
+  const { user, commonAsyncStoreValues } = useAppContext();
+  const { toggleFaceVerifyModal, toggleDocumentVerifyModal } =
+    useDocumentVerificationContext();
+
   const [showHelpModal, setShowHelpModal] = useState(false);
+
   const [showListOfItemsToComplete, setShowListOfItemsToComplete] =
     useState(true);
-  const [showVerificationCard, setShowVerificationCard] = useState(true);
-  const [showIntroVideo, setShowIntroVideo] = useState(true);
   const [lastLearnigProgress, setLastLearnigProgress] = useState(15);
   const [listOfActionsToComplete, setListOfActionsToComplete] = useState<
     {
@@ -117,7 +122,36 @@ const HomePage = () => {
     },
   ]);
 
-  const { user } = useAppContext();
+  const minutesPastSinceOnboarded =
+    !commonAsyncStoreValues?.onboardedAt ||
+    typeof commonAsyncStoreValues.onboardedAt !== "string"
+      ? 0
+      : (new Date().getTime() -
+          new Date(commonAsyncStoreValues?.onboardedAt).getTime()) /
+        (60 * 1000);
+
+  const pastOnBoardingWindow = minutesPastSinceOnboarded > 2;
+
+  console.log({ pastOnBoardingWindow });
+  console.log({ minutesPastSinceOnboarded });
+
+  const showIntroVideo = !pastOnBoardingWindow;
+
+  const showVerificationCard =
+    ((!user?.verifications ||
+      (user.verifications && user.verifications.length < 2)) &&
+      !pastOnBoardingWindow) ||
+    !pastOnBoardingWindow;
+
+  useEffect(() => {
+    if (!showVerificationCard) {
+      return;
+    }
+    showVerificationCard &&
+    user?.verifications?.some((item) => item.type === "Selfie")
+      ? toggleDocumentVerifyModal()
+      : toggleFaceVerifyModal();
+  }, []);
 
   function toggleHelpModal() {
     setShowHelpModal(!showHelpModal);

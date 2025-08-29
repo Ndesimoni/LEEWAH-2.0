@@ -99,3 +99,5 @@ export const donationCategories = ["urgent", "school", "project", "student"] as 
 export const schoolCategories = ["nursery school","primary school","secondary school"] as const
 export const regions= ["north west", "south west", "center", "littoral"] as const
 export const grades= ["grade one", "grade two", "grade three", "ordinary level", "advanced level"] as const
+
+export const commonAsyncStoreKeys = {onboardedAt:"onboardedAt", startedKYC:"startedKYC", watchedGetStartedVideo:"watchedGetStartedVideo" } as const

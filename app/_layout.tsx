@@ -9,6 +9,11 @@ import "../global.css";
 import ToastContextProvider from "@/components/context/ToastContextProvider";
 import DocumentVerificationProvider from "@/components/context/DocumentVerificationProvider";
 import AppContextProvider from "@/context/AppContextProvider";
+import {
+  clearAsyncStore,
+  deleteFromAsyncStore,
+  getFromAsyncStore,
+} from "@/utils/asyncStore";
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -30,10 +35,12 @@ const fonts = {
   semibold: require("../assets/fonts/static/Raleway-SemiBold.ttf"),
 };
 
+SplashScreen.preventAutoHideAsync();
+
+// clearAsyncStore();
+
 export default function RootLayout() {
   const [loaded, error] = useFonts(fonts);
-
-  const [styleLoaded, setStyleLoaded] = useState(false);
   // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
     if (error) throw error;
@@ -41,9 +48,10 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (loaded) {
-      setTimeout(() => {
-        router.push("/signup");
-      }, 1000);
+      getFromAsyncStore("onboardedAt").then((res) => {
+        res && router.replace("/signup");
+        SplashScreen.hide();
+      });
     }
   }, [loaded]);
 
@@ -51,9 +59,9 @@ export default function RootLayout() {
   //   setStyleLoaded(true);
   // }, [styleLoaded]);
 
-  // if (!loaded || !styleLoaded) {
-  //   return null;
-  // }
+  if (!loaded) {
+    return null;
+  }
 
   return <RootLayoutNav />;
 }

@@ -4,7 +4,6 @@ import { router, Tabs } from "expo-router";
 import { Icon } from "@/components/ui/icon";
 import { Home, LayoutDashboard, UserRound, Wallet } from "lucide-react-native";
 import { grantCameraPermission } from "@/utils";
-import DocumentVerificationProvider from "@/components/context/DocumentVerificationProvider";
 import { Box } from "@/components/ui/box";
 import { useAppContext } from "@/context/AppContextProvider";
 

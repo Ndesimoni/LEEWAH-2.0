@@ -4,9 +4,13 @@ import React, {
   FC,
   PropsWithChildren,
   useContext,
+  useEffect,
+  useRef,
   useState,
 } from "react";
 import { accountTypesT, languagesT, userT } from "@/types";
+import { commonAsyncStoreKeys } from "@/constants";
+import { asyncStoreKeyT, getFromAsyncStore } from "@/utils/asyncStore";
 
 type appContextT = {
   language: languagesT;
@@ -17,6 +21,9 @@ type appContextT = {
   setCountry(value: string): void;
   user?: userT;
   setUser(value?: userT): void;
+  commonAsyncStoreValues: Partial<
+    Record<asyncStoreKeyT, string | Record<string, any>>
+  >;
 };
 
 const AppContext = createContext<appContextT | null>(null);
@@ -34,6 +41,21 @@ const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [accountType, setAccountType] = useState<accountTypesT>("parent");
   const [country, setCountry] = useState("");
   const [user, setUser] = useState<userT>();
+  const commonAsyncStoreValues = useRef<appContextT["commonAsyncStoreValues"]>(
+    {}
+  );
+
+  useEffect(() => {
+    getFromAsyncStore("onboardedAt").then((res) => {
+      commonAsyncStoreValues.current.onboardedAt = res;
+    });
+    getFromAsyncStore("startedKYC").then((res) => {
+      commonAsyncStoreValues.current.startedKYC = res;
+    });
+    getFromAsyncStore("watchedGetStartedVideo").then((res) => {
+      commonAsyncStoreValues.current.watchedGetStartedVideo = res;
+    });
+  }, []);
 
   return (
     <AppContext.Provider
@@ -46,6 +68,7 @@ const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
         setCountry,
         user,
         setUser,
+        commonAsyncStoreValues: commonAsyncStoreValues.current,
       }}
     >
       {children}

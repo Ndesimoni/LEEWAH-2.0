@@ -1,5 +1,5 @@
 import { ScrollView } from "react-native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Container from "@/components/Container";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { VStack } from "@/components/ui/vstack";
@@ -21,6 +21,7 @@ import { Link, router } from "expo-router";
 import { userSchema } from "@/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { getFromAsyncStore, saveToAsyncStore } from "@/utils/asyncStore";
 
 const signInSchema = userSchema.pick({
   email: true,
@@ -40,6 +41,13 @@ const SignInPage = () => {
   } = useForm({ resolver: zodResolver(signInSchema) });
   const email = watch("email");
   const password = watch("password");
+
+  useEffect(() => {
+    getFromAsyncStore("onboardedAt").then((res) => {
+      !res && saveToAsyncStore("onboardedAt", new Date().toString());
+    });
+  }, []);
+
   function togglePasswordVisibility() {
     setPasswordVisible(!passwordVisible);
   }

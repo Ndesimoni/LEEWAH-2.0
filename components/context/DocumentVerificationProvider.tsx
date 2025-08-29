@@ -15,10 +15,6 @@ export type DocumentVerificationContextT = {
   showDocumentVerifyModal: boolean;
   toggleFaceVerifyModal: VoidFunction;
   toggleDocumentVerifyModal: VoidFunction;
-  documentVerificationStates: {
-    type: documentVerificationTypesT | "Selfie";
-    status?: documentVerificationStatusT;
-  }[];
 };
 
 const DocumentVerificationContext =
@@ -37,9 +33,6 @@ export const useDocumentVerificationContext = () => {
 const DocumentVerificationProvider = ({ children }: PropsWithChildren) => {
   const [showFaceVerifyModal, setShowFaceVerifyModal] = useState(false);
   const [showDocumentVerifyModal, setShowDocumentVerifyModal] = useState(false);
-  const [documentVerificationStates, setDocumentVerificationStates] = useState<
-    DocumentVerificationContextT["documentVerificationStates"]
-  >([]);
 
   function toggleFaceVerifyModal() {
     setShowFaceVerifyModal(!showFaceVerifyModal);
@@ -53,7 +46,6 @@ const DocumentVerificationProvider = ({ children }: PropsWithChildren) => {
       value={{
         showDocumentVerifyModal,
         showFaceVerifyModal,
-        documentVerificationStates,
         toggleDocumentVerifyModal,
         toggleFaceVerifyModal,
       }}

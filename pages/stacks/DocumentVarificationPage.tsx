@@ -1,6 +1,6 @@
 import { TouchableOpacity, View } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
-import { router, Stack } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
 import { ChevronLeft, X } from "lucide-react-native";
 import CameraIcon from "@/assets/images/camera.svg";
@@ -35,13 +35,21 @@ import ToastContextProvider, {
   useToastContext,
 } from "@/components/context/ToastContextProvider";
 import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
+import { documentVerificationTypesT, userVerifactionObjectT } from "@/types";
+import { useAppContext } from "@/context/AppContextProvider";
+import { Colors } from "@/constants/Colors";
 
 const DocumentVerificationPage = () => {
+  const { docType } = useLocalSearchParams<{
+    docType: documentVerificationTypesT;
+  }>();
   const [capturedImage, setCapturedImage] = useState<CameraCapturedPicture>();
   const [permissions, requestPermission] = useCameraPermissions();
   const [isSubmitting, setisSubmitting] = useState(false);
   const cameraRef = useRef<CameraView>(null);
   const toast = useToastContext();
+
+  const { setUser, user } = useAppContext();
 
   async function getImage() {
     if (cameraRef.current) {
@@ -56,7 +64,31 @@ const DocumentVerificationPage = () => {
 
   async function submit() {
     setisSubmitting(true);
-    console.log(capturedImage);
+    const data: userVerifactionObjectT = { type: docType, status: "pending" };
+    setUser({
+      ...user!,
+      verifications: [
+        ...(user?.verifications ?? []).filter(
+          (item) => item.type === "Selfie" || item.type !== docType
+        ),
+        data,
+      ],
+    });
+    setTimeout(() => {
+      const data: userVerifactionObjectT = {
+        type: docType,
+        status: "failed",
+      };
+      setUser({
+        ...user!,
+        verifications: [
+          ...(user?.verifications ?? []).filter(
+            (item) => item.type === "Selfie" || item.type !== docType
+          ),
+          data,
+        ],
+      });
+    }, 1000 * 60);
     await fakeRequest();
     setisSubmitting(false);
     toast.show({ message: "Successfully Verified", success: true });
@@ -73,10 +105,10 @@ const DocumentVerificationPage = () => {
       >
         {capturedImage ? (
           <Box className=" gap-4">
-            <Box className=" w-full aspect-video">
+            <Box className=" w-full aspect-video my-10">
               <Image
                 source={{ uri: capturedImage.uri }}
-                className="object-contain w-full h-full rounded-xl"
+                className="object-contain w-full h-full rounded-xl "
                 alt={"document"}
                 resizeMode="contain"
               />
@@ -106,7 +138,7 @@ const DocumentVerificationPage = () => {
               {!permissions?.granted ? (
                 <Center className=" flex-1 p-6">
                   <Text>
-                    Please grantm this app permission to access your camera
+                    Please grant this app permission to access your camera
                   </Text>
                   <Button>
                     <ButtonText onPress={requestPermission}>Grant</ButtonText>
@@ -114,7 +146,7 @@ const DocumentVerificationPage = () => {
                 </Center>
               ) : (
                 <>
-                  <PositionBraces className=" aspect-video">
+                  <PositionBraces className=" aspect-video my-10">
                     <CameraView
                       style={{
                         width: "100%",
@@ -168,6 +200,10 @@ const DocumentVerificationPage = () => {
               <Icon as={!capturedImage ? X : ChevronLeft} />
             </Pressable>
           ),
+          headerBackground: capturedImage
+            ? undefined
+            : () => <Box className=" bg-primary-900 w-full h-full"></Box>,
+          headerTitleStyle: capturedImage ? undefined : { color: "white" },
         }}
       />
     </>

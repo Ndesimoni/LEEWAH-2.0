@@ -34,6 +34,8 @@ import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
 import { fakeRequest } from "@/utils";
 import { useToast } from "@/components/ui/toast";
 import { useToastContext } from "@/components/context/ToastContextProvider";
+import { useAppContext } from "@/context/AppContextProvider";
+import { userT, userVerifactionObjectT } from "@/types";
 
 const SelfieVerificationPage = () => {
   const scannerTopPosition = useSharedValue(1);
@@ -44,6 +46,8 @@ const SelfieVerificationPage = () => {
   const [permissions, requestPermission] = useCameraPermissions();
   const cameraRef = useRef<CameraView>(null);
   const toast = useToastContext();
+
+  const { setUser, user } = useAppContext();
 
   function setScannerAreaHeight(h: number) {
     "worklet";
@@ -82,7 +86,29 @@ const SelfieVerificationPage = () => {
 
   async function submit() {
     setisSubmitting(true);
-    console.log(capturedImage);
+    const data: userVerifactionObjectT = { type: "Selfie", status: "pending" };
+    setUser({
+      ...user!,
+      verifications: [
+        ...(user?.verifications ?? []).filter((item) => item.type !== "Selfie"),
+        data,
+      ],
+    });
+    setTimeout(() => {
+      const data: userVerifactionObjectT = {
+        type: "Selfie",
+        status: "verified",
+      };
+      setUser({
+        ...user!,
+        verifications: [
+          ...(user?.verifications ?? []).filter(
+            (item) => item.type !== "Selfie"
+          ),
+          data,
+        ],
+      });
+    }, 1000 * 60);
     await fakeRequest();
     setisSubmitting(false);
     toast.show({ message: "Successfully Verified", success: true });
@@ -265,6 +291,12 @@ const SelfieVerificationPage = () => {
               <Icon as={showCameraView ? X : ChevronLeft} />
             </Pressable>
           ),
+          headerBackground:
+            capturedImage || !showCameraView
+              ? undefined
+              : () => <Box className=" bg-primary-900/90 w-full h-full"></Box>,
+          headerTitleStyle:
+            capturedImage || !showCameraView ? undefined : { color: "white" },
         }}
       />
     </>

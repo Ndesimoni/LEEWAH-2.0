@@ -39,3 +39,4 @@ export function getMonthDay(dateStr: string): string {
   const day = date.getDate();
   return `${month} ${day}`;
 }
+

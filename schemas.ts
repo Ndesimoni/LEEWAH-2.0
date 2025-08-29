@@ -1,11 +1,15 @@
 import { z } from "zod";
+import { documentVerificationStatus, documentVerificationTypes } from "./constants";
 
 export const schoolSchema = z.object({ 
     name:z.string(),
     region:z.string(),
     category:z.string()
 })
-
+export const userVerificationObjectSchema = z.object({
+        type: z.enum(["Selfie",...documentVerificationTypes]),
+        status: z.enum(documentVerificationStatus)
+      })
 export const userSchema = z.object({
     id:z.string(),
     email:z.string().email().toLowerCase(),
@@ -19,5 +23,6 @@ export const userSchema = z.object({
         id:z.string(),
         grade:z.string()
     }).optional(),
-    school:schoolSchema.optional()
+    school:schoolSchema.optional(),
+    verifications:userVerificationObjectSchema.array().optional()
 })

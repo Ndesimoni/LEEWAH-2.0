@@ -127,7 +127,7 @@ const VerificationOptionsPopOvers = () => {
                     onPress={() => {
                       router.push({
                         pathname: "/stacks/document-verification",
-                        params: { type: item.type },
+                        params: { docType: item.type },
                       });
                       toggleDocumentVerifyModal();
                     }}

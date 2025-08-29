@@ -23,6 +23,7 @@ import { Link } from "expo-router";
 import LibraryCard from "@/components/LibraryCard";
 import { libraries } from "../stacks/library/LibraryListPage";
 import { Divider } from "@/components/ui/divider";
+import { mockUsers } from "@/constants/mockedData";
 
 const subjectProgress: AcademicProgressBySubjectPropsT[] = [
   {
@@ -163,9 +164,9 @@ const DashboardPage = () => {
             <HStack className=" items-center justify-between py-6">
               <Box className=" gap-2">
                 <Icon as={Users} />
-                <Text italic>{2} children linked</Text>
+                <Text italic>{mockUsers.length - 1} children linked</Text>
               </Box>
-              <Link href={"/stacks/students/add"} asChild>
+              <Link href={"/stacks/students/add/0"} asChild>
                 <Button size="sm" className="rounded-full">
                   <ButtonText>Add child</ButtonText>
                 </Button>

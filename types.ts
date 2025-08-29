@@ -2,7 +2,7 @@ import { LucideIcon } from "lucide-react-native";
 import { academicSystems, accountTypes, documentVerificationStatus, documentVerificationTypes, donationCategories, languages, notificationsTypes, paymentMethods, paymentModes, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
 import { Href } from "expo-router";
 import { z } from "zod";
-import { userSchema } from "./schemas";
+import { userSchema, userVerificationObjectSchema } from "./schemas";
 
 export type languagesT = (typeof languages)[number]
 export type accountTypesT = (typeof accountTypes)[number]
@@ -135,4 +135,5 @@ export type tutorT = {
 }
 
 export type userT =  z.infer<typeof userSchema>
+export type userVerifactionObjectT =  z.infer<typeof userVerificationObjectSchema>
 
