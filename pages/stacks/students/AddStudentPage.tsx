@@ -47,9 +47,7 @@ const formOneSchema = userSchema
     })
   );
 
-const formTwoSchema = userSchema
-  .required({ gender: true })
-  .pick({ school: true, student: true });
+const formTwoSchema = userSchema.pick({ school: true, student: true });
 
 const AddStudentPage = () => {
   const { stage, stagesData } = useLocalSearchParams<{
@@ -374,7 +372,7 @@ const StageThree = ({ stagesData }: { stagesData: Record<string, any> }) => {
     const data = formOneSchema.merge(formTwoSchema).parse(stagesData);
     const student: userT = {
       id: (mockUsers.length + 1).toString(),
-      email: `${data.name.trim().replace(" ", "")}@gmail.com`,
+      email: `newstudent@gmail.com`,
       ...data,
     };
     student.dateOfBirth = new Date(
@@ -441,8 +439,6 @@ const StageThree = ({ stagesData }: { stagesData: Record<string, any> }) => {
         className=" rounded-lg "
         isSubmitting={isSubmitting}
         onPress={async () => {
-          let failed = false;
-
           submit();
         }}
       >

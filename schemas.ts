@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { documentVerificationStatus, documentVerificationTypes } from "./constants";
+import { creditCardTypes, documentVerificationStatus, documentVerificationTypes } from "./constants";
 
 export const schoolSchema = z.object({ 
     name:z.string(),
@@ -26,3 +26,11 @@ export const userSchema = z.object({
     school:schoolSchema.optional(),
     verifications:userVerificationObjectSchema.array().optional()
 })
+
+export const creditCardSchema = z.object({
+  number: z.string().refine((val)=>val.split(" ").join("").length === 16).transform((val)=>val.trim().split(" ").join("")),
+  exp: z.string().refine((val)=>val.split("/").join("").length === 4).transform((val)=>val.trim().split(" ").join("")),
+  code: z.string().min(3).max(4),
+  isDefault: z.boolean().optional(),
+  type: z.enum(creditCardTypes)}
+)

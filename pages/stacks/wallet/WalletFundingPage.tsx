@@ -25,28 +25,13 @@ import { creditCardT, paymentModesT } from "@/types";
 import CreditCardCard from "@/components/CreditCardCard";
 import { fakeRequest } from "@/utils";
 import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
-
-export const cards: creditCardT[] = [
-  {
-    number: "1234234556774567",
-    code: "123",
-    exp: "02/26",
-    type: "visa",
-    isDefault: true,
-  },
-  {
-    number: "1234230556770567",
-    code: "123",
-    exp: "02/26",
-    type: "visa",
-  },
-];
+import { mockCreditCards } from "@/constants/mockedData";
 
 const WalletFundingPage = () => {
   const { mode } = useLocalSearchParams<{ mode: paymentModesT }>();
   const { control } = useForm();
   const [cardInUse, setCardInUse] = useState(
-    cards.find((item) => item.isDefault) ?? cards[0]
+    mockCreditCards.find((item) => item.isDefault) ?? mockCreditCards[0]
   );
   const [showDrawer, setShowDrawer] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -144,7 +129,7 @@ const WalletFundingPage = () => {
             <DrawerBody className=" gap-8">
               <ScrollView>
                 <Box className=" gap-4 py-2">
-                  {cards.map((item) => (
+                  {mockCreditCards.map((item) => (
                     <CreditCardCard
                       key={item.number}
                       {...item}

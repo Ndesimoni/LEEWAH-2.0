@@ -1,8 +1,7 @@
 import { View, Text, ScrollView } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Container from "@/components/Container";
 import { Box } from "@/components/ui/box";
-import { cards } from "./WalletFundingPage";
 import CreditCardCard from "@/components/CreditCardCard";
 import { HStack } from "@/components/ui/hstack";
 import { Button, ButtonIcon, ButtonText } from "@/components/ui/button";
@@ -29,28 +28,81 @@ import {
   CheckboxIndicator,
   CheckboxLabel,
 } from "@/components/ui/checkbox";
+import { mockCreditCards } from "@/constants/mockedData";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { creditCardSchema } from "@/schemas";
+import { fakeRequest, handleSubmitErrorHandler } from "@/utils";
+import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
 
 const CardListPage = () => {
-  const [cardsList, setCardsList] = useState(cards);
+  const [cardsList, setCardsList] = useState(mockCreditCards);
   const [cardToRemove, setCardToRemove] = useState<string>();
   const [showAddCardDrawer, setShowAddCardDrawer] = useState(false);
-  const addCardForm = useForm<creditCardT>();
+  const defaultValues = {
+    number: "",
+    code: "",
+    exp: "",
+    type: "visa" as const,
+  };
+  const addCardForm = useForm<creditCardT>({
+    defaultValues,
+    resolver: zodResolver(creditCardSchema),
+  });
   const toast = useToastContext();
 
   const newCardNumber = addCardForm.watch("number");
+  const newCardNumberRef = useRef("");
   const newCardExp = addCardForm.watch("exp");
+  const newCardExpRef = useRef("");
 
-  //   useEffect(() => {
-  //     if (newCardNumber && !(newCardNumber.replace(" ", "").length % 4)) {
-  //       addCardForm.setValue("number", newCardNumber + " ");
-  //     }
-  //   }, [newCardNumber]);
+  useEffect(() => {
+    const joinedText = newCardNumber?.split(" ").join("");
+    const prev = newCardNumberRef.current;
+    newCardNumberRef.current = newCardNumber;
+    if (prev.length > newCardNumber.length) {
+      return;
+    }
+    if (joinedText?.length > 16) {
+      return addCardForm.setValue(
+        "number",
+        newCardNumber.trim().substring(0, 16 + 3)
+      );
+    }
+    if (
+      newCardNumber &&
+      !newCardNumber.endsWith(" ") &&
+      !(joinedText.length % 4)
+    ) {
+      return addCardForm.setValue("number", newCardNumber + " ");
+    }
+  }, [newCardNumber]);
 
-  //   useEffect(() => {
-  //     if (newCardExp && !(newCardExp.replace("/", "").length % 3)) {
-  //       addCardForm.setValue("exp", `${newCardExp}/`);
-  //     }
-  //   }, [newCardExp]);
+  useEffect(() => {
+    const joinedText = newCardExp?.split("/").join("");
+    console.log({ joinedText });
+
+    const prev = newCardExpRef.current;
+    newCardExpRef.current = newCardExp;
+    if (prev.length > newCardExp.length) {
+      return;
+    }
+    console.log({ prev });
+
+    if (joinedText?.length >= 4) {
+      return addCardForm.setValue(
+        "exp",
+        //@ts-ignore
+        newCardExp.trim().substring(0, 4 + 1)
+      );
+    }
+    if (newCardExp && !newCardExp.endsWith("/") && !(joinedText.length % 2)) {
+      return addCardForm.setValue(
+        "exp",
+        //@ts-ignore
+        newCardExp + "/"
+      );
+    }
+  }, [newCardExp]);
 
   function getCardOptions(card: creditCardT) {
     return [
@@ -60,7 +112,7 @@ const CardListPage = () => {
             {
               title: "Make default",
               onPress: () => {
-                const newCards = cards.map((item, i) => {
+                const newCards = cardsList.map((item, i) => {
                   if (item.number === card.number) {
                     item.isDefault = true;
                   } else {
@@ -86,6 +138,13 @@ const CardListPage = () => {
   }
   function toggleShowAddCardDrawer() {
     setShowAddCardDrawer(!showAddCardDrawer);
+  }
+
+  async function submit(data: creditCardT) {
+    await fakeRequest();
+    mockCreditCards.push(data);
+    addCardForm.reset(defaultValues);
+    toggleShowAddCardDrawer();
   }
 
   return (
@@ -150,6 +209,7 @@ const CardListPage = () => {
                     const newCards = cardsList.filter((item) => {
                       return item.number !== cardToRemove;
                     });
+
                     setCardsList(newCards);
                     closeCardRemovalModal();
                     toast.show({ message: "Card removed successfully" });
@@ -197,6 +257,7 @@ const CardListPage = () => {
                     rightIcon: CreditCard,
                   }}
                   label="Card number"
+                  errors={addCardForm.formState.errors}
                 />
                 <HStack space="sm">
                   <Box className="flex-1">
@@ -209,6 +270,7 @@ const CardListPage = () => {
                         placeholder: "01/01",
                       }}
                       label="Expiry date"
+                      errors={addCardForm.formState.errors}
                     />
                   </Box>
                   <Box className="flex-1">
@@ -221,6 +283,7 @@ const CardListPage = () => {
                         placeholder: "CVV",
                       }}
                       label="Security code"
+                      errors={addCardForm.formState.errors}
                     />
                   </Box>
                 </HStack>
@@ -232,9 +295,17 @@ const CardListPage = () => {
                 </Checkbox>
               </Box>
 
-              <Button size="lg" className="rounded-lg">
+              <ButtonWithSubmit
+                size="lg"
+                className="rounded-lg"
+                isSubmitting={addCardForm.formState.isSubmitting}
+                onPress={addCardForm.handleSubmit(
+                  submit,
+                  handleSubmitErrorHandler
+                )}
+              >
                 <ButtonText>Add Card</ButtonText>
-              </Button>
+              </ButtonWithSubmit>
               <Box className=" pt-[50vh]"></Box>
             </DrawerBody>
           </DrawerContent>

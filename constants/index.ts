@@ -101,3 +101,5 @@ export const regions= ["north west", "south west", "center", "littoral"] as cons
 export const grades= ["grade one", "grade two", "grade three", "ordinary level", "advanced level"] as const
 
 export const commonAsyncStoreKeys = {onboardedAt:"onboardedAt", startedKYC:"startedKYC", watchedGetStartedVideo:"watchedGetStartedVideo" } as const
+
+export const creditCardTypes = ["visa","mastercard"] as const

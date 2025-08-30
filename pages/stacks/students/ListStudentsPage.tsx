@@ -15,7 +15,6 @@ import { mockUsers } from "@/constants/mockedData";
 import { userSchema } from "@/schemas";
 const ListStudentsPage = () => {
   const [userInfo, ...childrenList] = mockUsers;
-  console.log(childrenList);
 
   return (
     <Container

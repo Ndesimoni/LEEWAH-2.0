@@ -2,7 +2,7 @@ import { LucideIcon } from "lucide-react-native";
 import { academicSystems, accountTypes, documentVerificationStatus, documentVerificationTypes, donationCategories, languages, notificationsTypes, paymentMethods, paymentModes, paymentStates, socialSignInOptions, subscriptionModes } from "./constants";
 import { Href } from "expo-router";
 import { z } from "zod";
-import { userSchema, userVerificationObjectSchema } from "./schemas";
+import { creditCardSchema, userSchema, userVerificationObjectSchema } from "./schemas";
 
 export type languagesT = (typeof languages)[number]
 export type accountTypesT = (typeof accountTypes)[number]
@@ -68,13 +68,7 @@ export type navSectionT = {
 export type notificationsTypesT = (typeof notificationsTypes)[number]
 export type documentVerificationTypesT = (typeof documentVerificationTypes)[number]
 export type documentVerificationStatusT = (typeof documentVerificationStatus)[number]
-export type creditCardT= {
-  number: string;
-  exp: `${string}/${string}`;
-  code: string;
-  isDefault?: boolean;
-  type: "visa" | "mastercard";
-};
+
 
 export type paymentHistoryT = {
   id:string,
@@ -136,4 +130,5 @@ export type tutorT = {
 
 export type userT =  z.infer<typeof userSchema>
 export type userVerifactionObjectT =  z.infer<typeof userVerificationObjectSchema>
+export type creditCardT= z.infer<typeof creditCardSchema>
 
