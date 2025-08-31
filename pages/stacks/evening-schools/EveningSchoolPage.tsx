@@ -80,7 +80,7 @@ const EveningSchoolPage = () => {
   }
   return (
     <>
-      <SafeAreaView edges={["bottom"]}>
+      <Container full>
         <Box className=" relative aspect-video">
           <Image
             className="w-full"
@@ -91,86 +91,90 @@ const EveningSchoolPage = () => {
             alt="School image"
           />
         </Box>
-        <Container paddingX>
-          <EveningSchoolCard school={school} />
-          <ScrollView>
-            <Box>
-              <Heading size="sm" className="py-2">
-                About
-              </Heading>
-              <Text className=" text-typography-600" numberOfLines={5}>
-                {school.about}
-              </Text>
-            </Box>
-            {Boolean(school.gallery.length) && (
+        <SafeAreaView className="flex-1" edges={["bottom"]}>
+          <Container full paddingX>
+            <EveningSchoolCard school={school} />
+            <ScrollView showsVerticalScrollIndicator={false}>
               <Box>
                 <Heading size="sm" className="py-2">
-                  Gallery
+                  About
                 </Heading>
-                <FlatList
-                  data={school.gallery}
-                  renderItem={({ item }) => (
-                    <Image
-                      source={{
-                        uri: item,
-                      }}
-                      alt="Image gallery"
-                    />
-                  )}
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                />
+                <Text className=" text-typography-600" numberOfLines={5}>
+                  {school.about}
+                </Text>
               </Box>
-            )}
-            {Boolean(reviews.length) && (
-              <Box>
-                <Heading size="sm" className="py-2">
-                  Reviews
-                </Heading>
-                {reviews.map((item) => (
-                  <Box key={item.id} className="py-2 gap-2">
-                    <HStack
-                      space="md"
-                      className=" items-start justify-between "
-                    >
-                      <Avatar size={"md"}>
-                        <AvatarFallbackText>
-                          {item.user.name}
-                        </AvatarFallbackText>
-                        <AvatarImage
-                          source={{
-                            uri: item.user.profilePicture,
-                          }}
-                        />
-                      </Avatar>
-                      <Box className="flex-1">
-                        <Text bold>{item.user.name}</Text>
-                        <Text>{new Date(item.time).getMinutes()} mins ago</Text>
-                      </Box>
-                      <HStack className=" items-center">
-                        <Icon
-                          className=" text-secondary-700 fill-secondary-700"
-                          as={Star}
-                        />
-                        <Text>{item.rating}</Text>
+              {Boolean(school.gallery.length) && (
+                <Box>
+                  <Heading size="sm" className="py-2">
+                    Gallery
+                  </Heading>
+                  <FlatList
+                    data={school.gallery}
+                    renderItem={({ item }) => (
+                      <Image
+                        source={{
+                          uri: item,
+                        }}
+                        alt="Image gallery"
+                      />
+                    )}
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                  />
+                </Box>
+              )}
+              {Boolean(reviews.length) && (
+                <Box>
+                  <Heading size="sm" className="py-2">
+                    Reviews
+                  </Heading>
+                  {reviews.map((item) => (
+                    <Box key={item.id} className="py-2 gap-2">
+                      <HStack
+                        space="md"
+                        className=" items-start justify-between "
+                      >
+                        <Avatar size={"md"}>
+                          <AvatarFallbackText>
+                            {item.user.name}
+                          </AvatarFallbackText>
+                          <AvatarImage
+                            source={{
+                              uri: item.user.profilePicture,
+                            }}
+                          />
+                        </Avatar>
+                        <Box className="flex-1">
+                          <Text bold>{item.user.name}</Text>
+                          <Text>
+                            {new Date(item.time).getMinutes()} mins ago
+                          </Text>
+                        </Box>
+                        <HStack className=" items-center">
+                          <Icon
+                            className=" text-secondary-700 fill-secondary-700"
+                            as={Star}
+                          />
+                          <Text>{item.rating}</Text>
+                        </HStack>
                       </HStack>
-                    </HStack>
-                  </Box>
-                ))}
+                    </Box>
+                  ))}
+                </Box>
+              )}
+              <Box className="py-10">
+                <Button
+                  className="my-4 rounded-xl"
+                  size="xl"
+                  onPress={toggleDrawer}
+                >
+                  <ButtonText>Enroll Now</ButtonText>
+                </Button>
               </Box>
-            )}
-            <Box className="py-10">
-              <Button
-                className="my-4 rounded-xl"
-                size="xl"
-                onPress={toggleDrawer}
-              >
-                <ButtonText>Enroll Now</ButtonText>
-              </Button>
-            </Box>
-          </ScrollView>
-        </Container>
-      </SafeAreaView>
+            </ScrollView>
+          </Container>
+        </SafeAreaView>
+      </Container>
       {
         //@ts-ignore
         <Drawer
