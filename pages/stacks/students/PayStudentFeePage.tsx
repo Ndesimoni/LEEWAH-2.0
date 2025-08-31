@@ -1,83 +1,101 @@
-import { View, Text } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import React from "react";
 import Container from "@/components/Container";
 import Input from "@/components/Input";
 import { useForm } from "react-hook-form";
 import { Button, ButtonText } from "@/components/ui/button";
-import { router, Stack } from "expo-router";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { mockSchools, mockUsers } from "@/constants/mockedData";
+import { startCase } from "lodash";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { handleSubmitErrorHandler } from "@/utils";
+import { studentFeePaymentSchema } from "@/schemas";
+import { studentFeePaymentT } from "@/types";
 
 const PayStudentFeePage = () => {
-  const { control } = useForm({
+  const { studentId } = useLocalSearchParams<{ studentId: string }>();
+
+  const student =
+    mockUsers.find((item) => item.id === studentId) ?? mockUsers[1];
+
+  const { control, watch, handleSubmit } = useForm({
     defaultValues: {
-      school: "High Grade School",
-      grade: "grade 10",
-      studentId: "12345678",
-      term: "first",
+      grade: student?.student?.grade,
+      studentId: student?.student?.id,
+      school: student?.school,
     },
+    resolver: zodResolver(studentFeePaymentSchema),
   });
+
+  const school = watch("school");
+  const grades = mockSchools.find((item) => item.id === school)?.grades ?? [];
+  const grade = watch("grade");
+  const semesters = grades.find((item) => item.name === grade)?.semisters ?? [];
+
+  function submit(data: studentFeePaymentT) {
+    router.push({
+      pathname: "/stacks/payments/select-options",
+      params: { subcriptionId: "01", ...data },
+    });
+  }
+
   return (
     <Container paddingX paddingY full>
-      <Input
-        control={control}
-        name="school"
-        type={{
-          inputType: "dropDown",
-          options: [
-            { displayText: "High Grade School", value: "High Grade School" },
-            {
-              displayText: "Metodies Girls School",
-              value: "Metodies Girls School",
-            },
-          ],
-        }}
-        label="School"
-      />
-      <Input
-        control={control}
-        name="grade"
-        type={{
-          inputType: "dropDown",
-          options: [
-            { displayText: "Grade 10", value: "grade 10" },
-            { displayText: "Grade 11", value: "grade 11" },
-          ],
-        }}
-        label="Grade"
-      />
-      <Input
-        control={control}
-        name="studentId"
-        type={{
-          inputType: "text",
-        }}
-        label="Student ID"
-      />
-      <Input
-        control={control}
-        name="term"
-        type={{
-          inputType: "dropDown",
-          options: [
-            { displayText: "First term fee", value: "first" },
-            { displayText: "Second term fee", value: "second" },
-            { displayText: "Third term fee", value: "third" },
-          ],
-        }}
-        label="Term"
-      />
+      <ScrollView>
+        <Input
+          control={control}
+          name="school"
+          type={{
+            inputType: "dropDown",
+            options: mockSchools.map((item) => ({
+              value: item.id,
+              displayText: startCase(item.name),
+            })),
+          }}
+          label="School"
+        />
+        <Input
+          control={control}
+          name="grade"
+          type={{
+            inputType: "dropDown",
+            options: grades.map((item) => ({
+              value: item.name,
+              displayText: startCase(item.name),
+            })),
+          }}
+          label="Grade"
+        />
+        <Input
+          control={control}
+          name="studentId"
+          type={{
+            inputType: "text",
+          }}
+          label="Student ID"
+        />
+        <Input
+          control={control}
+          name="semister"
+          type={{
+            inputType: "dropDown",
+            options: semesters.map((item) => ({
+              value: item.name,
+              displayText: startCase(item.name),
+            })),
+          }}
+          label="Semister"
+        />
 
-      <Button
-        size="lg"
-        className=" rounded-2xl my-4"
-        onPress={() => {
-          router.push({
-            pathname: "/stacks/payments/pay",
-            params: { subcriptionId: "01" },
-          });
-        }}
-      >
-        <ButtonText>Continue to payment</ButtonText>
-      </Button>
+        <Button
+          size="lg"
+          className=" rounded-2xl my-10 "
+          onPress={handleSubmit(submit, handleSubmitErrorHandler)}
+        >
+          <ButtonText>Continue to payment</ButtonText>
+        </Button>
+      </ScrollView>
       <Stack.Screen options={{ title: "Pay fees" }} />
     </Container>
   );

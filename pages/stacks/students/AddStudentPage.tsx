@@ -1,5 +1,5 @@
 import { ScrollView, TouchableOpacity, View } from "react-native";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { HStack } from "@/components/ui/hstack";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
@@ -27,14 +27,16 @@ import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
 import { useToast } from "@/components/ui/toast";
 import { useToastContext } from "@/components/context/ToastContextProvider";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { userSchema } from "@/schemas";
+import { schoolSchema, userSchema } from "@/schemas";
 import { z } from "zod";
 import { StackBackButton } from "@/app/stacks/_layout";
 import { KeyboardAvoidingView } from "react-native";
 import { grades, regions, schoolCategories } from "@/constants";
 import _ from "lodash";
-import { userT } from "@/types";
-import { mockUsers } from "@/constants/mockedData";
+import { schoolT, userT } from "@/types";
+import { mockSchools, mockUsers } from "@/constants/mockedData";
+import { Card } from "@/components/ui/card";
+import { Heading } from "@/components/ui/heading";
 
 const stages = ["Child Bio", "Education", "Image"];
 
@@ -47,7 +49,9 @@ const formOneSchema = userSchema
     })
   );
 
-const formTwoSchema = userSchema.pick({ school: true, student: true });
+const formTwoSchema = userSchema
+  .pick({ student: true, school: true })
+  .merge(schoolSchema.pick({ region: true, category: true, name: true }));
 
 const AddStudentPage = () => {
   const { stage, stagesData } = useLocalSearchParams<{
@@ -257,13 +261,40 @@ const StageTwo = ({
 }: {
   nextFunc(data: Record<string, any>): void;
 }) => {
+  const swapping = useRef(false);
   const formTwo = useForm({ resolver: zodResolver(formTwoSchema) });
+  const [school, setSchool] = useState<schoolT>();
+  const region = formTwo.watch("region");
+  const category = formTwo.watch("category");
+  const schoolName = formTwo.watch("name");
+  const schools = mockSchools.filter(
+    (item) =>
+      item.region.toLowerCase() === region?.toLowerCase() &&
+      item.category.toLowerCase() === category?.toLowerCase() &&
+      item.name.toLowerCase().includes(schoolName?.toLowerCase())
+  );
+  const grades = school?.grades ?? [];
+
+  useEffect(() => {
+    if (school) {
+      setSchool(undefined);
+      formTwo.resetField("student.grade", undefined);
+      formTwo.resetField("school", undefined);
+    }
+  }, [schoolName]);
+
+  useEffect(() => {
+    if (school) {
+      formTwo.setValue("school", school.id);
+    }
+  }, [school]);
+
   return (
     <>
       <VStack space="md" className=" py-4">
         <Input
           control={formTwo.control}
-          name="school.category"
+          name="category"
           type={{
             inputType: "dropDown",
             placeholder: "Select school category",
@@ -279,7 +310,7 @@ const StageTwo = ({
 
         <Input
           control={formTwo.control}
-          name="school.region"
+          name="region"
           type={{
             inputType: "dropDown",
             placeholder: "Select region",
@@ -295,7 +326,7 @@ const StageTwo = ({
 
         <Input
           control={formTwo.control}
-          name="school.name"
+          name="name"
           type={{
             inputType: "text",
             placeholder: "Enter school name",
@@ -303,6 +334,29 @@ const StageTwo = ({
           label="School Name"
           errors={formTwo.formState.errors}
         />
+        {Boolean(!school && category && region && schools.length) && (
+          <Card
+            className=" border border-primary-100 rounded-xl p-4 "
+            variant="elevated"
+          >
+            <Heading size="sm">Select School</Heading>
+            {schools.map((item) => (
+              <TouchableOpacity
+                key={item.id}
+                className=" border-y py-2 border-primary-100"
+                onPress={() => {
+                  swapping.current = true;
+                  formTwo.setValue("name", item.name);
+                  setTimeout(() => {
+                    setSchool(item);
+                  }, 1200);
+                }}
+              >
+                <Text>{item.name}</Text>
+              </TouchableOpacity>
+            ))}
+          </Card>
+        )}
 
         <Input
           control={formTwo.control}
@@ -311,8 +365,8 @@ const StageTwo = ({
             inputType: "dropDown",
             placeholder: "Select class/grade",
             options: grades.map((item) => ({
-              value: item,
-              displayText: _.startCase(item),
+              value: item.name,
+              displayText: _.startCase(item.name),
             })),
           }}
           label="Class/Grade"
@@ -335,6 +389,7 @@ const StageTwo = ({
         className=" rounded-lg "
         onPress={async () => {
           let failed = false;
+          console.log(formTwo.getValues());
 
           await formTwo.handleSubmit(
             (data) => {
@@ -347,7 +402,8 @@ const StageTwo = ({
           )();
 
           if (failed) return;
-          nextFunc({ ...formTwo.getValues() });
+          const { name, category, region, ...res } = formTwo.getValues();
+          nextFunc(res);
         }}
       >
         <ButtonText>{"Next"}</ButtonText>
@@ -367,28 +423,36 @@ const StageThree = ({ stagesData }: { stagesData: Record<string, any> }) => {
   }
 
   async function submit() {
-    setIsSubmitting(true);
+    try {
+      setIsSubmitting(true);
+      console.log({ stagesData });
 
-    const data = formOneSchema.merge(formTwoSchema).parse(stagesData);
-    const student: userT = {
-      id: (mockUsers.length + 1).toString(),
-      email: `newstudent@gmail.com`,
-      ...data,
-    };
-    student.dateOfBirth = new Date(
-      `${data.dob.month}/${data.dob.day}/${data.dob.year}`
-    ).toString();
-    console.log({ student });
+      const data = formOneSchema
+        .merge(formTwoSchema.pick({ school: true, student: true }))
+        .parse(stagesData);
+      const student: userT = {
+        id: (mockUsers.length + 1).toString(),
+        email: `newstudent@gmail.com`,
+        ...data,
+      };
+      student.dateOfBirth = new Date(
+        `${data.dob.month}/${data.dob.day}/${data.dob.year}`
+      ).toString();
+      console.log({ student });
 
-    if (image) {
-      student.profilePicture = image.uri;
+      if (image) {
+        student.profilePicture = image.uri;
+      }
+      await fakeRequest();
+      mockUsers.push(student);
+      setIsSubmitting(false);
+      toast.show({ message: "Profile created successfully" });
+      router.dismissAll();
+      router.replace("/stacks/students");
+    } catch (error) {
+      console.log(error);
     }
-    await fakeRequest();
-    mockUsers.push(student);
     setIsSubmitting(false);
-    toast.show({ message: "Profile created successfully" });
-    router.dismissAll();
-    router.replace("/stacks/students");
   }
 
   return (

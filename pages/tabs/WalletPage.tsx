@@ -38,10 +38,12 @@ import { Link, router } from "expo-router";
 import { paymentHistories } from "../stacks/wallet/WalletHistoryPage";
 import WalletHistoryCard from "@/components/WalletHistoryCard";
 import { Divider } from "@/components/ui/divider";
+import { mockPayments, mockSchools } from "@/constants/mockedData";
+import { useAppContext } from "@/context/AppContextProvider";
 const WalletPage = () => {
   const [showFundingDrawer, setShowFundingDrawer] = useState(false);
   const [showBalance, setShowBalance] = useState(false);
-  const balance = 1200;
+  const { balance } = useAppContext();
 
   function toggleShowFundingDrawer() {
     setShowFundingDrawer(!showFundingDrawer);
@@ -141,12 +143,14 @@ const WalletPage = () => {
               </Link>
             </HStack>
             <Box className="gap-2">
-              {paymentHistories.map((item) => (
-                <Box key={item.id}>
-                  <WalletHistoryCard {...item} />
-                  <Divider className="my-2" />
-                </Box>
-              ))}
+              {mockPayments
+                .map((item) => ({ ...item }))
+                .map((item, index) => (
+                  <Box key={index}>
+                    <WalletHistoryCard {...item} />
+                    <Divider className="my-2" />
+                  </Box>
+                ))}
             </Box>
           </Box>
         </ScrollView>

@@ -38,7 +38,7 @@ export const childNavMenu: navSectionT[] = [
     title: "Account",
     data: [
       { icon: LockKeyhole, title: "Security", link: "/stacks/security/change-password" },
-      { icon: Shield, title: "Privacy", link: "/" },
+      { icon: Shield, title: "Privacy", link: "/tabs/account" },
     ],
   },
   {
@@ -51,8 +51,8 @@ export const childNavMenu: navSectionT[] = [
   {
     title: "Help & Support",
     data: [
-      { icon: FileText , title: "About Leewah", link: "/" },
-      { icon: Copy, title: "Terms & Conditions", link: "/" },
+      { icon: FileText , title: "About Leewah", link: "/tabs/account" },
+      { icon: Copy, title: "Terms & Conditions", link: "/tabs/account" },
       { icon: MessageCircleHeart, title: "Contact Support", link: "/stacks/support" },
       { icon: FileQuestionMark, title: "FAQs", link: "/stacks/support/faqs" },
     ],
@@ -63,7 +63,7 @@ export const childNavMenu: navSectionT[] = [
       { icon: Languages , title: "Language", link: "/stacks/language" },
       { icon: BadgeCheck, title: "KYC Verification", link: "/stacks/security/kyc-list" },
       { icon: BellDot, title: "Notification", link: "/stacks/notifications/settings" },
-      { icon: Layers, title: "Back Up", link: "/" },
+      { icon: Layers, title: "Back Up", link: "/tabs/account" },
       { icon: LogOut, title: "Logout", action: ()=>{} },
       { icon: Trash2, title: "Delete account", action: ()=>{}, danger:true },
     ],

@@ -21,6 +21,8 @@ type appContextT = {
   setCountry(value: string): void;
   user?: userT;
   setUser(value?: userT): void;
+  balance: number;
+  setBalance(value: number): void;
   commonAsyncStoreValues: Partial<
     Record<asyncStoreKeyT, string | Record<string, any>>
   >;
@@ -41,6 +43,7 @@ const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
   const [accountType, setAccountType] = useState<accountTypesT>("parent");
   const [country, setCountry] = useState("");
   const [user, setUser] = useState<userT>();
+  const [balance, setBalance] = useState(1200);
   const commonAsyncStoreValues = useRef<appContextT["commonAsyncStoreValues"]>(
     {}
   );
@@ -69,6 +72,8 @@ const AppContextProvider: FC<PropsWithChildren> = ({ children }) => {
         user,
         setUser,
         commonAsyncStoreValues: commonAsyncStoreValues.current,
+        balance,
+        setBalance,
       }}
     >
       {children}

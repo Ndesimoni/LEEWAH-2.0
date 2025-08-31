@@ -23,7 +23,7 @@ import { Link } from "expo-router";
 import LibraryCard from "@/components/LibraryCard";
 import { libraries } from "../stacks/library/LibraryListPage";
 import { Divider } from "@/components/ui/divider";
-import { mockUsers } from "@/constants/mockedData";
+import { mockPayments, mockUsers } from "@/constants/mockedData";
 
 const subjectProgress: AcademicProgressBySubjectPropsT[] = [
   {
@@ -203,8 +203,8 @@ const DashboardPage = () => {
           </Link>
         </HStack>
         <Box className=" gap-2 py-4">
-          {paymentHistories.map((item) => (
-            <Box key={item.id}>
+          {mockPayments.map((item, index) => (
+            <Box key={index}>
               <WalletHistoryCard {...item} />
               <Divider className="my-1" />
             </Box>

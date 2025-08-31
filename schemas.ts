@@ -1,10 +1,29 @@
-import { z } from "zod";
+import { string, z } from "zod";
 import { creditCardTypes, documentVerificationStatus, documentVerificationTypes } from "./constants";
 
-export const schoolSchema = z.object({ 
+export const  schoolSchema = z.object({ 
+    id:z.string(),
     name:z.string(),
     region:z.string(),
-    category:z.string()
+    category:z.string(),
+    location: z.string(),
+    rating: z.number(),
+    about: z.string(),
+    image: z.string(),
+    gallery: z.string().array(),
+    tags: z.string().array(),
+    grades:z.object({
+      name:z.string(), 
+      semisters:z.object(
+        {
+          name:z.string(),
+         fees:z.object(
+          {purpose:z.string(),
+           amount:z.number()
+          }).array().min(1),
+          latestPaymentDate:z.string()
+        }).array()
+      }).array()
 })
 export const userVerificationObjectSchema = z.object({
         type: z.enum(["Selfie",...documentVerificationTypes]),
@@ -23,7 +42,7 @@ export const userSchema = z.object({
         id:z.string(),
         grade:z.string()
     }).optional(),
-    school:schoolSchema.optional(),
+    school:z.string().optional(),
     verifications:userVerificationObjectSchema.array().optional()
 })
 
@@ -34,3 +53,10 @@ export const creditCardSchema = z.object({
   isDefault: z.boolean().optional(),
   type: z.enum(creditCardTypes)}
 )
+
+export const studentFeePaymentSchema = z.object({
+  school: z.string(),
+  grade: z.string(),
+  studentId: z.string(),
+  semister: z.string(),
+});

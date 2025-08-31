@@ -35,6 +35,7 @@ const EditProfile = () => {
   const defaultUser = studentId
     ? mockUsers.find((item) => item.id === studentId)
     : user;
+
   const {
     control,
     formState: { isDirty, isSubmitting },
@@ -135,7 +136,7 @@ const EditProfile = () => {
               {studentId && (
                 <Input
                   control={control}
-                  name="school.name"
+                  name="school"
                   type={{ inputType: "text" }}
                   label="School"
                 />

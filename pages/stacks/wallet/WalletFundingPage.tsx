@@ -23,28 +23,35 @@ import { Heading } from "@/components/ui/heading";
 import { Link, router, Stack, useLocalSearchParams } from "expo-router";
 import { creditCardT, paymentModesT } from "@/types";
 import CreditCardCard from "@/components/CreditCardCard";
-import { fakeRequest } from "@/utils";
+import { fakeRequest, handleSubmitErrorHandler } from "@/utils";
 import { ButtonWithSubmit } from "@/components/hoc/ButtonWithSubmit";
 import { mockCreditCards } from "@/constants/mockedData";
+import { useAppContext } from "@/context/AppContextProvider";
+
+type topUpBalanceT = { phone: string; amount: string; otp: string };
 
 const WalletFundingPage = () => {
   const { mode } = useLocalSearchParams<{ mode: paymentModesT }>();
-  const { control } = useForm();
+  const {
+    control,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm<topUpBalanceT>();
   const [cardInUse, setCardInUse] = useState(
     mockCreditCards.find((item) => item.isDefault) ?? mockCreditCards[0]
   );
   const [showDrawer, setShowDrawer] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   function toggleShowDrawer() {
     setShowDrawer(!showDrawer);
   }
+
+  const { setBalance, balance } = useAppContext();
   const toast = useToastContext();
 
-  async function submit() {
-    setSubmitting(true);
+  async function submit(data: topUpBalanceT) {
     await fakeRequest();
     toast.show({ message: "Wallet funded successfully" });
-    setSubmitting(false);
+    setBalance(balance + parseInt(data.amount));
     router.back();
   }
   return (
@@ -106,8 +113,8 @@ const WalletFundingPage = () => {
           <ButtonWithSubmit
             size="xl"
             className=" rounded-xl my-4"
-            onPress={submit}
-            isSubmitting={submitting}
+            onPress={handleSubmit(submit, handleSubmitErrorHandler)}
+            isSubmitting={isSubmitting}
           >
             <ButtonText>Proceed</ButtonText>
           </ButtonWithSubmit>

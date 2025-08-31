@@ -15,114 +15,14 @@ import {
 import { Box } from "@/components/ui/box";
 import { Heading } from "@/components/ui/heading";
 import GroupToggleButtons from "@/components/GroupToggleButtons";
-import { paymentStatesT } from "@/types";
+import { paymentStatesT, paymentT } from "@/types";
 import { paymentStates } from "@/constants";
 import PaymentStatementCard, {
   PaymentStatementCardT,
 } from "@/components/PaymentStamentCard";
 import { Stack } from "expo-router";
-
-export const payments: PaymentStatementCardT[] = [
-  {
-    id: "01",
-    purpose: "first term fees",
-    paymentState: "due",
-    details: {
-      "tuition fee": 4000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-  {
-    id: "02",
-    purpose: "second term fees",
-    paymentState: "due",
-    details: {
-      "tuition fee": 1000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-  {
-    id: "03",
-    purpose: "third term fees",
-    paymentState: "due",
-    details: {
-      "tuition fee": 7000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-  {
-    id: "04",
-    purpose: "first term fees",
-    paymentState: "upcoming",
-    details: {
-      "tuition fee": 4000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-  {
-    id: "05",
-    purpose: "second term fees",
-    paymentState: "upcoming",
-    details: {
-      "tuition fee": 1000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-  {
-    id: "06",
-    purpose: "third term fees",
-    paymentState: "upcoming",
-    details: {
-      "tuition fee": 7000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-  {
-    id: "07",
-    purpose: "first term fees",
-    paymentState: "completed",
-    details: {
-      "tuition fee": 4000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-  {
-    id: "08",
-    purpose: "second term fees",
-    paymentState: "completed",
-    details: {
-      "tuition fee": 1000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-  {
-    id: "09",
-    purpose: "third term fees",
-    paymentState: "completed",
-    details: {
-      "tuition fee": 7000,
-      "books and supplies": 2000,
-      uniform: 2000,
-      transport: 4000,
-    },
-  },
-];
+import { mockPayments, mockSchools, mockUsers } from "@/constants/mockedData";
+import { getStudentFeeTotal } from "@/utils";
 
 const ListPaymentsPage = () => {
   const [selectedPaymentState, setSelectedPaymentState] =
@@ -130,6 +30,47 @@ const ListPaymentsPage = () => {
   function toggleSelectedState(state: paymentStatesT) {
     setSelectedPaymentState(state);
   }
+  const [user, ...childrenList] = mockUsers;
+  const payments: (paymentT & { paymentState: paymentStatesT })[] =
+    childrenList.flatMap((item) => {
+      const studentId = item.student?.id;
+      const school = mockSchools.find((school) => school.id === item.school)!;
+      const grade = school.grades.find(
+        (grade) => grade.name === item.student?.grade
+      )!;
+      return grade.semisters.flatMap((semister) => {
+        const payment = mockPayments.find(
+          (item) =>
+            item.school === school.id &&
+            item.grade === grade.name &&
+            item.semister === semister.name &&
+            item.studentId === studentId
+        );
+        console.log({ studentId });
+        console.log({ mockPayments });
+
+        const { total } = getStudentFeeTotal({
+          school: school.id,
+          grade: grade.name,
+          semister: semister.name,
+        });
+        const paymentState: paymentStatesT =
+          payment && payment.amountPaid === total
+            ? "completed"
+            : new Date() > new Date(semister.latestPaymentDate)
+            ? "due"
+            : "upcoming";
+        return {
+          studentId: item.student?.id!,
+          school: school.id,
+          grade: grade.name,
+          semister: semister.name,
+          amountPaid: payment ? payment.amountPaid : total!,
+          date: payment ? payment.date : semister.latestPaymentDate,
+          paymentState,
+        } satisfies paymentT & { paymentState: paymentStatesT };
+      });
+    });
   return (
     <>
       <Container full paddingX>
@@ -144,7 +85,7 @@ const ListPaymentsPage = () => {
             (item) => item.paymentState === selectedPaymentState
           )}
           renderItem={({ item }) => (
-            <PaymentStatementCard {...item} isListing />
+            <PaymentStatementCard paymentKeys={item} isListing />
           )}
         />
       </Container>

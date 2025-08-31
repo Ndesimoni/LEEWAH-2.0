@@ -1,3 +1,5 @@
+import { mockSchools } from "@/constants/mockedData";
+import { studentFeePaymentT } from "@/types";
 import { Camera } from "expo-camera";
 import * as ImagePicker from 'expo-image-picker';
 export function handleSubmitErrorHandler(e:any) {
@@ -40,3 +42,13 @@ export function getMonthDay(dateStr: string): string {
   return `${month} ${day}`;
 }
 
+export const getStudentFeeTotal = (paymentKeys:Omit<studentFeePaymentT, "studentId">) =>{
+     const semister = mockSchools
+        .find((item) => item.id === paymentKeys.school)
+        ?.grades.find((item) => item.name === paymentKeys.grade)
+        ?.semisters.find((item) => item.name === paymentKeys.semister);
+    
+      const total = semister?.fees.reduce((a, item) => a + item.amount, 0);
+
+      return { semister, total}
+}

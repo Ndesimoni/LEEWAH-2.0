@@ -11,6 +11,7 @@ import { paymentHistoryT } from "@/types";
 import WalletHistoryCard from "@/components/WalletHistoryCard";
 import { Divider } from "@/components/ui/divider";
 import { Stack } from "expo-router";
+import { mockPayments } from "@/constants/mockedData";
 
 const tabs = ["Credits", "Payments"] as const;
 
@@ -56,9 +57,7 @@ const WalletHistoryPage = () => {
       />
       <FlatList
         className="py-4"
-        data={paymentHistories.filter((item) => {
-          return activeTab === "Credits" ? item.fundingMode : !item.fundingMode;
-        })}
+        data={mockPayments}
         renderItem={({ item }) => <WalletHistoryCard {...item} />}
         ItemSeparatorComponent={() => (
           <Box className=" py-2">

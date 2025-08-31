@@ -12,32 +12,37 @@ import { Box } from "./ui/box";
 import { Heading } from "./ui/heading";
 import { Text } from "./ui/text";
 import { Button, ButtonText } from "./ui/button";
-import { paymentStatesT } from "@/types";
+import { paymentStatesT, schoolT, studentFeePaymentT } from "@/types";
 import { Divider } from "./ui/divider";
 import { currency } from "@/constants";
 import { router } from "expo-router";
+import { mockSchools } from "@/constants/mockedData";
+import { getStudentFeeTotal } from "@/utils";
+
+type semisterT = schoolT["grades"][number]["semisters"][number];
 
 export type PaymentStatementCardT = {
-  id: string;
-  paymentState: paymentStatesT;
-  purpose: string;
-  details: Record<string, number>;
+  paymentKeys: studentFeePaymentT;
   isListing?: boolean;
   minimal?: boolean;
   defualtOpen?: boolean;
 };
 
 const PaymentStatementCard = ({
-  paymentState,
-  purpose,
-  details,
+  paymentKeys,
   isListing,
-  id,
   minimal,
   defualtOpen = false,
 }: PaymentStatementCardT) => {
   const [showDetails, setShowDetails] = useState(defualtOpen);
-  const total = Object.values(details).reduce((a, b) => a + b, 0);
+
+  const { semister, total } = getStudentFeeTotal(paymentKeys);
+
+  const paymentState: paymentStatesT = "due";
+
+  if (!semister) {
+    return null;
+  }
 
   return (
     <Box className="p-2 my-2 border rounded-md border-typography-100">
@@ -64,8 +69,8 @@ const PaymentStatementCard = ({
         )}
 
         <Box className=" flex-1">
-          {!minimal && <Text className=" capitalize">{purpose}</Text>}
-          <Heading> {`${currency} ${total}`}</Heading>
+          {!minimal && <Text className=" capitalize">{semister.name}</Text>}
+          <Heading> {`${currency} ${total?.toLocaleString()}`}</Heading>
         </Box>
         <Button
           size="lg"
@@ -76,9 +81,7 @@ const PaymentStatementCard = ({
               ? setShowDetails((prev) => !prev)
               : router.push({
                   pathname: "/stacks/payments/select-options",
-                  params: {
-                    subcriptionId: id,
-                  },
+                  params: { ...paymentKeys },
                 });
           }}
         >
@@ -95,11 +98,14 @@ const PaymentStatementCard = ({
         <>
           <Divider />
           <Box className="p-2 gap-2">
-            {Object.keys(details).map((item) => (
-              <HStack key={item} className=" items-center justify-between">
-                <Text className=" capitalize">{item}:</Text>
+            {semister.fees.map((item) => (
+              <HStack
+                key={item.purpose}
+                className=" items-center justify-between"
+              >
+                <Text className=" capitalize">{item.purpose}:</Text>
                 <Text className="font-medium uppercase">
-                  {`${currency} ${details[item]}`}
+                  {`${currency} ${item.amount.toLocaleString()}`}
                 </Text>
               </HStack>
             ))}
@@ -108,7 +114,7 @@ const PaymentStatementCard = ({
                 Total:
               </Text>
               <Text className="uppercase text-primary-500" bold>
-                {`${currency} ${total}`}
+                {`${currency} ${total?.toLocaleString()}`}
               </Text>
             </HStack>
           </Box>
