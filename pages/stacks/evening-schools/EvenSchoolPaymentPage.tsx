@@ -11,16 +11,15 @@ import {
   CheckboxLabel,
 } from "@/components/ui/checkbox";
 import PaymentStatementCard from "@/components/PaymentStamentCard";
-import { payments } from "../payments/ListPaymentsPage";
 import { Check } from "lucide-react-native";
 import { Link, router, Stack } from "expo-router";
 
 const EvenSchoolPaymentPage = () => {
-  const paymentInfo = payments[0];
+  // const paymentInfo = payments[0];
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   return (
     <Container className=" gap-6" full paddingX>
-      <PaymentStatementCard {...paymentInfo} defualtOpen />
+      {/* <PaymentStatementCard {...paymentInfo} defualtOpen /> */}
       <Text className=" text-center">
         Before proceeding, please review and accept our terms. Your payment is
         subject to our policies regarding refunds, security and processing fees.
@@ -46,12 +45,12 @@ const EvenSchoolPaymentPage = () => {
       <Button
         size="lg"
         className="rounded-xl"
-        onPress={() => {
-          router.push({
-            pathname: "/stacks/payments/select-options",
-            params: { subcriptionId: paymentInfo.id },
-          });
-        }}
+        // onPress={() => {
+        //   router.push({
+        //     pathname: "/stacks/payments/select-options",
+        //     params: { subcriptionId: paymentInfo.id },
+        //   });
+        // }}
         isDisabled={!acceptedTerms}
       >
         <ButtonText>Make Payment</ButtonText>

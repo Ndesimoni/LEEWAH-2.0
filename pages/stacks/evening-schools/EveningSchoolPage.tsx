@@ -15,7 +15,6 @@ import React, { useState } from "react";
 import Container from "@/components/Container";
 import { Image } from "@/components/ui/image";
 import { Redirect, router, Stack, useLocalSearchParams } from "expo-router";
-import { schools } from "./EveningSchoolsListPage";
 import EveningSchoolCard from "@/components/EveningSchoolCard";
 import { Box } from "@/components/ui/box";
 import { Heading } from "@/components/ui/heading";
@@ -31,6 +30,8 @@ import {
 } from "@/components/ui/drawer";
 import { useForm } from "react-hook-form";
 import Input from "@/components/Input";
+import { mockSchools } from "@/constants/mockedData";
+import { SafeAreaView } from "react-native-safe-area-context";
 const reviews: {
   id: string;
   rating: number;
@@ -68,7 +69,7 @@ const EveningSchoolPage = () => {
   }>();
   const [showDrawer, setShowDrawer] = useState(false);
   const { control } = useForm();
-  const school = schools.find((item) => item.id === id);
+  const school = mockSchools.find((item) => item.id === id);
 
   const toggleDrawer = () => {
     setShowDrawer(!showDrawer);
@@ -79,14 +80,17 @@ const EveningSchoolPage = () => {
   }
   return (
     <>
-      <Container full>
-        <Image
-          className="w-full aspect-video"
-          source={{
-            uri: school.image,
-          }}
-          alt="School image"
-        />
+      <SafeAreaView edges={["bottom"]}>
+        <Box className=" relative aspect-video">
+          <Image
+            className="w-full"
+            size="full"
+            source={{
+              uri: school.image,
+            }}
+            alt="School image"
+          />
+        </Box>
         <Container paddingX>
           <EveningSchoolCard school={school} />
           <ScrollView>
@@ -166,7 +170,7 @@ const EveningSchoolPage = () => {
             </Box>
           </ScrollView>
         </Container>
-      </Container>
+      </SafeAreaView>
       {
         //@ts-ignore
         <Drawer
