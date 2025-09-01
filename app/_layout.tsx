@@ -73,7 +73,7 @@ function RootLayoutNav() {
         <ToastContextProvider>
           <DocumentVerificationProvider>
             <Stack screenOptions={{ headerShown: false }}></Stack>
-            <StatusBar style="auto" />
+            <StatusBar style="light" />
           </DocumentVerificationProvider>
         </ToastContextProvider>
       </AppContextProvider>

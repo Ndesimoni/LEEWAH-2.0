@@ -112,7 +112,7 @@ const AccountTypePage = () => {
   };
   return (
     <Container paddingX full>
-      <SafeAreaView className="flex-1">
+      <SafeAreaView className="flex-1 py-4">
         <VStack space="md">
           <Heading size="2xl">Sign up as a:</Heading>
           <Text>Please select which best describes you.</Text>

@@ -132,9 +132,6 @@ const HomePage = () => {
 
   const pastOnBoardingWindow = minutesPastSinceOnboarded > 2;
 
-  console.log({ pastOnBoardingWindow });
-  console.log({ minutesPastSinceOnboarded });
-
   const showIntroVideo = !pastOnBoardingWindow;
 
   const showVerificationCard =

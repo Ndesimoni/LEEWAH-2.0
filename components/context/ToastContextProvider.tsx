@@ -46,7 +46,7 @@ const ToastContextProvider = (props: PropsWithChildren) => {
         return (
           <Toast
             action="muted"
-            className="bg-white rounded-2xl"
+            className="bg-white rounded-2xl w-[85vw]"
             variant="solid"
           >
             <ToastCard {...props} />

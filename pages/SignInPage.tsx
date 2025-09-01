@@ -61,7 +61,7 @@ const SignInPage = () => {
     setSocialSignInOptions(undefined);
   }
   return (
-    <SafeAreaView className="flex-1">
+    <SafeAreaView className="flex-1 py-4">
       <Container full className="justify-between pb-10" paddingX>
         <VStack space="md" className="flex-1 py-4">
           <Heading size="2xl">Welcome Back!</Heading>

@@ -18,6 +18,7 @@ import { ImagePickerAsset } from "expo-image-picker";
 import {
   fakeRequest,
   getImageFromGallery,
+  getMonthsAndDaysInYear,
   handleSubmitErrorHandler,
 } from "@/utils";
 import { Image } from "@/components/ui/image";
@@ -42,12 +43,7 @@ const stages = ["Child Bio", "Education", "Image"];
 
 const formOneSchema = userSchema
   .required({ gender: true })
-  .pick({ name: true, gender: true })
-  .merge(
-    z.object({
-      dob: z.object({ day: z.string(), month: z.string(), year: z.string() }),
-    })
-  );
+  .pick({ name: true, gender: true, dateOfBirth: true });
 
 const formTwoSchema = userSchema
   .pick({ student: true, school: true })
@@ -145,7 +141,13 @@ const StageOne = ({
 }: {
   nextFunc(data: Record<string, any>): void;
 }) => {
-  const formOne = useForm({ resolver: zodResolver(formOneSchema) });
+  const defaultValues = { dateOfBirth: new Date().toDateString() };
+  const formOne = useForm({
+    resolver: zodResolver(formOneSchema),
+    defaultValues: {
+      ...defaultValues,
+    },
+  });
 
   return (
     <>
@@ -180,56 +182,15 @@ const StageOne = ({
           <Text size="lg" className="font-medium">
             Date of birth
           </Text>
-          <HStack space="md" className="w-full ">
-            <Box style={{ flex: 1 }}>
-              <Input
-                control={formOne.control}
-                name="dob.day"
-                type={{
-                  inputType: "dropDown",
-                  placeholder: "Day",
 
-                  options: [
-                    { value: "1", displayText: "01" },
-                    { value: "2", displayText: "02" },
-                  ],
-                }}
-                errors={formOne.formState.errors}
-              />
-            </Box>
-            <Box style={{ flex: 1 }}>
-              <Input
-                control={formOne.control}
-                name="dob.month"
-                type={{
-                  inputType: "dropDown",
-                  placeholder: "Month",
-
-                  options: [
-                    { value: "1", displayText: "01" },
-                    { value: "2", displayText: "02" },
-                  ],
-                }}
-                errors={formOne.formState.errors}
-              />
-            </Box>
-            <Box style={{ flex: 1 }}>
-              <Input
-                control={formOne.control}
-                name="dob.year"
-                type={{
-                  inputType: "dropDown",
-                  placeholder: "Year",
-
-                  options: [
-                    { value: "2024", displayText: "2024" },
-                    { value: "2025", displayText: "2025" },
-                  ],
-                }}
-                errors={formOne.formState.errors}
-              />
-            </Box>
-          </HStack>
+          <Input
+            control={formOne.control}
+            name="dateOfBirth"
+            type={{
+              inputType: "date",
+            }}
+            errors={formOne.formState.errors}
+          />
         </Box>
       </VStack>
       <Button
@@ -435,9 +396,7 @@ const StageThree = ({ stagesData }: { stagesData: Record<string, any> }) => {
         email: `newstudent@gmail.com`,
         ...data,
       };
-      student.dateOfBirth = new Date(
-        `${data.dob.month}/${data.dob.day}/${data.dob.year}`
-      ).toString();
+
       console.log({ student });
 
       if (image) {

@@ -49,7 +49,7 @@ const LocationPage = () => {
   );
 
   return (
-    <SafeAreaView className="flex-1">
+    <SafeAreaView className="flex-1 py-4">
       <Container className=" gap-4" full paddingX>
         <Box className="gap-2">
           <Heading size="2xl">Select Location</Heading>

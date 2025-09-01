@@ -14,7 +14,7 @@ import {
   InputField,
   InputIcon,
 } from "@/components/ui/input";
-import React from "react";
+import React, { useState } from "react";
 import {
   Controller,
   FieldPath,
@@ -22,7 +22,13 @@ import {
   Control,
   FieldErrors,
 } from "react-hook-form";
-import { TextInputProps, TouchableOpacity, View } from "react-native";
+import {
+  Platform,
+  ScrollView,
+  TextInputProps,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { Icon, SearchIcon } from "./ui/icon";
 import { Pressable } from "./ui/pressable";
 import { Box } from "./ui/box";
@@ -31,6 +37,8 @@ import { Text } from "./ui/text";
 import { Portal } from "./ui/portal";
 import { Menu, MenuItem, MenuItemLabel } from "./ui/menu";
 import { HStack } from "./ui/hstack";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { Button, ButtonText } from "./ui/button";
 
 type textInputT = {
   inputType: "text";
@@ -46,13 +54,17 @@ type dropDownInputT<T> = {
   options: { displayText: string; value: T }[];
 };
 
+type dateInputT = {
+  inputType: "date";
+};
+
 interface InputProps<T extends FieldValues, K> {
   control: Control<T>;
   name: FieldPath<T>;
   errors?: FieldErrors<T>;
   label?: string;
   placeholder?: string;
-  type: textInputT | dropDownInputT<K>;
+  type: textInputT | dropDownInputT<K> | dateInputT;
   helperText?: string;
   className?: string;
   setvalue?: (name: FieldPath<T>, value: string) => any;
@@ -150,7 +162,7 @@ const Input = <T extends FieldValues, K extends string>({
                       </Pressable>
                     );
                   }}
-                  className={"p-4 bg-background-100"}
+                  className={"p-4 bg-background-100 max-h-[80vh] "}
                   onSelectionChange={(e) => {
                     if (typeof e !== "string") {
                       e.forEach((item) => {
@@ -164,7 +176,7 @@ const Input = <T extends FieldValues, K extends string>({
                   {type.options.map((item) => (
                     <MenuItem
                       key={item.value}
-                      className={`  ${
+                      className={`w-[85vw]  ${
                         item.value === field.value && "bg-primary-100"
                       }`}
                       textValue={item.value}
@@ -181,6 +193,9 @@ const Input = <T extends FieldValues, K extends string>({
                   ))}
                 </Menu>
               </Box>
+            )}
+            {type.inputType === "date" && (
+              <DateInput value={field.value} setValue={field.onChange} />
             )}
             {helperText && !errors[name] && (
               <FormControlHelper>
@@ -201,4 +216,52 @@ const Input = <T extends FieldValues, K extends string>({
     </Box>
   );
 };
+
+const DateInput = ({
+  value,
+  setValue,
+}: {
+  value: string;
+  setValue: (newValue: string) => void;
+}) => {
+  const [show, setShow] = useState(false);
+
+  const onChange = (event: unknown, selectedDate?: Date) => {
+    const currentDate = selectedDate;
+    setShow(false);
+    currentDate && setValue(currentDate.toDateString());
+  };
+  const showDatepicker = () => {
+    setShow(true);
+  };
+
+  return (
+    <Box>
+      {Platform.OS === "android" && (
+        <>
+          <Text size="lg" className="font-medium">
+            {new Date(value).toDateString()}
+          </Text>
+
+          <Button onPress={showDatepicker} variant="outline">
+            <ButtonText>Select Date</ButtonText>
+          </Button>
+        </>
+      )}
+      {(show || Platform.OS === "ios") && (
+        <DateTimePicker
+          testID="dateTimePicker"
+          value={new Date(value)}
+          mode={"date"}
+          is24Hour={true}
+          onChange={onChange}
+          style={{ width: "100%" }}
+          dateFormat="day month year"
+          className="w-full border"
+        />
+      )}
+    </Box>
+  );
+};
+
 export default Input;

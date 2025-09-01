@@ -43,7 +43,8 @@ export const userSchema = z.object({
         grade:z.string()
     }).optional(),
     school:z.string().optional(),
-    verifications:userVerificationObjectSchema.array().optional()
+    verifications:userVerificationObjectSchema.array().optional(),
+    acceptedTerms:z.boolean().optional(                                                                                                                                                                                                                 )
 })
 
 export const creditCardSchema = z.object({

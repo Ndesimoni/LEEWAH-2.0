@@ -73,7 +73,7 @@ const SignUpPage = () => {
   }
 
   return (
-    <SafeAreaView className="flex-1">
+    <SafeAreaView className="flex-1 py-4">
       <Container full className="justify-between pb-10" paddingX>
         <VStack space="md">
           <Heading size="2xl">Welcome Onboard!</Heading>

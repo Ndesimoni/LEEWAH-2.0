@@ -13,7 +13,7 @@ import Logo from "@/assets/Icons/Logo";
 import { Box } from "@/components/ui/box";
 import { ScrollView } from "react-native";
 import { Text } from "@/components/ui/text";
-import { Link, router } from "expo-router";
+import { Link, router, useLocalSearchParams } from "expo-router";
 import UKFlag from "svg-country-flags/svg/gb.svg";
 import FRFlag from "svg-country-flags/svg/fr.svg";
 import Translate from "@/assets/images/translate.svg";
@@ -29,6 +29,7 @@ import { CheckIcon, Icon } from "@/components/ui/icon";
 import Container from "@/components/Container";
 import { useAppContext } from "@/context/AppContextProvider";
 export default function SelectLanguageOnboardingPage() {
+  const { back } = useLocalSearchParams<{ back?: string }>();
   const { language, setLanguage } = useAppContext();
   return (
     <Container className="py-10" full paddingX>
@@ -79,7 +80,7 @@ export default function SelectLanguageOnboardingPage() {
             isDisabled={language === undefined}
             className=" rounded-2xl"
             onPress={() => {
-              router.push("/location");
+              back ? router.back() : router.push("/location");
             }}
           >
             <ButtonText>Next</ButtonText>

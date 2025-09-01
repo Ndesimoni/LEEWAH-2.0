@@ -52,3 +52,14 @@ export const getStudentFeeTotal = (paymentKeys:Omit<studentFeePaymentT, "student
 
       return { semister, total}
 }
+
+export function getMonthsAndDaysInYear(year: number) {
+    const months = Array.from({ length: 12 }, (_, i) => {
+        const date = new Date(year, i, 1);
+        const monthName = date.toLocaleString("en-US", { month: "long" }).toLowerCase();
+        const daysInMonth = new Date(year, i + 1, 0).getDate();
+        const days = Array.from({ length: daysInMonth }, (_, d) => d + 1);
+        return { month: monthName, days };
+    });
+    return months;
+}

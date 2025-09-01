@@ -51,8 +51,9 @@ const ConfirmCodePage = () => {
             ? mockImages.parentImageUrl
             : mockImages.studentImageUrl,
       });
-      setSendingCodeRequests(false);
-      router.push("/tabs");
+
+      router.dismissAll();
+      router.replace("/tabs");
     } catch (error) {
       console.log(error);
     }
@@ -63,7 +64,7 @@ const ConfirmCodePage = () => {
     setSendingCodeRequests(false);
   }
   return (
-    <SafeAreaView className="flex-1">
+    <SafeAreaView className="flex-1 py-4">
       <Container full className="gap-4 pb-10" paddingX>
         <Pressable
           className=" flex-1"
@@ -97,7 +98,7 @@ const ConfirmCodePage = () => {
                   className=" h-full bg-transparent focus:outline-none focus:border-0 border-0 outline-none text-transparent cursor-none"
                   value={code}
                   onChangeText={(text) => {
-                    setCode(text);
+                    !sendingCodeRequest && setCode(text);
                   }}
                   cursorColor={"transparent"}
                   selectionColor={"transparent"}
