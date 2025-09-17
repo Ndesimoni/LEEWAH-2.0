@@ -77,6 +77,12 @@ const DonationCampaignCard = (
             className="rounded-xl"
             onPress={(e) => {
               e.stopPropagation();
+              !props.fullDescription
+                ? router.push({
+                    pathname: "/stacks/donations/campaign",
+                    params: { id: props.id, action: "donate" },
+                  })
+                : router.setParams({ action: "donate" });
             }}
           >
             <ButtonText>Donate Now</ButtonText>
